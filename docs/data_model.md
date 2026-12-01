@@ -207,13 +207,14 @@ names, all `text` and nullable, so empty strings, impossible dates and
 malformed numbers are stored exactly as received. The only constraints are on
 the metadata: `batch_id` (references `load_batch`), `source_file`,
 `source_row_number` (1-based data row, header excluded; primary key with the
-other two) and `ingested_at`.
+other two) and `ingested_at`. Staging holds the rows of the current batch
+only; see [ETL](etl.md).
 
 ## Load control and reconciliation
 
 | Table | Grain | Purpose |
 | --- | --- | --- |
-| `load_batch` | Load run | Status (`running`, `succeeded`, `failed`) and timestamps |
+| `load_batch` | Load run | Input fingerprint (SHA-256), status (`running`, `succeeded`, `failed`), timestamps, error message of a failed run |
 | `load_file` | Batch x source file | SHA-256 of the file; rows received, accepted, rejected, duplicate; accepted rows with an unknown reference |
 | `load_row` | Batch x file x source row | One disposition (`accepted`, `rejected`, `duplicate`) for each row that had any issue |
 | `validation_issue` | One issue | Rule, column, raw value and whether it blocks the row; many per `load_row` |
@@ -247,18 +248,19 @@ use the clean baseline or the corruption manifest; they are test fixtures.
 
 ## Rules left to the ETL
 
-These span rows or tables, so they are validated in the load and reported as
-validation issues, not enforced by triggers:
+These span rows or tables, so the ETL ([etl.md](etl.md)) checks them and
+reports validation issues; they are not enforced by triggers:
 
 - a credit note references an `INV` line with the same customer, product,
   warehouse, list price and unit cost, and is dated after it;
 - the cumulative returned quantity of an invoice line does not exceed the
   invoiced quantity, and reversed discount does not exceed the original;
 - an invoice's `unit_standard_cost` equals the cost valid on its date;
-- the fact's `market_key` and `channel_key` match the customer on the
-  document date;
-- inventory `shipped_quantity` equals invoiced quantity for that day,
-  warehouse and SKU; opening stock equals the previous day's closing stock;
+- the fact's `market_key` and `channel_key` are the customer's (the ETL
+  derives them from the customer);
+- opening stock equals the previous accepted day's closing stock (warning).
+  Shipped quantity against invoiced quantity per day, warehouse and SKU is
+  not checked yet;
 - exact duplicate source rows: the first is accepted and later copies are
   marked `duplicate`. Rows with the same key but different values are all
   rejected.

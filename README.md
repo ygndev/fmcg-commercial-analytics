@@ -33,14 +33,18 @@ non-euro markets, real-time refresh.
 - [KPI dictionary](docs/kpi_dictionary.md)
 - [Data model](docs/data_model.md)
 - [Synthetic source data](docs/source_data.md)
+- [ETL](docs/etl.md)
 
 ## Usage
 
-Requires Python 3.11 or newer with NumPy and Pandas; tests use Pytest.
+Requires Python 3.11 or newer with NumPy, Pandas and psycopg 3; tests use
+Pytest. A project-local environment keeps them apart from other projects:
 
 ```
-python -m fmcg_analytics.datagen.generate --out data
-python -m pytest
+python -m venv .venv
+.venv/Scripts/python -m pip install numpy pandas "psycopg[binary]>=3.2" pytest
+.venv/Scripts/python -m fmcg_analytics.datagen.generate --out data
+.venv/Scripts/python -m pytest
 ```
 
 The first command writes the synthetic source extract to `data/source/` and
@@ -69,22 +73,34 @@ database whose name ends in `_test`:
 psql -d fmcg_warehouse_test -v ON_ERROR_STOP=1 -f sql/tests/warehouse_tests.sql
 ```
 
-Pytest runs them as well, on a database it drops and recreates
-(`fmcg_warehouse_test`), when `FMCG_TEST_PG` names a test server, for example
+Pytest runs them as well, together with the ETL integration tests, on
+databases it drops and recreates (`fmcg_warehouse_test`, `fmcg_etl_test`),
+when `FMCG_TEST_PG` names a test server, for example
 `FMCG_TEST_PG="host=localhost port=5432 user=postgres"`. Set `FMCG_PSQL` if
 `psql` is not on `PATH`. Without `FMCG_TEST_PG` these tests are skipped.
 
+### Loading the warehouse
+
+```
+python -m fmcg_analytics.etl --source data/source
+```
+
+Each run loads the whole extract as one batch in a single transaction. The
+same input is not loaded twice, and replacing a loaded snapshot needs
+`--replace`. See [ETL](docs/etl.md) for configuration, validation rules and
+rerun behaviour.
+
 ## Status
 
-Phases 01-03 are complete: requirements and design, synthetic source data,
-and the PostgreSQL schema (staging, warehouse, reporting). There is no ETL,
-loaded data or report yet.
+Phases 01-04 are complete: requirements and design, synthetic source data,
+the PostgreSQL schema, and the batch ETL with validation and load audit.
+Reconciliation reporting and the Power BI report are not built yet.
 
 Planned order of work:
 
 1. ~~Synthetic source data generation~~ (done)
-2. ~~PostgreSQL schema~~ (done); loading (ETL) is next
-3. Data quality and reconciliation checks (Pytest)
+2. ~~PostgreSQL schema and ETL~~ (done)
+3. Reconciliation and data quality reporting
 4. Report wireframes (Figma)
 5. Power BI semantic model, DAX measures and report
 

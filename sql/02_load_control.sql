@@ -2,17 +2,21 @@
 -- here reads the clean baseline or the corruption manifest.
 
 CREATE TABLE warehouse.load_batch (
-    batch_id    bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    started_at  timestamptz NOT NULL DEFAULT now(),
-    finished_at timestamptz,
-    status      text NOT NULL DEFAULT 'running'
-                CHECK (status IN ('running', 'succeeded', 'failed')),
+    batch_id      bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    -- SHA-256 over the names and SHA-256 hashes of all input files.
+    input_sha256  char(64) NOT NULL,
+    started_at    timestamptz NOT NULL DEFAULT now(),
+    finished_at   timestamptz,
+    status        text NOT NULL DEFAULT 'running'
+                  CHECK (status IN ('running', 'succeeded', 'failed')),
+    error_message text,
     CHECK ((status = 'running') = (finished_at IS NULL)),
+    CHECK ((status = 'failed') = (error_message IS NOT NULL)),
     CHECK (finished_at >= started_at)
 );
 
--- One row per source file read in a batch. The ETL inserts it with zero
--- counts before reading the file and updates the counts at the end.
+-- One row per source file read in a batch, written with the final counts in
+-- the same transaction as the warehouse rows.
 CREATE TABLE warehouse.load_file (
     batch_id               bigint NOT NULL REFERENCES warehouse.load_batch,
     source_file            text NOT NULL,

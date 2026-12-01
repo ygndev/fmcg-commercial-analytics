@@ -79,7 +79,7 @@ SELECT pg_temp.expect_error('dim_date key must match the date', '23514',
 
 -- Staging keeps dirty values ---------------------------------------------------
 
-INSERT INTO warehouse.load_batch DEFAULT VALUES;
+INSERT INTO warehouse.load_batch (input_sha256) VALUES (repeat('a', 64));
 CREATE TEMP TABLE b AS SELECT max(batch_id) AS id FROM warehouse.load_batch;
 
 INSERT INTO staging.sales_lines (batch_id, source_file, source_row_number, document_type,
@@ -301,6 +301,8 @@ SELECT pg_temp.expect_error('issue needs a row disposition', '23503',
        rule_code, is_blocking) SELECT id, 'sales_lines.csv', 5, 'x', true FROM b$q$);
 SELECT pg_temp.expect_error('running batch has no finish time', '23514',
     $q$UPDATE warehouse.load_batch SET finished_at = now()$q$);
+SELECT pg_temp.expect_error('failed batch needs an error message', '23514',
+    $q$UPDATE warehouse.load_batch SET status = 'failed', finished_at = now()$q$);
 
 -- Reconciliation: control 1000.00 posted; extract has 1050.00 incl. a
 -- 50.00 duplicate; 100.00 rejected; 840.00 loaded; 10.00 was altered.
