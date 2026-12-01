@@ -1,85 +1,139 @@
 # Data model
 
-Proposed star schema for PostgreSQL, reused as the Power BI semantic model.
-Three fact tables at different grains share conformed dimensions.
+PostgreSQL star schema, implemented in [`sql/`](../sql), and used as the
+Power BI semantic model. Three fact tables at different grains share
+conformed dimensions. Setup instructions are in the [README](../README.md).
+
+| Schema | Content |
+| --- | --- |
+| `staging` | One table per source file; every value stored as received (text) |
+| `warehouse` | Dimensions, facts, standard cost history, load control |
+| `reporting` | Views read by Power BI |
 
 ## Conventions
 
-- Surrogate keys are integers (`*_key`). Source natural keys (`sku_code`,
-  `customer_code`, ...) are kept as unique columns for tracing back to source.
-- `date_key` is an integer `YYYYMMDD`.
-- Every dimension has an "Unknown" row with key `-1`. Fact rows with codes not
-  found in a dimension are loaded against it, so totals still reconcile to the
-  source, and are reported on the data quality page.
-- Dimensions are type 1 (overwritten). Attributes that must be kept as they
-  were at transaction time, such as a customer's channel, are stored on the
-  fact row instead.
-- Amounts are `numeric(14, 2)` in EUR; units are integers.
+- Surrogate keys are integers (`*_key`). Source codes (`sku_code`,
+  `customer_code`, ...) are unique columns for tracing back to the source.
+- `date_key` is an integer `YYYYMMDD`. `dim_date` covers 2020-2030.
+- Amounts are EUR in `numeric(14, 2)` (unit prices and costs
+  `numeric(12, 2)`), the exact two-decimal values of the source files. No
+  floating-point types are used. Quantities are integers in consumer units.
+- Dimensions are type 1 (overwritten). Values that must stay as they were at
+  transaction time, such as a customer's market and channel, are stored on the
+  fact row.
+- Every warehouse row records the `batch_id` of the load that wrote it.
+
+### Unknown members
+
+Each dimension except `dim_date` has an "Unknown" row with key `-1` and code
+`(unknown)`. A key of -1 is used only when a sales line carries a code that
+is present but not found in master data (for example a customer created after
+the master extract). The row is loaded so that totals still reconcile, and a
+non-blocking validation issue is logged.
+
+The ETL does **not** use -1 for:
+
+- missing (empty) mandatory values, or invalid dates, quantities or amounts:
+  the row is rejected;
+- inventory snapshots and targets: an unknown code would merge different
+  source rows onto one key, so those rows are rejected. CHECK constraints
+  (`*_key > 0`) enforce this.
 
 ## Dimensions
 
-| Table | Grain | Key | Main attributes |
-| --- | --- | --- | --- |
-| `dim_date` | One row per calendar day | `date_key` | date, month start date, month, quarter, year, ISO week, is_working_day |
-| `dim_market` | One row per market | `market_key` | market code, name, region |
-| `dim_channel` | One row per channel | `channel_key` | channel name |
-| `dim_category` | One row per category | `category_key` | category name |
-| `dim_product` | One row per SKU | `product_key` | sku_code, name, brand, `category_key`, pack size, units per case, launch date |
-| `dim_customer` | One row per retailer account | `customer_key` | customer_code, name, customer tier, current market, current channel |
-| `dim_warehouse` | One row per warehouse | `warehouse_key` | warehouse code, name, city |
+| Table | Grain | Key | Business key | Attributes |
+| --- | --- | --- | --- | --- |
+| `dim_date` | Calendar day | `date_key` | `full_date` | year, quarter, month, month name, month start date, ISO year/week/day, `is_working_day` (Mon-Fri) |
+| `dim_market` | Market | `market_key` | `market_code` | name, region, currency |
+| `dim_channel` | Channel | `channel_key` | `channel_code` | name |
+| `dim_category` | Category | `category_key` | `category_code` | name |
+| `dim_product` | SKU | `product_key` | `sku_code` | name, brand, `category_key`, pack size, units per case, launch date |
+| `dim_warehouse` | Warehouse | `warehouse_key` | `warehouse_code` | name, city, `market_key` (market supplied) |
+| `dim_customer` | Retail account | `customer_key` | `customer_code` | name, tier, current `market_key`, `channel_key`, `warehouse_key` |
 
-`dim_category` is separate from `dim_product` because targets are set at
-category level and need a dimension they can join to (see below).
+`dim_category` is separate from `dim_product` because targets are set per
+category and need a dimension they can join to.
 
 ## Facts
 
 ### `fact_sales`: transaction grain
 
-**Grain**: one row per invoice line or credit note line.
+**Grain**: one invoice line or credit note line.
+**Primary key**: `document_number`, `line_number`.
 
 | Column | Notes |
 | --- | --- |
-| `invoice_number`, `invoice_line_number` | Degenerate dimension (invoice or credit note number); unique together |
-| `original_invoice_number`, `original_invoice_line_number` | Credit note lines only: the invoice line being reversed |
-| `date_key` | Invoice or credit note date |
-| `product_key`, `customer_key`, `warehouse_key` | Warehouse that shipped the goods or received the return |
-| `market_key`, `channel_key` | Customer's market and channel on the invoice date |
-| `is_return` | True for credit note lines |
-| `invoiced_units` | Negative on return lines |
-| `gross_sales_amount`, `trade_discount_amount`, `net_revenue_amount` | Negative on return lines |
-| `cogs_amount` | `invoiced_units` x standard cost on the original invoice date |
+| `document_type` | `INV` or `CRN` |
+| `date_key` | Document date |
+| `customer_key`, `product_key`, `warehouse_key` | Warehouse that shipped the goods or received the return |
+| `market_key`, `channel_key` | Customer's market and channel on the document date |
+| `quantity` | Positive on invoices, negative on credit notes |
+| `unit_list_price`, `gross_amount`, `discount_amount`, `net_amount` | Signed like quantity |
+| `unit_standard_cost`, `cogs_amount` | See standard cost history |
+| `gross_profit_amount` | Generated: `net_amount - cogs_amount` |
+| `promotion_code` | Invoices sold under a promotion |
+| `return_reason`, `original_document_number`, `original_line_number` | Credit notes only; foreign key to the invoice line being reversed |
 
-Line grain keeps row counts comparable with the source extract. All measures
-are additive. Ordered quantities are not in the source, so there is no order
-fill rate.
+Row-level CHECKs: `gross = quantity x unit_list_price`,
+`net = gross - discount`, `cogs = quantity x unit_standard_cost`. Invoices
+have quantity > 0, discount between 0 and gross, and no reference. Credit
+notes have quantity < 0, discount between gross and 0, a return reason and a
+reference. Negative amounts on credit notes are therefore valid. The
+self-reference is deferrable, so one batch may insert a credit note before
+its invoice. All amounts are additive. There is no order fill rate, because
+ordered quantities are not in the source.
 
 ### `fact_inventory_snapshot`: periodic snapshot grain
 
-**Grain**: one row per day x SKU x warehouse, end of day.
+**Grain**: one SKU in one warehouse at the end of one day.
+**Primary key**: `date_key`, `warehouse_key`, `product_key`.
 
 | Column | Notes |
 | --- | --- |
-| `date_key` | Snapshot date |
-| `product_key`, `warehouse_key` | Unique together with `date_key` |
 | `market_key` | Market the warehouse supplies |
-| `on_hand_units` | Never negative |
-| `stock_value_amount` | `on_hand_units` x standard cost on the snapshot date |
+| `opening_quantity`, `received_quantity`, `returned_quantity`, `shipped_quantity`, `closing_quantity` | All >= 0; CHECK `opening + received + returned - shipped = closing` |
+| `unit_standard_cost` | Cost valid on the snapshot date |
+| `stock_value_amount` | Generated: `closing_quantity x unit_standard_cost` |
 
-A row exists for every SKU the warehouse stocks, for each day from the SKU's
-launch, including zero stock, so that out-of-stock days can be
-counted. Stock measures are semi-additive:
-sum across product, warehouse and market; take the last snapshot across time.
+There is a row for every SKU the warehouse stocks, for every day from the
+SKU's launch, including zero-stock days. Stock measures are semi-additive:
+sum them across product, warehouse and market, and take the last snapshot
+over time.
 
 ### `fact_sales_target`: periodic plan grain
 
-**Grain**: one row per month x market x channel x category.
+**Grain**: one month x market x channel x category.
+**Primary key**: `date_key` (first day of the month, CHECKed),
+`market_key`, `channel_key`, `category_key`.
 
 | Column | Notes |
 | --- | --- |
-| `date_key` | First day of the month |
-| `market_key`, `channel_key`, `category_key` | Unique together with `date_key` |
-| `target_net_revenue` | EUR |
-| `target_units` | Consumer units |
+| `target_net_amount` | EUR, >= 0 |
+| `target_quantity` | Consumer units, >= 0 |
+
+A missing row means there is no target; a target of zero is stored as 0.
+Targets exist from 2024. Nothing is invented for 2023, and nothing is
+allocated below this grain.
+
+### `product_standard_cost`: cost history
+
+The effective-dated standard unit cost per product, from
+`standard_costs.csv`.
+
+- **Primary key**: `product_key`, `valid_from`. It also serves the lookup
+  "cost on date D" (`valid_from <= D ORDER BY valid_from DESC LIMIT 1`).
+- `valid_to` is inclusive; the current cost has `9999-12-31`.
+- An exclusion constraint (`btree_gist`) prevents overlapping periods for one
+  product.
+
+Applicable cost:
+
+- **Invoice line**: the cost valid on the invoice date. The ETL checks that
+  the line's `unit_standard_cost` equals it.
+- **Credit note**: the original invoice line's unit cost, not the cost on
+  the credit note date, so that a return reverses exactly the COGS that was
+  booked.
+- **Inventory snapshot**: the cost valid on the snapshot date.
 
 ## Handling the different grains
 
@@ -96,24 +150,24 @@ sum across product, warehouse and market; take the last snapshot across time.
 Decisions:
 
 - **Targets are not allocated down** to day, SKU or customer. Any allocation
-  rule would be an invented number. Comparison with actuals happens only at the
-  shared grain: month (or above) x market x channel x category.
-- **Month-level target in a daily date table.** Targets join to `dim_date` on
-  the first day of the month. Target measures return blank when the date
-  filter is below month level, otherwise a single-day filter would show the
-  whole month's target.
-- **Category via `dim_category`.** Actuals reach category through
-  `dim_product`; targets join directly. Category slicers must use
-  `dim_category`, not the category attribute on `dim_product`, to filter both.
+  rule would produce invented numbers. Actuals are compared with targets only
+  at the shared grain: month (or above) x market x channel x category, and
+  only for complete months (`reporting.sales_coverage`).
+- **Month-level targets in a daily date table.** Targets join to `dim_date` on
+  the first day of the month. Target measures return blank below month level.
+- **Category via `dim_category`.** Sales and stock reach category through
+  `dim_product`; targets join directly. There is one path from category to
+  each fact. `reporting.dim_product` has no category name, so slicers have to
+  use `dim_category`.
+- **Market and channel are stored on the facts**, not read through
+  `dim_customer` or `dim_warehouse`. A customer moving channel does not
+  restate history, and the same `dim_market` filters all three facts. The
+  market and channel on `dim_customer` and `dim_warehouse` are exposed in the
+  reporting views as labels, not keys, to avoid a second relationship path.
 - **Inventory has no channel or customer.** Slicers on those dimensions do not
-  filter stock measures. The report must make this visible rather than show
-  unfiltered stock next to filtered sales without comment.
-- **Market and channel are stored on `fact_sales`** instead of being read
-  through `dim_customer`, so a customer moving channel does not restate
-  history, and so the same `dim_market` and `dim_channel` filter all three
-  facts.
+  filter stock measures.
 
-## Relationships
+## Relationships (Power BI)
 
 All relationships are one-to-many, single direction, from dimension to fact.
 
@@ -146,10 +200,98 @@ erDiagram
     dim_warehouse ||--o{ fact_inventory_snapshot : ""
 ```
 
-## Reconciliation support
+## Staging
 
-Each source extract comes with control totals (row count, units, net revenue
-per market and month). They are loaded unchanged into a `load_control` table
-with the file name and load timestamp. Reconciliation compares these totals
-with `fact_sales` and with Power BI measure output (KPI 14 in the
-[KPI dictionary](kpi_dictionary.md)).
+One table per source file, with the file's columns in the same order and
+names, all `text` and nullable, so empty strings, impossible dates and
+malformed numbers are stored exactly as received. The only constraints are on
+the metadata: `batch_id` (references `load_batch`), `source_file`,
+`source_row_number` (1-based data row, header excluded; primary key with the
+other two) and `ingested_at`.
+
+## Load control and reconciliation
+
+| Table | Grain | Purpose |
+| --- | --- | --- |
+| `load_batch` | Load run | Status (`running`, `succeeded`, `failed`) and timestamps |
+| `load_file` | Batch x source file | SHA-256 of the file; rows received, accepted, rejected, duplicate; accepted rows with an unknown reference |
+| `load_row` | Batch x file x source row | One disposition (`accepted`, `rejected`, `duplicate`) for each row that had any issue |
+| `validation_issue` | One issue | Rule, column, raw value and whether it blocks the row; many per `load_row` |
+| `sales_reconciliation` | Batch x month x document type | Control vs extract vs warehouse totals |
+
+Disposition and issues are separate, so a row with three issues is one
+rejected row. CHECKs on `load_file` enforce
+`rows_received = rows_accepted + rows_rejected + rows_duplicate` and
+`rows_unknown_reference <= rows_accepted`.
+
+`sales_reconciliation` keeps two kinds of figures apart:
+
+- `control_*`: independent totals from `sales_control_totals.csv`, produced
+  by the source system from its posted sales and not from the extract file;
+- everything else: computed by the ETL from the extract (`raw_*`,
+  `duplicate_*`, `rejected_*`) or from the warehouse (`loaded_*`).
+
+Equations (net amounts; line counts work the same way):
+
+```
+accepted    = raw - duplicate - rejected
+load_diff   = loaded - accepted                    -- must be 0
+unexplained = control - loaded - rejected          -- independent check
+```
+
+`unexplained` is non-zero when amounts were altered in the extract, are
+unreadable (counted in `rejected_unparsed_lines`), or a bad date moved a row
+into another month. Rows whose date cannot be parsed go to the
+`period_month IS NULL` bucket, which has no control figure. The ETL must not
+use the clean baseline or the corruption manifest; they are test fixtures.
+
+## Rules left to the ETL
+
+These span rows or tables, so they are validated in the load and reported as
+validation issues, not enforced by triggers:
+
+- a credit note references an `INV` line with the same customer, product,
+  warehouse, list price and unit cost, and is dated after it;
+- the cumulative returned quantity of an invoice line does not exceed the
+  invoiced quantity, and reversed discount does not exceed the original;
+- an invoice's `unit_standard_cost` equals the cost valid on its date;
+- the fact's `market_key` and `channel_key` match the customer on the
+  document date;
+- inventory `shipped_quantity` equals invoiced quantity for that day,
+  warehouse and SKU; opening stock equals the previous day's closing stock;
+- exact duplicate source rows: the first is accepted and later copies are
+  marked `duplicate`. Rows with the same key but different values are all
+  rejected.
+
+## Indexes
+
+Primary keys and unique constraints provide the indexes for business keys,
+the inventory and target grain (leading `date_key` for date filters) and cost
+lookups. Additional indexes:
+
+- `fact_sales (date_key)`: month and date-range reads for reconciliation
+  and partial reloads;
+- `fact_sales (original_document_number, original_line_number)`, partial,
+  for credit notes only: returned quantity per invoice line and FK checks;
+- `validation_issue (batch_id, source_file, source_row_number)`: issues per
+  source row;
+- the GiST index behind the cost-period exclusion constraint.
+
+Foreign-key columns on the facts are not indexed: dimension rows are not
+deleted, and Power BI imports whole tables. No performance has been measured
+yet.
+
+## Reporting views
+
+Each view keeps the grain of one warehouse table; facts are never joined to
+each other.
+
+| View | Grain |
+| --- | --- |
+| `dim_date`, `dim_market`, `dim_channel`, `dim_category`, `dim_product`, `dim_warehouse`, `dim_customer` | One row per dimension member (including -1) |
+| `fact_sales` | Invoice or credit note line; adds `is_return` |
+| `fact_inventory_snapshot` | Day x warehouse x SKU (semi-additive) |
+| `fact_sales_target` | Month x market x channel x category |
+| `sales_coverage` | One row: first and last sales date, last complete month |
+| `load_file_status` | Batch x source file |
+| `sales_reconciliation` | Batch x month x document type |

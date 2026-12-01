@@ -15,7 +15,7 @@ Aggregation terms used below:
 
 ### 1. Gross Sales
 - **Definition**: Invoiced value at list price, before trade discounts.
-- **Calculation**: `SUM(fact_sales.gross_sales_amount)`. Credit notes are
+- **Calculation**: `SUM(fact_sales.gross_amount)`. Credit notes are
   included with negative values.
 - **Aggregation**: Additive.
 - **Grain**: Invoice line (`fact_sales`).
@@ -24,21 +24,21 @@ Aggregation terms used below:
 - **Definition**: Share of gross sales given to retailers as discounts on the
   invoice, including promotional discounts. Off-invoice trade spend is not in
   the source, so this is not total trade spend.
-- **Calculation**: `SUM(trade_discount_amount) / SUM(gross_sales_amount)`.
+- **Calculation**: `SUM(discount_amount) / SUM(gross_amount)`.
 - **Aggregation**: Ratio.
 - **Grain**: Invoice line.
 
 ### 3. Net Revenue
 - **Definition**: Gross sales minus trade discounts, net of returns. Main
   revenue measure for all reporting.
-- **Calculation**: `SUM(fact_sales.net_revenue_amount)`, where
-  `net_revenue_amount = gross_sales_amount - trade_discount_amount` per line.
+- **Calculation**: `SUM(fact_sales.net_amount)`, where
+  `net_amount = gross_amount - discount_amount` per line.
 - **Aggregation**: Additive.
 - **Grain**: Invoice line.
 
 ### 4. Gross Profit
 - **Definition**: Net revenue minus cost of goods sold at standard cost.
-- **Calculation**: `SUM(net_revenue_amount) - SUM(cogs_amount)`.
+- **Calculation**: `SUM(net_amount) - SUM(cogs_amount)`.
 - **Aggregation**: Additive.
 - **Grain**: Invoice line.
 
@@ -50,7 +50,7 @@ Aggregation terms used below:
 
 ### 6. Sales Volume
 - **Definition**: Consumer units invoiced, net of returns.
-- **Calculation**: `SUM(fact_sales.invoiced_units)`.
+- **Calculation**: `SUM(fact_sales.quantity)`.
 - **Aggregation**: Additive.
 - **Grain**: Invoice line.
 
@@ -67,7 +67,7 @@ Aggregation terms used below:
 
 ### 8. Net Revenue Target Achievement %
 - **Definition**: Actual net revenue as a share of the budgeted net revenue.
-- **Calculation**: `Net Revenue / SUM(fact_sales_target.target_net_revenue)`.
+- **Calculation**: `Net Revenue / SUM(fact_sales_target.target_net_amount)`.
 - **Aggregation**: Ratio. Valid only for complete months and above, and only
   for the dimensions targets have (market, channel, category). Blank when
   filtered by day, customer, brand or SKU, or when the selection includes a
@@ -76,7 +76,7 @@ Aggregation terms used below:
 
 ### 9. Volume Target Achievement %
 - **Definition**: Actual sales volume as a share of the budgeted volume.
-- **Calculation**: `Sales Volume / SUM(fact_sales_target.target_units)`.
+- **Calculation**: `Sales Volume / SUM(fact_sales_target.target_quantity)`.
 - **Aggregation**: Ratio, with the same restrictions as KPI 8.
 - **Grain**: Month x market x channel x category.
 
@@ -85,8 +85,8 @@ Aggregation terms used below:
 ### 10. Closing Stock Units
 - **Definition**: Units on hand at end of day on the last snapshot date in the
   selected period.
-- **Calculation**: `SUM(fact_inventory_snapshot.on_hand_units)` for the latest
-  `snapshot_date` with data in the period.
+- **Calculation**: `SUM(fact_inventory_snapshot.closing_quantity)` for the latest
+  snapshot date with data in the period.
 - **Aggregation**: Semi-additive.
 - **Grain**: Day x SKU x warehouse (`fact_inventory_snapshot`).
 
@@ -109,7 +109,7 @@ Aggregation terms used below:
 
 ### 13. Out-of-Stock Rate %
 - **Definition**: Share of active SKU-warehouse-days with zero units on hand.
-- **Calculation**: `COUNT(snapshot rows with on_hand_units = 0) /
+- **Calculation**: `COUNT(snapshot rows with closing_quantity = 0) /
   COUNT(snapshot rows)` for products active on the snapshot date.
 - **Aggregation**: Ratio. Unlike closing stock, this one counts all days in
   the period.
@@ -118,10 +118,12 @@ Aggregation terms used below:
 ## Data quality
 
 ### 14. Net Revenue Reconciliation Variance
-- **Definition**: Difference between net revenue in the source control totals
-  and net revenue at a later stage (PostgreSQL fact table, Power BI measure).
-- **Calculation**: `stage net revenue - source control net revenue`, per market
-  and month. Expected value is 0; tolerance EUR 0.01.
-- **Aggregation**: Additive across markets and months, but reviewed at market x
-  month so that offsetting errors are not hidden.
-- **Grain**: Market x month x load stage.
+- **Definition**: Net revenue the source system reports as posted that is
+  neither loaded into the warehouse nor explicitly rejected by the load.
+- **Calculation**: `control_net_amount - loaded_net_amount - rejected_net_amount`
+  (`warehouse.sales_reconciliation.unexplained_net_difference`), per month and
+  document type. Expected value is 0. Rows with altered or unreadable amounts,
+  or moved to another month by an invalid date, make it non-zero.
+- **Aggregation**: Additive across months, but reviewed per month and document
+  type so that offsetting errors are not hidden.
+- **Grain**: Load batch x month x document type.

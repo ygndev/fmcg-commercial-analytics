@@ -46,15 +46,44 @@ python -m pytest
 The first command writes the synthetic source extract to `data/source/` and
 evaluation fixtures to `data/evaluation/` (about 160 MB, not in Git).
 
+### PostgreSQL warehouse
+
+Requires PostgreSQL 15 or newer (developed on 17) and `psql`. Create an empty
+database and run the scripts in one transaction:
+
+```
+createdb fmcg_dev
+psql -d fmcg_dev -v ON_ERROR_STOP=1 --single-transaction -f sql/init.sql
+```
+
+`init.sql` only creates objects. On a database that already has the schemas
+it fails on the first statement and rolls back; nothing is dropped. To start
+over, drop the database yourself (`dropdb fmcg_dev`). Connection details come
+from the usual `PG*` environment variables or a `.pgpass` file; no
+credentials are stored in the repository.
+
+The SQL tests run inside a transaction that is rolled back, and only in a
+database whose name ends in `_test`:
+
+```
+psql -d fmcg_warehouse_test -v ON_ERROR_STOP=1 -f sql/tests/warehouse_tests.sql
+```
+
+Pytest runs them as well, on a database it drops and recreates
+(`fmcg_warehouse_test`), when `FMCG_TEST_PG` names a test server, for example
+`FMCG_TEST_PG="host=localhost port=5432 user=postgres"`. Set `FMCG_PSQL` if
+`psql` is not on `PATH`. Without `FMCG_TEST_PG` these tests are skipped.
+
 ## Status
 
-Phase 01 (requirements and design) and Phase 02 (synthetic source data) are
-complete. There is no database, ETL or report yet.
+Phases 01-03 are complete: requirements and design, synthetic source data,
+and the PostgreSQL schema (staging, warehouse, reporting). There is no ETL,
+loaded data or report yet.
 
 Planned order of work:
 
 1. ~~Synthetic source data generation~~ (done)
-2. PostgreSQL schema and load
+2. ~~PostgreSQL schema~~ (done); loading (ETL) is next
 3. Data quality and reconciliation checks (Pytest)
 4. Report wireframes (Figma)
 5. Power BI semantic model, DAX measures and report

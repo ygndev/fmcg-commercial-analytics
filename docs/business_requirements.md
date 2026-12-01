@@ -73,17 +73,20 @@ General requirements:
 - Actuals are compared with targets only for complete months. Targets are not
   pro-rated for partial months.
 - The fiscal year equals the calendar year.
-- Source data arrives as daily file extracts with control totals (row count,
-  units, net revenue) produced by the source system.
+- Source data arrives as file extracts with control totals (line count,
+  quantity, net revenue per month and document type) produced independently
+  by the source system.
 
 ## Acceptance criteria
 
-1. Row counts and net revenue per market and month match the source control
-   totals exactly for counts and within EUR 0.01 for amounts, at each stage:
-   source extract, PostgreSQL fact table, Power BI measure.
-2. Every fact row resolves to a dimension row. Unmatched codes are loaded
-   against an "Unknown" member and listed on the data quality page, so totals
-   still reconcile to source.
+1. For each month and document type, sales lines and net revenue reconcile
+   exactly (to the cent) between stages: loaded = extract - duplicates -
+   rejected, and control total = loaded + rejected + a listed unexplained
+   difference. Power BI measures equal the PostgreSQL fact table.
+2. Every fact row resolves to a dimension row. Sales lines with codes not
+   found in master data are loaded against an "Unknown" member and listed on
+   the data quality page; rows with missing or invalid mandatory values are
+   rejected and listed, never assigned to "Unknown".
 3. Stock measures at month, quarter or year level return the last available
    daily snapshot in the period, not a sum of daily values.
 4. Target measures return blank when the date filter is below month level or

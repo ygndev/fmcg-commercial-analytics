@@ -1,0 +1,95 @@
+-- Load monitoring and reconciliation. The ETL writes these tables; nothing
+-- here reads the clean baseline or the corruption manifest.
+
+CREATE TABLE warehouse.load_batch (
+    batch_id    bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    started_at  timestamptz NOT NULL DEFAULT now(),
+    finished_at timestamptz,
+    status      text NOT NULL DEFAULT 'running'
+                CHECK (status IN ('running', 'succeeded', 'failed')),
+    CHECK ((status = 'running') = (finished_at IS NULL)),
+    CHECK (finished_at >= started_at)
+);
+
+-- One row per source file read in a batch. The ETL inserts it with zero
+-- counts before reading the file and updates the counts at the end.
+CREATE TABLE warehouse.load_file (
+    batch_id               bigint NOT NULL REFERENCES warehouse.load_batch,
+    source_file            text NOT NULL,
+    file_sha256            char(64) NOT NULL,
+    rows_received          integer NOT NULL DEFAULT 0 CHECK (rows_received >= 0),
+    rows_accepted          integer NOT NULL DEFAULT 0 CHECK (rows_accepted >= 0),
+    rows_rejected          integer NOT NULL DEFAULT 0 CHECK (rows_rejected >= 0),
+    rows_duplicate         integer NOT NULL DEFAULT 0 CHECK (rows_duplicate >= 0),
+    -- Accepted rows loaded against an unknown (-1) dimension member.
+    rows_unknown_reference integer NOT NULL DEFAULT 0 CHECK (rows_unknown_reference >= 0),
+    PRIMARY KEY (batch_id, source_file),
+    -- Every source row has exactly one disposition.
+    CHECK (rows_received = rows_accepted + rows_rejected + rows_duplicate),
+    CHECK (rows_unknown_reference <= rows_accepted)
+);
+
+-- Disposition of each source row that had at least one validation issue.
+-- Rows without issues are accepted and not listed. One row per source row,
+-- so a row with several issues is still counted once.
+CREATE TABLE warehouse.load_row (
+    batch_id          bigint NOT NULL,
+    source_file       text NOT NULL,
+    source_row_number integer NOT NULL CHECK (source_row_number > 0),
+    disposition       text NOT NULL CHECK (disposition IN ('accepted', 'rejected', 'duplicate')),
+    PRIMARY KEY (batch_id, source_file, source_row_number),
+    FOREIGN KEY (batch_id, source_file) REFERENCES warehouse.load_file
+);
+
+CREATE TABLE warehouse.validation_issue (
+    issue_id          bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    batch_id          bigint NOT NULL,
+    source_file       text NOT NULL,
+    source_row_number integer NOT NULL,
+    rule_code         text NOT NULL,   -- e.g. missing_value, unknown_customer, net_mismatch
+    column_name       text,            -- NULL for rules on the whole row
+    raw_value         text,
+    is_blocking       boolean NOT NULL, -- true when the issue rejects the row
+    FOREIGN KEY (batch_id, source_file, source_row_number) REFERENCES warehouse.load_row
+);
+-- Issues are read per source row; the primary key does not cover that.
+CREATE INDEX validation_issue_row_idx
+    ON warehouse.validation_issue (batch_id, source_file, source_row_number);
+
+-- Sales reconciliation per batch, month and document type. control_* come
+-- from the source system's control file; every other figure is computed by
+-- the ETL from the extract or the warehouse. Amounts sum only parseable
+-- values; rejected rows with an unreadable net amount are counted separately.
+CREATE TABLE warehouse.sales_reconciliation (
+    batch_id                  bigint NOT NULL REFERENCES warehouse.load_batch,
+    period_month              date CHECK (period_month = date_trunc('month', period_month)),
+                              -- NULL: rows whose date could not be parsed
+    document_type             text NOT NULL,
+    control_line_count        integer,          -- NULL when the control file has no row
+    control_net_amount        numeric(16, 2),
+    raw_line_count            integer NOT NULL,
+    raw_net_amount            numeric(16, 2) NOT NULL,
+    duplicate_line_count      integer NOT NULL,
+    duplicate_net_amount      numeric(16, 2) NOT NULL,
+    rejected_line_count       integer NOT NULL,
+    rejected_net_amount       numeric(16, 2) NOT NULL,
+    rejected_unparsed_lines   integer NOT NULL,  -- rejected lines without a readable net amount
+    loaded_line_count         integer NOT NULL,
+    loaded_net_amount         numeric(16, 2) NOT NULL,
+    accepted_line_count       integer GENERATED ALWAYS AS
+                              (raw_line_count - duplicate_line_count - rejected_line_count) STORED,
+    accepted_net_amount       numeric(16, 2) GENERATED ALWAYS AS
+                              (raw_net_amount - duplicate_net_amount - rejected_net_amount) STORED,
+    -- Should be 0: the ETL loaded exactly what it accepted.
+    load_net_difference       numeric(16, 2) GENERATED ALWAYS AS
+                              (loaded_net_amount - (raw_net_amount - duplicate_net_amount
+                                                    - rejected_net_amount)) STORED,
+    -- Independent check: what the source system posted, less what was loaded
+    -- or explicitly rejected. Altered or unreadable amounts and rows moved to
+    -- another month by a bad date end up here.
+    unexplained_line_difference integer GENERATED ALWAYS AS
+                              (control_line_count - loaded_line_count - rejected_line_count) STORED,
+    unexplained_net_difference numeric(16, 2) GENERATED ALWAYS AS
+                              (control_net_amount - loaded_net_amount - rejected_net_amount) STORED,
+    UNIQUE NULLS NOT DISTINCT (batch_id, period_month, document_type)
+);
