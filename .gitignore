@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+
+# Local secrets (database credentials)
+.env
+
+# Power BI project (PBIP) local files
+.pbi/localSettings.json
+.pbi/cache.abf
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

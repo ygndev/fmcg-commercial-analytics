@@ -1,0 +1,14 @@
+[project]
+name = "fmcg-commercial-analytics"
+version = "0.1.0"
+description = "Commercial and operational reporting for a fictional European FMCG company."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "pandas>=2.2",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+]
