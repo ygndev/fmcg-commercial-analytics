@@ -24,8 +24,8 @@ Three fact tables at different grains share conformed dimensions.
 | `dim_market` | One row per market | `market_key` | market code, name, region |
 | `dim_channel` | One row per channel | `channel_key` | channel name |
 | `dim_category` | One row per category | `category_key` | category name |
-| `dim_product` | One row per SKU | `product_key` | sku_code, name, brand, `category_key`, pack size, units per case, launch date, delist date |
-| `dim_customer` | One row per retailer account | `customer_key` | customer_code, name, retail group, current market, current channel |
+| `dim_product` | One row per SKU | `product_key` | sku_code, name, brand, `category_key`, pack size, units per case, launch date |
+| `dim_customer` | One row per retailer account | `customer_key` | customer_code, name, customer tier, current market, current channel |
 | `dim_warehouse` | One row per warehouse | `warehouse_key` | warehouse code, name, city |
 
 `dim_category` is separate from `dim_product` because targets are set at
@@ -39,19 +39,19 @@ category level and need a dimension they can join to (see below).
 
 | Column | Notes |
 | --- | --- |
-| `invoice_number`, `invoice_line_number` | Degenerate dimension; unique together |
-| `order_number` | Degenerate dimension |
-| `date_key` | Invoice date |
-| `product_key`, `customer_key` | |
+| `invoice_number`, `invoice_line_number` | Degenerate dimension (invoice or credit note number); unique together |
+| `original_invoice_number`, `original_invoice_line_number` | Credit note lines only: the invoice line being reversed |
+| `date_key` | Invoice or credit note date |
+| `product_key`, `customer_key`, `warehouse_key` | Warehouse that shipped the goods or received the return |
 | `market_key`, `channel_key` | Customer's market and channel on the invoice date |
 | `is_return` | True for credit note lines |
-| `ordered_units` | 0 on return lines |
 | `invoiced_units` | Negative on return lines |
 | `gross_sales_amount`, `trade_discount_amount`, `net_revenue_amount` | Negative on return lines |
-| `cogs_amount` | `invoiced_units` x standard cost on the invoice date |
+| `cogs_amount` | `invoiced_units` x standard cost on the original invoice date |
 
-Line grain keeps row counts comparable with the source extract and supports
-order fill rate. All measures are additive.
+Line grain keeps row counts comparable with the source extract. All measures
+are additive. Ordered quantities are not in the source, so there is no order
+fill rate.
 
 ### `fact_inventory_snapshot`: periodic snapshot grain
 
@@ -65,8 +65,9 @@ order fill rate. All measures are additive.
 | `on_hand_units` | Never negative |
 | `stock_value_amount` | `on_hand_units` x standard cost on the snapshot date |
 
-A row exists for every active SKU and warehouse each day, including zero stock,
-so that out-of-stock days can be counted. Stock measures are semi-additive:
+A row exists for every SKU the warehouse stocks, for each day from the SKU's
+launch, including zero stock, so that out-of-stock days can be
+counted. Stock measures are semi-additive:
 sum across product, warehouse and market; take the last snapshot across time.
 
 ### `fact_sales_target`: periodic plan grain
@@ -89,7 +90,7 @@ sum across product, warehouse and market; take the last snapshot across time.
 | Geography | Market | Market (via warehouse) | Market |
 | Channel | Yes | No | Yes |
 | Customer | Yes | No | No |
-| Warehouse | No | Yes | No |
+| Warehouse | Yes | Yes | No |
 | Time aggregation | Sum | Last snapshot | Sum |
 
 Decisions:
@@ -124,7 +125,7 @@ All relationships are one-to-many, single direction, from dimension to fact.
 | `dim_category` | `dim_product`, `fact_sales_target` | `category_key` |
 | `dim_product` | `fact_sales`, `fact_inventory_snapshot` | `product_key` |
 | `dim_customer` | `fact_sales` | `customer_key` |
-| `dim_warehouse` | `fact_inventory_snapshot` | `warehouse_key` |
+| `dim_warehouse` | `fact_sales`, `fact_inventory_snapshot` | `warehouse_key` |
 
 ```mermaid
 erDiagram
@@ -141,6 +142,7 @@ erDiagram
     dim_product ||--o{ fact_sales : ""
     dim_product ||--o{ fact_inventory_snapshot : ""
     dim_customer ||--o{ fact_sales : ""
+    dim_warehouse ||--o{ fact_sales : ""
     dim_warehouse ||--o{ fact_inventory_snapshot : ""
 ```
 
@@ -149,5 +151,5 @@ erDiagram
 Each source extract comes with control totals (row count, units, net revenue
 per market and month). They are loaded unchanged into a `load_control` table
 with the file name and load timestamp. Reconciliation compares these totals
-with `fact_sales` and with Power BI measure output (KPI 15 in the
+with `fact_sales` and with Power BI measure output (KPI 14 in the
 [KPI dictionary](kpi_dictionary.md)).

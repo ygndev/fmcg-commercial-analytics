@@ -20,12 +20,11 @@ Aggregation terms used below:
 - **Aggregation**: Additive.
 - **Grain**: Invoice line (`fact_sales`).
 
-### 2. Trade Spend Rate %
-- **Definition**: Share of gross sales given back to retailers as invoice
-  discounts and allowances.
+### 2. On-Invoice Discount Rate %
+- **Definition**: Share of gross sales given to retailers as discounts on the
+  invoice, including promotional discounts. Off-invoice trade spend is not in
+  the source, so this is not total trade spend.
 - **Calculation**: `SUM(trade_discount_amount) / SUM(gross_sales_amount)`.
-  Off-invoice payments (retailer bonuses, marketing fees) are not in the source
-  and are excluded.
 - **Aggregation**: Ratio.
 - **Grain**: Invoice line.
 
@@ -69,9 +68,10 @@ Aggregation terms used below:
 ### 8. Net Revenue Target Achievement %
 - **Definition**: Actual net revenue as a share of the budgeted net revenue.
 - **Calculation**: `Net Revenue / SUM(fact_sales_target.target_net_revenue)`.
-- **Aggregation**: Ratio. Valid only for full months and above, and only for
-  the dimensions targets have (market, channel, category). Blank when filtered
-  by day, customer, brand or SKU.
+- **Aggregation**: Ratio. Valid only for complete months and above, and only
+  for the dimensions targets have (market, channel, category). Blank when
+  filtered by day, customer, brand or SKU, or when the selection includes a
+  month not yet complete in the loaded data. Targets are not pro-rated.
 - **Grain**: Month x market x channel x category (`fact_sales_target`).
 
 ### 9. Volume Target Achievement %
@@ -82,14 +82,7 @@ Aggregation terms used below:
 
 ## Operations
 
-### 10. Order Fill Rate %
-- **Definition**: Share of ordered units that were delivered.
-- **Calculation**: `SUM(invoiced_units) / SUM(ordered_units)` over invoice
-  lines where `is_return = false`.
-- **Aggregation**: Ratio.
-- **Grain**: Invoice line (one invoice line per order line).
-
-### 11. Closing Stock Units
+### 10. Closing Stock Units
 - **Definition**: Units on hand at end of day on the last snapshot date in the
   selected period.
 - **Calculation**: `SUM(fact_inventory_snapshot.on_hand_units)` for the latest
@@ -97,14 +90,14 @@ Aggregation terms used below:
 - **Aggregation**: Semi-additive.
 - **Grain**: Day x SKU x warehouse (`fact_inventory_snapshot`).
 
-### 12. Closing Stock Value
+### 11. Closing Stock Value
 - **Definition**: Closing stock valued at standard cost.
 - **Calculation**: `SUM(fact_inventory_snapshot.stock_value_amount)` for the
   latest snapshot date in the period.
 - **Aggregation**: Semi-additive.
 - **Grain**: Day x SKU x warehouse.
 
-### 13. Days of Cover
+### 12. Days of Cover
 - **Definition**: How many days current stock would last at recent demand.
 - **Calculation**: `Closing Stock Units / (Sales Volume over the 28 days ending
   on the closing snapshot date / 28)`, using non-return lines only. Blank when
@@ -114,7 +107,7 @@ Aggregation terms used below:
 - **Grain**: Combines inventory (day x SKU x warehouse) with sales (invoice
   line); joined on product, market and date.
 
-### 14. Out-of-Stock Rate %
+### 13. Out-of-Stock Rate %
 - **Definition**: Share of active SKU-warehouse-days with zero units on hand.
 - **Calculation**: `COUNT(snapshot rows with on_hand_units = 0) /
   COUNT(snapshot rows)` for products active on the snapshot date.
@@ -124,7 +117,7 @@ Aggregation terms used below:
 
 ## Data quality
 
-### 15. Net Revenue Reconciliation Variance
+### 14. Net Revenue Reconciliation Variance
 - **Definition**: Difference between net revenue in the source control totals
   and net revenue at a later stage (PostgreSQL fact table, Power BI measure).
 - **Calculation**: `stage net revenue - source control net revenue`, per market

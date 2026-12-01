@@ -7,6 +7,9 @@ __pycache__/
 build/
 dist/
 
+# Generated datasets (rebuild with python -m fmcg_analytics.datagen.generate)
+data/
+
 # Local secrets (database credentials)
 .env
 

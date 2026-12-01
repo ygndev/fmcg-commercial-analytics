@@ -32,15 +32,28 @@ non-euro markets, real-time refresh.
 - [Business requirements](docs/business_requirements.md)
 - [KPI dictionary](docs/kpi_dictionary.md)
 - [Data model](docs/data_model.md)
+- [Synthetic source data](docs/source_data.md)
+
+## Usage
+
+Requires Python 3.11 or newer with NumPy and Pandas; tests use Pytest.
+
+```
+python -m fmcg_analytics.datagen.generate --out data
+python -m pytest
+```
+
+The first command writes the synthetic source extract to `data/source/` and
+evaluation fixtures to `data/evaluation/` (about 160 MB, not in Git).
 
 ## Status
 
-Phase 01 (requirements and design) is complete. There is no code, dataset,
-database or report yet.
+Phase 01 (requirements and design) and Phase 02 (synthetic source data) are
+complete. There is no database, ETL or report yet.
 
 Planned order of work:
 
-1. Synthetic source data generation (Python, Pandas)
+1. ~~Synthetic source data generation~~ (done)
 2. PostgreSQL schema and load
 3. Data quality and reconciliation checks (Pytest)
 4. Report wireframes (Figma)
@@ -48,5 +61,5 @@ Planned order of work:
 
 ## Stack
 
-Python 3.12, Pandas, PostgreSQL, SQL, Power BI Desktop (DAX, Power Query),
+Python 3.11+, Pandas, PostgreSQL, SQL, Power BI Desktop (DAX, Power Query),
 Figma, Pytest, Git.
