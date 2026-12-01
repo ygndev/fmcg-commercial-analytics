@@ -78,6 +78,26 @@ def _sales_lines(sales, dates, customers, products, warehouses, promotions) -> p
     ]].reset_index(drop=True)
 
 
+def _sales_control_totals(sales: pd.DataFrame, dates) -> pd.DataFrame:
+    """Totals the source system reports for its posted sales, per month and document type.
+
+    Built from the posted lines, not from the extract file, so extract problems
+    (duplicates, altered or unreadable values) show up as differences.
+    """
+    totals = (
+        pd.DataFrame({
+            "period_month": pd.Series(dates[sales["day"]]).str[:7],
+            "document_type": sales["document_type"].to_numpy(),
+            "quantity": sales["quantity"].to_numpy(),
+            "net": sales["net"].to_numpy(),
+        })
+        .groupby(["period_month", "document_type"], as_index=False)
+        .agg(line_count=("net", "size"), quantity=("quantity", "sum"), net=("net", "sum"))
+    )
+    totals["net_amount"] = format_cents(totals["net"])
+    return totals[["period_month", "document_type", "line_count", "quantity", "net_amount"]]
+
+
 def build_clean_tables(cfg: Config) -> dict[str, pd.DataFrame]:
     """Build all clean source files as all-str DataFrames, keyed by file name."""
     rng_masters, rng_sim = (np.random.default_rng(s) for s in np.random.SeedSequence(cfg.seed).spawn(2))
@@ -121,6 +141,7 @@ def build_clean_tables(cfg: Config) -> dict[str, pd.DataFrame]:
                                     "channel_code", "customer_tier", "warehouse_code"]],
         "warehouses.csv": warehouses[["warehouse_code", "warehouse_name", "city", "market_code"]],
         "sales_lines.csv": _sales_lines(sales, dates, customers, products, warehouses, promotions),
+        "sales_control_totals.csv": _sales_control_totals(sales, dates),
         "inventory_snapshots.csv": pd.DataFrame({
             "snapshot_date": dates[snapshots["day"]],
             "warehouse_code": warehouses["warehouse_code"].to_numpy()[snapshots["warehouse_idx"]],

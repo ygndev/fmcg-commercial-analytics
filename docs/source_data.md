@@ -41,10 +41,17 @@ The ETL must not read `data/evaluation/` to repair source data.
 | `sales_lines.csv` | Invoice or credit note line | `document_number`, `line_number` |
 | `inventory_snapshots.csv` | Day x warehouse x SKU, end of day | `snapshot_date`, `warehouse_code`, `sku_code` |
 | `sales_targets.csv` | Month x market x channel x category | `target_month`, `market_code`, `channel_code`, `category_code` |
+| `sales_control_totals.csv` | Month x document type | `period_month`, `document_type` |
 
-`standard_costs.csv` is not one of the tables in the
-[data model](data_model.md). It is needed to value stock and to check COGS on
-invoice lines. `valid_to` is inclusive; the current cost has `9999-12-31`.
+`standard_costs.csv` feeds `warehouse.product_standard_cost` (see the
+[data model](data_model.md)). `valid_to` is inclusive; the current cost has
+`9999-12-31`.
+
+`sales_control_totals.csv` holds the line count, quantity and net amount the
+source system reports for its posted sales. It is computed from the posted
+lines before the extract is corrupted and is never corrupted itself, so it is
+independent evidence for reconciliation: duplicates, altered amounts and bad
+dates in `sales_lines.csv` show up as differences against it.
 
 `sales_lines.csv` holds invoices (`document_type = INV`) and credit notes
 (`CRN`). Credit notes have negative quantities and amounts, a `return_reason`,
@@ -144,7 +151,5 @@ duplicates, `column` and the values are empty.
 - One price list for all markets and channels; no price elasticity.
 - Customers never change channel, warehouse or market; no SKUs are delisted.
 - Promotions are not in a separate file; only their codes appear on lines.
-- Source control totals, which the acceptance criteria refer to, are not
-  generated yet.
 - Behaviour comes from simple rules with fixed parameters. It is meant to be
   plausible and explainable, not calibrated to any real market.

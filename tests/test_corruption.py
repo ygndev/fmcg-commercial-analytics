@@ -94,6 +94,14 @@ def test_dirty_data_shows_the_expected_problems(files):
     assert dirty["sales_targets.csv"].duplicated(TARGET_ID).sum() == count["duplicate_target_key"]
 
 
+def test_control_totals_describe_posted_sales_not_the_extract(files):
+    clean, dirty, manifest = files
+    control = dirty["sales_control_totals.csv"]
+    pd.testing.assert_frame_equal(control, clean["sales_control_totals.csv"])
+    duplicates = (manifest["scenario"] == "duplicate_invoice_line").sum()
+    assert len(dirty["sales_lines.csv"]) - control["line_count"].astype(int).sum() == duplicates
+
+
 def test_zero_rates_leave_data_untouched(files):
     clean, _, _ = files
     dirty, manifest = corrupt(clean, np.random.default_rng(0), {k: 0.0 for k in DEFAULT_RATES})

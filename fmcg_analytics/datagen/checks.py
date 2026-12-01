@@ -16,6 +16,7 @@ MONEY_COLUMNS = {
                         "unit_standard_cost", "cost_amount"],
     "standard_costs.csv": ["standard_unit_cost"],
     "sales_targets.csv": ["target_net_revenue"],
+    "sales_control_totals.csv": ["net_amount"],
 }
 INT_COLUMNS = {
     "products.csv": ["units_per_case"],
@@ -23,6 +24,7 @@ INT_COLUMNS = {
     "inventory_snapshots.csv": ["opening_qty", "received_qty", "returned_qty", "shipped_qty",
                                 "closing_qty"],
     "sales_targets.csv": ["target_quantity"],
+    "sales_control_totals.csv": ["line_count", "quantity"],
 }
 # valid_to stays text: its open end 9999-12-31 is outside the pandas date range.
 DATE_COLUMNS = {
@@ -89,6 +91,7 @@ def validate_clean(t: dict[str, pd.DataFrame], start, end) -> dict[str, int]:
         refs("sales_targets.csv", col, ref_name, col)
 
     _check_sales(t, start, end, v)
+    _check_control_totals(t, v)
     _check_inventory(t, start, end, v)
 
     targets = t["sales_targets.csv"]
@@ -155,6 +158,21 @@ def _check_sales(t, start, end, v):
     )
     v["sales_lines.csv: returned quantity > invoiced"] = int((-totals["returned"] > totals["invoiced"]).sum())
     v["sales_lines.csv: reversed discount > invoiced"] = int((-totals["reversed"] > totals["discount"]).sum())
+
+
+def _check_control_totals(t, v):
+    s = t["sales_lines.csv"]
+    month = s["document_date"].dt.strftime("%Y-%m").rename("period_month")
+    actual = s.groupby([month, "document_type"]).agg(
+        line_count=("net_amount", "size"), quantity=("quantity", "sum"), net_amount=("net_amount", "sum")
+    )
+    control = t["sales_control_totals.csv"].set_index(["period_month", "document_type"])
+    joined = control.join(actual, how="outer", rsuffix="_lines")
+    differs = False
+    for col in ["line_count", "quantity", "net_amount"]:
+        differs = differs | (joined[col] != joined[f"{col}_lines"])
+    v["sales_control_totals.csv: totals differ from sales lines"] = int(differs.sum())
+    v["sales_control_totals.csv: duplicate key"] = int(control.index.duplicated().sum())
 
 
 def _check_inventory(t, start, end, v):
