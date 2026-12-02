@@ -1,0 +1,261 @@
+context_id,description,measure,value
+1,all data,gross_sales,326627873.190000
+1,all data,on_invoice_discount_rate,0.135736
+1,all data,net_revenue,282292600.380000
+1,all data,gross_profit,102301786.980000
+1,all data,gross_margin,0.362396
+1,all data,sales_volume,83960453.000000
+1,all data,net_revenue_prior_year,
+1,all data,growth_vs_prior_year,
+1,all data,comparable_actual,195200113.320000
+1,all data,comparable_target,193775812.000000
+1,all data,target_achievement,1.007350
+1,all data,volume_target_achievement,1.008887
+1,all data,target_coverage_share,0.691482
+1,all data,closing_date,20251231.000000
+1,all data,closing_stock_units,1427158.000000
+1,all data,closing_stock_value,3156460.720000
+1,all data,closing_coverage,0.999120
+1,all data,days_of_cover,16.852804
+1,all data,out_of_stock_rate,0.061130
+1,all data,return_rate,0.003293
+2,year 2024,gross_sales,111356764.020000
+2,year 2024,on_invoice_discount_rate,0.136967
+2,year 2024,net_revenue,96104575.950000
+2,year 2024,gross_profit,34629002.310000
+2,year 2024,gross_margin,0.360326
+2,year 2024,sales_volume,28567301.000000
+2,year 2024,net_revenue_prior_year,85747216.020000
+2,year 2024,growth_vs_prior_year,0.120789
+2,year 2024,comparable_actual,95100071.320000
+2,year 2024,comparable_target,91516064.000000
+2,year 2024,target_achievement,1.039163
+2,year 2024,volume_target_achievement,1.037677
+2,year 2024,target_coverage_share,0.989548
+2,year 2024,closing_date,20241231.000000
+2,year 2024,closing_stock_units,1417268.000000
+2,year 2024,closing_stock_value,3148095.540000
+2,year 2024,closing_coverage,0.999096
+2,year 2024,days_of_cover,16.557505
+2,year 2024,out_of_stock_rate,0.059677
+2,year 2024,return_rate,0.003170
+3,year 2025,gross_sales,116072316.090000
+3,year 2025,on_invoice_discount_rate,0.134670
+3,year 2025,net_revenue,100440808.410000
+3,year 2025,gross_profit,37403183.210000
+3,year 2025,gross_margin,0.372390
+3,year 2025,sales_volume,29071112.000000
+3,year 2025,net_revenue_prior_year,96104575.950000
+3,year 2025,growth_vs_prior_year,0.045120
+3,year 2025,comparable_actual,100100042.000000
+3,year 2025,comparable_target,102259748.000000
+3,year 2025,target_achievement,0.978880
+3,year 2025,volume_target_achievement,0.982257
+3,year 2025,target_coverage_share,0.996607
+3,year 2025,closing_date,20251231.000000
+3,year 2025,closing_stock_units,1427158.000000
+3,year 2025,closing_stock_value,3156460.720000
+3,year 2025,closing_coverage,0.999120
+3,year 2025,days_of_cover,16.852804
+3,year 2025,out_of_stock_rate,0.059475
+3,year 2025,return_rate,0.003519
+4,month 2025-03,gross_sales,9577331.880000
+4,month 2025-03,on_invoice_discount_rate,0.140799
+4,month 2025-03,net_revenue,8228857.160000
+4,month 2025-03,gross_profit,3046734.860000
+4,month 2025-03,gross_margin,0.370250
+4,month 2025-03,sales_volume,2318519.000000
+4,month 2025-03,net_revenue_prior_year,7742507.200000
+4,month 2025-03,growth_vs_prior_year,0.062816
+4,month 2025-03,comparable_actual,8215473.690000
+4,month 2025-03,comparable_target,8272031.000000
+4,month 2025-03,target_achievement,0.993163
+4,month 2025-03,volume_target_achievement,1.013152
+4,month 2025-03,target_coverage_share,0.998374
+4,month 2025-03,closing_date,20250331.000000
+4,month 2025-03,closing_stock_units,1362910.000000
+4,month 2025-03,closing_stock_value,3103003.780000
+4,month 2025-03,closing_coverage,1.000000
+4,month 2025-03,days_of_cover,17.383724
+4,month 2025-03,out_of_stock_rate,0.057462
+4,month 2025-03,return_rate,0.003105
+5,"market DE, all years",gross_sales,81352122.840000
+5,"market DE, all years",on_invoice_discount_rate,0.131345
+5,"market DE, all years",net_revenue,70666930.100000
+5,"market DE, all years",gross_profit,25207177.420000
+5,"market DE, all years",gross_margin,0.356704
+5,"market DE, all years",sales_volume,20891198.000000
+5,"market DE, all years",net_revenue_prior_year,
+5,"market DE, all years",growth_vs_prior_year,
+5,"market DE, all years",comparable_actual,48663647.320000
+5,"market DE, all years",comparable_target,47811662.000000
+5,"market DE, all years",target_achievement,1.017820
+5,"market DE, all years",volume_target_achievement,1.021372
+5,"market DE, all years",target_coverage_share,0.688634
+5,"market DE, all years",closing_date,20251231.000000
+5,"market DE, all years",closing_stock_units,352622.000000
+5,"market DE, all years",closing_stock_value,810254.040000
+5,"market DE, all years",closing_coverage,0.994536
+5,"market DE, all years",days_of_cover,15.378769
+5,"market DE, all years",out_of_stock_rate,0.058711
+5,"market DE, all years",return_rate,0.003011
+6,"category BEV, 2025",gross_sales,13576827.510000
+6,"category BEV, 2025",on_invoice_discount_rate,0.137012
+6,"category BEV, 2025",net_revenue,11716644.650000
+6,"category BEV, 2025",gross_profit,4512516.170000
+6,"category BEV, 2025",gross_margin,0.385137
+6,"category BEV, 2025",sales_volume,7336724.000000
+6,"category BEV, 2025",net_revenue_prior_year,11047408.640000
+6,"category BEV, 2025",growth_vs_prior_year,0.060579
+6,"category BEV, 2025",comparable_actual,11686963.410000
+6,"category BEV, 2025",comparable_target,11741720.000000
+6,"category BEV, 2025",target_achievement,0.995337
+6,"category BEV, 2025",volume_target_achievement,0.997391
+6,"category BEV, 2025",target_coverage_share,0.997467
+6,"category BEV, 2025",closing_date,20251231.000000
+6,"category BEV, 2025",closing_stock_units,295098.000000
+6,"category BEV, 2025",closing_stock_value,286901.400000
+6,"category BEV, 2025",closing_coverage,1.000000
+6,"category BEV, 2025",days_of_cover,16.194409
+6,"category BEV, 2025",out_of_stock_rate,0.059147
+6,"category BEV, 2025",return_rate,0.003481
+7,"channel DISC, 2025",gross_sales,20506479.950000
+7,"channel DISC, 2025",on_invoice_discount_rate,0.185450
+7,"channel DISC, 2025",net_revenue,16703560.320000
+7,"channel DISC, 2025",gross_profit,5620302.110000
+7,"channel DISC, 2025",gross_margin,0.336473
+7,"channel DISC, 2025",sales_volume,5204574.000000
+7,"channel DISC, 2025",net_revenue_prior_year,15960610.290000
+7,"channel DISC, 2025",growth_vs_prior_year,0.046549
+7,"channel DISC, 2025",comparable_actual,16594750.920000
+7,"channel DISC, 2025",comparable_target,17292943.000000
+7,"channel DISC, 2025",target_achievement,0.959626
+7,"channel DISC, 2025",volume_target_achievement,0.976657
+7,"channel DISC, 2025",target_coverage_share,0.993486
+7,"channel DISC, 2025",closing_date,
+7,"channel DISC, 2025",closing_stock_units,
+7,"channel DISC, 2025",closing_stock_value,
+7,"channel DISC, 2025",closing_coverage,
+7,"channel DISC, 2025",days_of_cover,
+7,"channel DISC, 2025",out_of_stock_rate,
+7,"channel DISC, 2025",return_rate,0.002391
+8,"2025, market DE, channel HSM, category SNK",gross_sales,2384704.630000
+8,"2025, market DE, channel HSM, category SNK",on_invoice_discount_rate,0.118448
+8,"2025, market DE, channel HSM, category SNK",net_revenue,2102241.770000
+8,"2025, market DE, channel HSM, category SNK",gross_profit,790761.160000
+8,"2025, market DE, channel HSM, category SNK",gross_margin,0.376151
+8,"2025, market DE, channel HSM, category SNK",sales_volume,881415.000000
+8,"2025, market DE, channel HSM, category SNK",net_revenue_prior_year,2041688.990000
+8,"2025, market DE, channel HSM, category SNK",growth_vs_prior_year,0.029658
+8,"2025, market DE, channel HSM, category SNK",comparable_actual,2102241.770000
+8,"2025, market DE, channel HSM, category SNK",comparable_target,2187147.000000
+8,"2025, market DE, channel HSM, category SNK",target_achievement,0.961180
+8,"2025, market DE, channel HSM, category SNK",volume_target_achievement,0.933841
+8,"2025, market DE, channel HSM, category SNK",target_coverage_share,1.000000
+8,"2025, market DE, channel HSM, category SNK",closing_date,
+8,"2025, market DE, channel HSM, category SNK",closing_stock_units,
+8,"2025, market DE, channel HSM, category SNK",closing_stock_value,
+8,"2025, market DE, channel HSM, category SNK",closing_coverage,
+8,"2025, market DE, channel HSM, category SNK",days_of_cover,
+8,"2025, market DE, channel HSM, category SNK",out_of_stock_rate,
+8,"2025, market DE, channel HSM, category SNK",return_rate,0.003497
+9,"year 2023: no budget, no prior year",gross_sales,99198793.080000
+9,"year 2023: no budget, no prior year",on_invoice_discount_rate,0.135602
+9,"year 2023: no budget, no prior year",net_revenue,85747216.020000
+9,"year 2023: no budget, no prior year",gross_profit,30269601.460000
+9,"year 2023: no budget, no prior year",gross_margin,0.353010
+9,"year 2023: no budget, no prior year",sales_volume,26322040.000000
+9,"year 2023: no budget, no prior year",net_revenue_prior_year,
+9,"year 2023: no budget, no prior year",growth_vs_prior_year,
+9,"year 2023: no budget, no prior year",comparable_actual,
+9,"year 2023: no budget, no prior year",comparable_target,
+9,"year 2023: no budget, no prior year",target_achievement,
+9,"year 2023: no budget, no prior year",volume_target_achievement,
+9,"year 2023: no budget, no prior year",target_coverage_share,0.000000
+9,"year 2023: no budget, no prior year",closing_date,20231231.000000
+9,"year 2023: no budget, no prior year",closing_stock_units,1340620.000000
+9,"year 2023: no budget, no prior year",closing_stock_value,2953749.920000
+9,"year 2023: no budget, no prior year",closing_coverage,1.000000
+9,"year 2023: no budget, no prior year",days_of_cover,17.172072
+9,"year 2023: no budget, no prior year",out_of_stock_rate,0.064520
+9,"year 2023: no budget, no prior year",return_rate,0.003176
+10,"unknown market (-1), 2024",gross_sales,46465.160000
+10,"unknown market (-1), 2024",on_invoice_discount_rate,0.125733
+10,"unknown market (-1), 2024",net_revenue,40622.970000
+10,"unknown market (-1), 2024",gross_profit,14366.750000
+10,"unknown market (-1), 2024",gross_margin,0.353661
+10,"unknown market (-1), 2024",sales_volume,12230.000000
+10,"unknown market (-1), 2024",net_revenue_prior_year,43382.830000
+10,"unknown market (-1), 2024",growth_vs_prior_year,-0.063616
+10,"unknown market (-1), 2024",comparable_actual,
+10,"unknown market (-1), 2024",comparable_target,
+10,"unknown market (-1), 2024",target_achievement,
+10,"unknown market (-1), 2024",volume_target_achievement,
+10,"unknown market (-1), 2024",target_coverage_share,0.000000
+10,"unknown market (-1), 2024",closing_date,
+10,"unknown market (-1), 2024",closing_stock_units,
+10,"unknown market (-1), 2024",closing_stock_value,
+10,"unknown market (-1), 2024",closing_coverage,
+10,"unknown market (-1), 2024",days_of_cover,
+10,"unknown market (-1), 2024",out_of_stock_rate,
+10,"unknown market (-1), 2024",return_rate,0.000000
+11,month 2026-01: no data,gross_sales,
+11,month 2026-01: no data,on_invoice_discount_rate,
+11,month 2026-01: no data,net_revenue,
+11,month 2026-01: no data,gross_profit,
+11,month 2026-01: no data,gross_margin,
+11,month 2026-01: no data,sales_volume,
+11,month 2026-01: no data,net_revenue_prior_year,8778627.300000
+11,month 2026-01: no data,growth_vs_prior_year,
+11,month 2026-01: no data,comparable_actual,
+11,month 2026-01: no data,comparable_target,
+11,month 2026-01: no data,target_achievement,
+11,month 2026-01: no data,volume_target_achievement,
+11,month 2026-01: no data,target_coverage_share,
+11,month 2026-01: no data,closing_date,
+11,month 2026-01: no data,closing_stock_units,
+11,month 2026-01: no data,closing_stock_value,
+11,month 2026-01: no data,closing_coverage,
+11,month 2026-01: no data,days_of_cover,
+11,month 2026-01: no data,out_of_stock_rate,
+11,month 2026-01: no data,return_rate,
+12,"rejected target: 2024-03, DE, HSM, PER",gross_sales,327423.750000
+12,"rejected target: 2024-03, DE, HSM, PER",on_invoice_discount_rate,0.101369
+12,"rejected target: 2024-03, DE, HSM, PER",net_revenue,294233.120000
+12,"rejected target: 2024-03, DE, HSM, PER",gross_profit,116500.250000
+12,"rejected target: 2024-03, DE, HSM, PER",gross_margin,0.395945
+12,"rejected target: 2024-03, DE, HSM, PER",sales_volume,71199.000000
+12,"rejected target: 2024-03, DE, HSM, PER",net_revenue_prior_year,255979.070000
+12,"rejected target: 2024-03, DE, HSM, PER",growth_vs_prior_year,0.149442
+12,"rejected target: 2024-03, DE, HSM, PER",comparable_actual,
+12,"rejected target: 2024-03, DE, HSM, PER",comparable_target,
+12,"rejected target: 2024-03, DE, HSM, PER",target_achievement,
+12,"rejected target: 2024-03, DE, HSM, PER",volume_target_achievement,
+12,"rejected target: 2024-03, DE, HSM, PER",target_coverage_share,0.000000
+12,"rejected target: 2024-03, DE, HSM, PER",closing_date,
+12,"rejected target: 2024-03, DE, HSM, PER",closing_stock_units,
+12,"rejected target: 2024-03, DE, HSM, PER",closing_stock_value,
+12,"rejected target: 2024-03, DE, HSM, PER",closing_coverage,
+12,"rejected target: 2024-03, DE, HSM, PER",days_of_cover,
+12,"rejected target: 2024-03, DE, HSM, PER",out_of_stock_rate,
+12,"rejected target: 2024-03, DE, HSM, PER",return_rate,0.003401
+13,"incomplete month-end stock: 2024-02, DE, BEV",gross_sales,197750.950000
+13,"incomplete month-end stock: 2024-02, DE, BEV",on_invoice_discount_rate,0.145422
+13,"incomplete month-end stock: 2024-02, DE, BEV",net_revenue,168993.700000
+13,"incomplete month-end stock: 2024-02, DE, BEV",gross_profit,63088.420000
+13,"incomplete month-end stock: 2024-02, DE, BEV",gross_margin,0.373318
+13,"incomplete month-end stock: 2024-02, DE, BEV",sales_volume,112498.000000
+13,"incomplete month-end stock: 2024-02, DE, BEV",net_revenue_prior_year,142488.010000
+13,"incomplete month-end stock: 2024-02, DE, BEV",growth_vs_prior_year,0.186020
+13,"incomplete month-end stock: 2024-02, DE, BEV",comparable_actual,168993.700000
+13,"incomplete month-end stock: 2024-02, DE, BEV",comparable_target,145605.000000
+13,"incomplete month-end stock: 2024-02, DE, BEV",target_achievement,1.160631
+13,"incomplete month-end stock: 2024-02, DE, BEV",volume_target_achievement,1.235671
+13,"incomplete month-end stock: 2024-02, DE, BEV",target_coverage_share,1.000000
+13,"incomplete month-end stock: 2024-02, DE, BEV",closing_date,20240229.000000
+13,"incomplete month-end stock: 2024-02, DE, BEV",closing_stock_units,64188.000000
+13,"incomplete month-end stock: 2024-02, DE, BEV",closing_stock_value,58670.940000
+13,"incomplete month-end stock: 2024-02, DE, BEV",closing_coverage,0.975000
+13,"incomplete month-end stock: 2024-02, DE, BEV",days_of_cover,16.895708
+13,"incomplete month-end stock: 2024-02, DE, BEV",out_of_stock_rate,0.042278
+13,"incomplete month-end stock: 2024-02, DE, BEV",return_rate,0.004372

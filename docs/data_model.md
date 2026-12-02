@@ -169,6 +169,10 @@ Decisions:
 
 ## Relationships (Power BI)
 
+The planned Power BI model uses `reporting.target_coverage` in place of
+`fact_sales_target` (same keys, plus status and comparability); see
+[business_analysis.md](business_analysis.md#power-bi-model-design-for-phase-07).
+
 All relationships are one-to-many, single direction, from dimension to fact.
 
 | From (one) | To (many) | Key |

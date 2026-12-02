@@ -35,6 +35,7 @@ non-euro markets, real-time refresh.
 - [Synthetic source data](docs/source_data.md)
 - [ETL](docs/etl.md)
 - [Data quality and reconciliation](docs/data_quality.md)
+- [Business analysis and reference values](docs/business_analysis.md)
 
 ## Usage
 
@@ -93,10 +94,10 @@ rerun behaviour.
 
 ## Status
 
-Phases 01-05 are complete: requirements and design, synthetic source data,
-the PostgreSQL schema, the batch ETL, and data quality and reconciliation
-views with an external evaluation of the injected errors. The Power BI
-report is not built yet.
+Phases 01-06 are complete: requirements and design, synthetic source data,
+the PostgreSQL schema, the batch ETL, data quality and reconciliation views,
+and SQL business analysis with reference values for the Power BI measures.
+The Power BI report is not built yet.
 
 Planned order of work:
 
