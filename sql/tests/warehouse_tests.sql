@@ -49,7 +49,7 @@ SELECT pg_temp.expect('11 staging tables', count(*) = 11)
 FROM information_schema.tables WHERE table_schema = 'staging' AND table_type = 'BASE TABLE';
 SELECT pg_temp.expect('16 warehouse tables', count(*) = 16)
 FROM information_schema.tables WHERE table_schema = 'warehouse' AND table_type = 'BASE TABLE';
-SELECT pg_temp.expect('13 reporting views', count(*) = 13)
+SELECT pg_temp.expect('20 reporting views', count(*) = 20)
 FROM information_schema.views WHERE table_schema = 'reporting';
 SELECT pg_temp.expect('dim_date covers 2020-2030 without gaps',
                       count(*) = date '2030-12-31' - date '2020-01-01' + 1
@@ -304,34 +304,46 @@ SELECT pg_temp.expect_error('running batch has no finish time', '23514',
 SELECT pg_temp.expect_error('failed batch needs an error message', '23514',
     $q$UPDATE warehouse.load_batch SET status = 'failed', finished_at = now()$q$);
 
--- Reconciliation: control 1000.00 posted; extract has 1050.00 incl. a
--- 50.00 duplicate; 100.00 rejected; 840.00 loaded; 10.00 was altered.
+-- Reconciliation: control 1000.00 (100 units) posted; extract has 1050.00
+-- incl. a 50.00 duplicate; 150.00 rejected; 850.00 loaded.
 INSERT INTO warehouse.sales_reconciliation (batch_id, period_month, document_type,
-    control_line_count, control_net_amount, raw_line_count, raw_net_amount,
-    duplicate_line_count, duplicate_net_amount, rejected_line_count, rejected_net_amount,
-    rejected_unparsed_lines, loaded_line_count, loaded_net_amount)
-SELECT id, date '2024-01-01', 'INV', 10, 1000.00, 11, 1050.00, 1, 50.00, 2, 150.00, 0, 8, 850.00 FROM b
+    control_line_count, control_quantity, control_net_amount, raw_line_count, raw_quantity,
+    raw_net_amount, duplicate_line_count, duplicate_quantity, duplicate_net_amount,
+    rejected_line_count, rejected_quantity, rejected_net_amount, rejected_unparsed_lines,
+    rejected_unparsed_quantity_lines, rejected_implied_net_amount, rejected_net_arithmetic_gap,
+    rejected_implied_quantity, rejected_quantity_arithmetic_gap,
+    loaded_line_count, loaded_quantity, loaded_net_amount)
+SELECT id, date '2024-01-01', 'INV', 10, 100, 1000.00, 11, 105, 1050.00, 1, 5, 50.00,
+       2, 15, 150.00, 0, 0, 0, 0, 0, 0, 8, 85, 850.00 FROM b
 UNION ALL
-SELECT id, NULL::date, 'INV', NULL::integer, NULL::numeric, 1, 20.00, 0, 0, 1, 20.00, 0, 0, 0 FROM b;
+SELECT id, NULL::date, 'INV', NULL::integer, NULL::bigint, NULL::numeric, 1, 2, 20.00, 0, 0, 0,
+       1, 2, 20.00, 0, 0, 0, 0, 0, 0, 0, 0, 0 FROM b;
 SELECT pg_temp.expect('reconciliation equations',
-    accepted_line_count = 8 AND accepted_net_amount = 850.00 AND load_net_difference = 0
-    AND unexplained_line_difference = 0 AND unexplained_net_difference = 0)
+    accepted_line_count = 8 AND accepted_quantity = 85 AND accepted_net_amount = 850.00
+    AND load_net_difference = 0 AND load_quantity_difference = 0
+    AND unexplained_line_difference = 0 AND unexplained_quantity_difference = 0
+    AND unexplained_net_difference = 0)
 FROM warehouse.sales_reconciliation WHERE period_month = '2024-01-01';
 SELECT pg_temp.expect('no control total gives no unexplained figure',
-    unexplained_net_difference IS NULL)
+    unexplained_net_difference IS NULL AND unexplained_quantity_difference IS NULL)
 FROM warehouse.sales_reconciliation WHERE period_month IS NULL;
+CREATE TEMP VIEW recon_insert AS SELECT $q$
+    INSERT INTO warehouse.sales_reconciliation (batch_id, period_month, document_type,
+       raw_line_count, raw_quantity, raw_net_amount, duplicate_line_count, duplicate_quantity,
+       duplicate_net_amount, rejected_line_count, rejected_quantity, rejected_net_amount,
+       rejected_unparsed_lines, rejected_unparsed_quantity_lines, rejected_implied_net_amount,
+       rejected_net_arithmetic_gap, rejected_implied_quantity, rejected_quantity_arithmetic_gap,
+       loaded_line_count, loaded_quantity, loaded_net_amount)
+    SELECT id, %s, 'INV', 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 FROM b$q$ AS template;
 SELECT pg_temp.expect_error('one unparsed-date bucket per batch and type', '23505',
-    $q$INSERT INTO warehouse.sales_reconciliation (batch_id, period_month, document_type,
-       raw_line_count, raw_net_amount, duplicate_line_count, duplicate_net_amount,
-       rejected_line_count, rejected_net_amount, rejected_unparsed_lines, loaded_line_count,
-       loaded_net_amount) SELECT id, NULL, 'INV', 0, 0, 0, 0, 0, 0, 0, 0, 0 FROM b$q$);
+    format(template, 'NULL::date')) FROM recon_insert;
 SELECT pg_temp.expect_error('reconciliation month must be a month start', '23514',
-    $q$INSERT INTO warehouse.sales_reconciliation (batch_id, period_month, document_type,
-       raw_line_count, raw_net_amount, duplicate_line_count, duplicate_net_amount,
-       rejected_line_count, rejected_net_amount, rejected_unparsed_lines, loaded_line_count,
-       loaded_net_amount) SELECT id, '2024-02-15', 'INV', 0, 0, 0, 0, 0, 0, 0, 0, 0 FROM b$q$);
+    format(template, $d$date '2024-02-15'$d$)) FROM recon_insert;
 
 -- Reporting views ----------------------------------------------------------------
+
+-- Current-snapshot views read only the latest succeeded batch.
+UPDATE warehouse.load_batch SET status = 'succeeded', finished_at = clock_timestamp();
 
 SELECT pg_temp.expect('fact views keep table grain',
     (SELECT count(*) FROM reporting.fact_sales) = (SELECT count(*) FROM warehouse.fact_sales)

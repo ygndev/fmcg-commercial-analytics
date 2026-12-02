@@ -12,3 +12,4 @@
 \ir 04_dimensions.sql
 \ir 05_facts.sql
 \ir 06_reporting.sql
+\ir 07_data_quality.sql

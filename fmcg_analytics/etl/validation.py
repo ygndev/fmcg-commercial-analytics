@@ -378,7 +378,15 @@ def validate_sales(df: pd.DataFrame, lookups, period) -> tuple[pd.DataFrame, pd.
 
     checked, issues = _finish(df, issues, exact)
     month = date.astype("datetime64[M]").astype("datetime64[D]")
-    checked = checked.assign(period_month=month, net_cents=net, net_parsed=net_ok)
+    checked = checked.assign(
+        period_month=month, net_cents=net, net_parsed=net_ok,
+        quantity_value=quantity, quantity_parsed=quantity_ok,
+        # What the line's own amounts imply for net amount and quantity.
+        implied_net_cents=gross - discount, implied_net_parsed=gross_ok & discount_ok,
+        implied_quantity=gross // np.where(price == 0, 1, price),
+        implied_quantity_parsed=gross_ok & price_ok & (price != 0)
+                                & (gross % np.where(price == 0, 1, price) == 0),
+    )
     return checked, issues
 
 

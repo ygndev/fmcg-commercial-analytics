@@ -72,6 +72,10 @@ Aggregation terms used below:
   for the dimensions targets have (market, channel, category). Blank when
   filtered by day, customer, brand or SKU, or when the selection includes a
   month not yet complete in the loaded data. Targets are not pro-rated.
+  Computed over cells with `reporting.target_coverage.is_comparable`; show
+  the share of actual revenue in those cells next to it, and a warning when
+  it is below 100% (missing targets, unknown keys). A missing target is
+  never 0.
 - **Grain**: Month x market x channel x category (`fact_sales_target`).
 
 ### 9. Volume Target Achievement %
@@ -121,9 +125,15 @@ Aggregation terms used below:
 - **Definition**: Net revenue the source system reports as posted that is
   neither loaded into the warehouse nor explicitly rejected by the load.
 - **Calculation**: `control_net_amount - loaded_net_amount - rejected_net_amount`
-  (`warehouse.sales_reconciliation.unexplained_net_difference`), per month and
+  (`reporting.sales_reconciliation.unexplained_net_difference`), per month and
   document type. Expected value is 0. Rows with altered or unreadable amounts,
   or moved to another month by an invalid date, make it non-zero.
-- **Aggregation**: Additive across months, but reviewed per month and document
-  type so that offsetting errors are not hidden.
-- **Grain**: Load batch x month x document type.
+- **Aggregation**: Report the signed sum together with the sum of absolute
+  month values, so offsetting months are visible, and the period-independent
+  `overall_unexplained_net` from `reporting.sales_reconciliation_totals`. See
+  [data_quality.md](data_quality.md) for the decomposition.
+- **Grain**: Month x document type of the current batch.
+
+Data quality rates (acceptance, clean, rejection, duplicate) are defined in
+[data_quality.md](data_quality.md); they are monitoring metrics, not
+business KPIs.

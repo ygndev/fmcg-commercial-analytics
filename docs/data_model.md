@@ -218,7 +218,7 @@ only; see [ETL](etl.md).
 | `load_file` | Batch x source file | SHA-256 of the file; rows received, accepted, rejected, duplicate; accepted rows with an unknown reference |
 | `load_row` | Batch x file x source row | One disposition (`accepted`, `rejected`, `duplicate`) for each row that had any issue |
 | `validation_issue` | One issue | Rule, column, raw value and whether it blocks the row; many per `load_row` |
-| `sales_reconciliation` | Batch x month x document type | Control vs extract vs warehouse totals |
+| `sales_reconciliation` | Batch x month x document type | Control vs extract vs warehouse line counts, quantities and net amounts, plus evidence from rejected lines |
 
 Disposition and issues are separate, so a row with three issues is one
 rejected row. CHECKs on `load_file` enforce
@@ -285,8 +285,9 @@ yet.
 
 ## Reporting views
 
-Each view keeps the grain of one warehouse table; facts are never joined to
-each other.
+Each fact view keeps the grain of one warehouse table. Where facts are
+compared (inventory against sales, actuals against targets), each side is
+aggregated to the shared grain first; facts are never joined line by line.
 
 | View | Grain |
 | --- | --- |
@@ -295,5 +296,14 @@ each other.
 | `fact_inventory_snapshot` | Day x warehouse x SKU (semi-additive) |
 | `fact_sales_target` | Month x market x channel x category |
 | `sales_coverage` | One row: first and last sales date, last complete month |
-| `load_file_status` | Batch x source file |
-| `sales_reconciliation` | Batch x month x document type |
+| `load_file_status` | Batch x source file, all batches (load history) |
+| `current_batch` | One row: the batch whose rows are in the warehouse |
+| `data_quality_summary` | Source file (current batch) |
+| `validation_issue_summary` | Source file x rule x column x severity (current batch) |
+| `sales_reconciliation` | Month x document type (current batch), with bucket status |
+| `sales_reconciliation_totals` | Document type (current batch) |
+| `inventory_sales_reconciliation` | Day x warehouse x product |
+| `target_coverage` | Month x market x channel x category |
+| `inventory_coverage` | Warehouse x product x month |
+
+The last eight are described in [data_quality.md](data_quality.md).

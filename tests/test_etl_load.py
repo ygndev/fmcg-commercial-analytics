@@ -233,3 +233,14 @@ def test_missing_file_fails_the_batch(db, extract, tmp_path):
         run(partial, db)
     assert query(db, "SELECT status FROM warehouse.load_batch") == [("failed",)]
     assert query(db, "SELECT count(*) FROM warehouse.fact_sales") == [(0,)]
+
+
+def test_evaluation_finds_no_missed_events_or_untraced_exceptions(db, extract):
+    from fmcg_analytics.evaluation import evaluate
+
+    run(extract["dirty"], db)
+    with psycopg.connect(db) as conn:
+        results = evaluate(extract["dirty"].parent, conn)
+    assert "missed" not in set(results["events"]["result"])
+    assert results["records"]["injected_rows_not_flagged"].sum() == 0
+    assert results["inventory_sales_exceptions"]["untraced"].sum() == 0

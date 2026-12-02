@@ -62,37 +62,62 @@ CREATE INDEX validation_issue_row_idx
 
 -- Sales reconciliation per batch, month and document type. control_* come
 -- from the source system's control file; every other figure is computed by
--- the ETL from the extract or the warehouse. Amounts sum only parseable
--- values; rejected rows with an unreadable net amount are counted separately.
+-- the ETL from the extract or the warehouse. Sums include only parseable
+-- values: lines whose amount or quantity cannot be read are counted in the
+-- *_unparsed_* columns and never treated as zero. Quantities and amounts are
+-- signed (credit notes negative).
 CREATE TABLE warehouse.sales_reconciliation (
     batch_id                  bigint NOT NULL REFERENCES warehouse.load_batch,
     period_month              date CHECK (period_month = date_trunc('month', period_month)),
                               -- NULL: rows whose date could not be parsed
     document_type             text NOT NULL,
     control_line_count        integer,          -- NULL when the control file has no row
+    control_quantity          bigint,
     control_net_amount        numeric(16, 2),
     raw_line_count            integer NOT NULL,
+    raw_quantity              bigint NOT NULL,
     raw_net_amount            numeric(16, 2) NOT NULL,
     duplicate_line_count      integer NOT NULL,
+    duplicate_quantity        bigint NOT NULL,
     duplicate_net_amount      numeric(16, 2) NOT NULL,
     rejected_line_count       integer NOT NULL,
+    rejected_quantity         bigint NOT NULL,
     rejected_net_amount       numeric(16, 2) NOT NULL,
     rejected_unparsed_lines   integer NOT NULL,  -- rejected lines without a readable net amount
+    rejected_unparsed_quantity_lines integer NOT NULL,
+    -- Evidence from the rejected lines' own values, not corrections:
+    -- gross - discount of lines whose net amount is unreadable,
+    rejected_implied_net_amount numeric(16, 2) NOT NULL,
+    -- and (gross - discount) - net of lines where all three are readable.
+    rejected_net_arithmetic_gap numeric(16, 2) NOT NULL,
+    -- Same for quantities: gross / list price where the quantity is
+    -- unreadable, and gross / list price - quantity where both are readable
+    -- (only where gross divides exactly by a non-zero price).
+    rejected_implied_quantity bigint NOT NULL,
+    rejected_quantity_arithmetic_gap bigint NOT NULL,
     loaded_line_count         integer NOT NULL,
+    loaded_quantity           bigint NOT NULL,
     loaded_net_amount         numeric(16, 2) NOT NULL,
     accepted_line_count       integer GENERATED ALWAYS AS
                               (raw_line_count - duplicate_line_count - rejected_line_count) STORED,
+    accepted_quantity         bigint GENERATED ALWAYS AS
+                              (raw_quantity - duplicate_quantity - rejected_quantity) STORED,
     accepted_net_amount       numeric(16, 2) GENERATED ALWAYS AS
                               (raw_net_amount - duplicate_net_amount - rejected_net_amount) STORED,
     -- Should be 0: the ETL loaded exactly what it accepted.
+    load_quantity_difference  bigint GENERATED ALWAYS AS
+                              (loaded_quantity - (raw_quantity - duplicate_quantity
+                                                  - rejected_quantity)) STORED,
     load_net_difference       numeric(16, 2) GENERATED ALWAYS AS
                               (loaded_net_amount - (raw_net_amount - duplicate_net_amount
                                                     - rejected_net_amount)) STORED,
     -- Independent check: what the source system posted, less what was loaded
-    -- or explicitly rejected. Altered or unreadable amounts and rows moved to
+    -- or explicitly rejected. Altered or unreadable values and rows moved to
     -- another month by a bad date end up here.
     unexplained_line_difference integer GENERATED ALWAYS AS
                               (control_line_count - loaded_line_count - rejected_line_count) STORED,
+    unexplained_quantity_difference bigint GENERATED ALWAYS AS
+                              (control_quantity - loaded_quantity - rejected_quantity) STORED,
     unexplained_net_difference numeric(16, 2) GENERATED ALWAYS AS
                               (control_net_amount - loaded_net_amount - rejected_net_amount) STORED,
     UNIQUE NULLS NOT DISTINCT (batch_id, period_month, document_type)

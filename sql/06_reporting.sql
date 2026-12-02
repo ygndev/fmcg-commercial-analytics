@@ -77,16 +77,12 @@ SELECT min(d.full_date) AS first_sales_date,
 FROM warehouse.fact_sales AS f
 JOIN warehouse.dim_date AS d USING (date_key);
 
--- Grain: one source file in one load batch.
+-- Load history: one source file in one load batch, for every batch ever
+-- run (succeeded or failed). The data quality views in 07 show the current
+-- batch only.
 CREATE VIEW reporting.load_file_status AS
 SELECT b.batch_id, b.status AS batch_status, b.started_at, b.finished_at,
        f.source_file, f.rows_received, f.rows_accepted, f.rows_rejected,
        f.rows_duplicate, f.rows_unknown_reference
 FROM warehouse.load_file AS f
-JOIN warehouse.load_batch AS b USING (batch_id);
-
--- Grain: batch x month x document type.
-CREATE VIEW reporting.sales_reconciliation AS
-SELECT r.*, b.status AS batch_status
-FROM warehouse.sales_reconciliation AS r
 JOIN warehouse.load_batch AS b USING (batch_id);

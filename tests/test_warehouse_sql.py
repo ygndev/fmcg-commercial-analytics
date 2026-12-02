@@ -46,14 +46,14 @@ def database():
 
 
 def test_init_creates_tables_and_views(database):
-    assert count_objects() == "40"  # 11 staging + 16 warehouse tables, 13 views
+    assert count_objects() == "47"  # 11 staging + 16 warehouse tables, 20 views
 
 
 def test_rerun_fails_and_changes_nothing(database):
     result = psql(database, "--single-transaction", "-f", str(SQL / "init.sql"))
     assert result.returncode != 0
     assert 'schema "staging" already exists' in result.stderr
-    assert count_objects() == "40"
+    assert count_objects() == "47"
 
 
 def test_sql_suite_passes_and_leaves_no_rows(database):

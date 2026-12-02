@@ -8,6 +8,7 @@ import csv
 import io
 from decimal import Decimal
 
+import numpy as np
 import pandas as pd
 from psycopg import sql
 
@@ -275,39 +276,51 @@ def _euros(cents) -> Decimal | None:
 def record_sales_reconciliation(cur, batch_id: int, sales: pd.DataFrame, control: pd.DataFrame) -> None:
     """Write extract, rejection, control and loaded totals per month and document type.
 
-    Amounts sum only parseable net values; rejected lines without one are
-    counted in rejected_unparsed_lines. Raises if the warehouse does not hold
-    exactly the accepted lines.
+    Sums include only parseable values; lines whose net amount or quantity is
+    unreadable are counted separately. For rejected lines the values their
+    own amounts imply are kept as evidence: gross - discount for net amount
+    and gross / list price for quantity, both where the stated value is
+    unreadable and as a gap where it is readable but differs. Raises if the
+    warehouse does not hold exactly the accepted lines.
     """
+    keys = ["period_month", "document_type"]
+    duplicate = (sales["disposition"] == "duplicate").to_numpy()
+    rejected = (sales["disposition"] == "rejected").to_numpy()
+    net_ok = sales["net_parsed"].to_numpy()
+    quantity_ok = sales["quantity_parsed"].to_numpy()
+    implied_ok = sales["implied_net_parsed"].to_numpy()
+    net = np.where(net_ok, sales["net_cents"].to_numpy(), 0)
+    quantity = np.where(quantity_ok, sales["quantity_value"].to_numpy(), 0)
+    implied = sales["implied_net_cents"].to_numpy()
+    implied_qty_ok = sales["implied_quantity_parsed"].to_numpy()
+    implied_qty = sales["implied_quantity"].to_numpy()
     lines = pd.DataFrame({
         "period_month": sales["period_month"].to_numpy(),
         "document_type": sales["document_type"].to_numpy(),
-        "disposition": sales["disposition"].to_numpy(),
-        "net": sales["net_cents"].where(sales["net_parsed"], 0).to_numpy(),
-        "parsed": sales["net_parsed"].to_numpy(),
+        "raw_lines": 1, "raw_qty": quantity, "raw_net": net,
+        "dup_lines": duplicate, "dup_qty": np.where(duplicate, quantity, 0),
+        "dup_net": np.where(duplicate, net, 0),
+        "rej_lines": rejected, "rej_qty": np.where(rejected, quantity, 0),
+        "rej_net": np.where(rejected, net, 0),
+        "rej_unparsed": rejected & ~net_ok,
+        "rej_unparsed_qty": rejected & ~quantity_ok,
+        "rej_implied": np.where(rejected & ~net_ok & implied_ok, implied, 0),
+        "rej_gap": np.where(rejected & net_ok & implied_ok, implied - net, 0),
+        "rej_implied_qty": np.where(rejected & ~quantity_ok & implied_qty_ok, implied_qty, 0),
+        "rej_qty_gap": np.where(rejected & quantity_ok & implied_qty_ok, implied_qty - quantity, 0),
     })
-    keys = ["period_month", "document_type"]
-    duplicate = lines["disposition"] == "duplicate"
-    rejected = lines["disposition"] == "rejected"
-    extract = lines.assign(
-        dup_lines=duplicate, dup_net=lines["net"].where(duplicate, 0),
-        rej_lines=rejected, rej_net=lines["net"].where(rejected, 0),
-        rej_unparsed=rejected & ~lines["parsed"],
-    ).groupby(keys, dropna=False, as_index=False).agg(
-        raw_lines=("net", "size"), raw_net=("net", "sum"), dup_lines=("dup_lines", "sum"),
-        dup_net=("dup_net", "sum"), rej_lines=("rej_lines", "sum"), rej_net=("rej_net", "sum"),
-        rej_unparsed=("rej_unparsed", "sum"),
-    )
+    extract = lines.groupby(keys, dropna=False, as_index=False).sum()
     accepted_control = control[control["disposition"] == "accepted"]
     controlled = pd.DataFrame({
         "period_month": accepted_control["period_start"].to_numpy(),
         "document_type": accepted_control["document_type"].to_numpy(),
         "control_lines": accepted_control["line_count"].astype("int64").to_numpy(),
+        "control_qty": accepted_control["quantity"].astype("int64").to_numpy(),
         "control_net": accepted_control["net_cents"].to_numpy(),
     })
     cur.execute(
         """
-        SELECT d.month_start_date, f.document_type, count(*), sum(f.net_amount)
+        SELECT d.month_start_date, f.document_type, count(*), sum(f.quantity), sum(f.net_amount)
         FROM warehouse.fact_sales f JOIN warehouse.dim_date d USING (date_key)
         WHERE f.batch_id = %s
         GROUP BY 1, 2
@@ -315,33 +328,44 @@ def record_sales_reconciliation(cur, batch_id: int, sales: pd.DataFrame, control
         (batch_id,),
     )
     loaded = pd.DataFrame(
-        [(month, doc_type, n, int(amount * 100)) for month, doc_type, n, amount in cur.fetchall()],
-        columns=[*keys, "loaded_lines", "loaded_net"],
+        [(month, doc_type, n, qty, int(amount * 100))
+         for month, doc_type, n, qty, amount in cur.fetchall()],
+        columns=[*keys, "loaded_lines", "loaded_qty", "loaded_net"],
     )
     for frame in (extract, controlled, loaded):
         frame["period_month"] = pd.to_datetime(frame["period_month"]).astype("datetime64[s]")
     buckets = extract.merge(controlled, on=keys, how="outer").merge(loaded, on=keys, how="outer")
-    zero_columns = ["raw_lines", "raw_net", "dup_lines", "dup_net", "rej_lines", "rej_net",
-                    "rej_unparsed", "loaded_lines", "loaded_net"]
+    zero_columns = [c for c in buckets.columns if c not in keys and not c.startswith("control_")]
     buckets[zero_columns] = buckets[zero_columns].fillna(0)
+
+    def count(value):
+        return None if pd.isna(value) else int(value)
 
     rows = []
     for b in buckets.itertuples(index=False):
-        month, doc_type = b.period_month, b.document_type
         rows.append((
-            batch_id, None if pd.isna(month) else month.date(), doc_type,
-            None if pd.isna(b.control_lines) else int(b.control_lines), _euros(b.control_net),
-            int(b.raw_lines), _euros(b.raw_net), int(b.dup_lines), _euros(b.dup_net),
-            int(b.rej_lines), _euros(b.rej_net), int(b.rej_unparsed),
-            int(b.loaded_lines), _euros(b.loaded_net),
+            batch_id, None if pd.isna(b.period_month) else b.period_month.date(), b.document_type,
+            count(b.control_lines), count(b.control_qty), _euros(b.control_net),
+            int(b.raw_lines), int(b.raw_qty), _euros(b.raw_net),
+            int(b.dup_lines), int(b.dup_qty), _euros(b.dup_net),
+            int(b.rej_lines), int(b.rej_qty), _euros(b.rej_net),
+            int(b.rej_unparsed), int(b.rej_unparsed_qty), _euros(b.rej_implied), _euros(b.rej_gap),
+            int(b.rej_implied_qty), int(b.rej_qty_gap),
+            int(b.loaded_lines), int(b.loaded_qty), _euros(b.loaded_net),
         ))
     cur.executemany(
         """
         INSERT INTO warehouse.sales_reconciliation (batch_id, period_month, document_type,
-            control_line_count, control_net_amount, raw_line_count, raw_net_amount,
-            duplicate_line_count, duplicate_net_amount, rejected_line_count,
-            rejected_net_amount, rejected_unparsed_lines, loaded_line_count, loaded_net_amount)
-        VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+            control_line_count, control_quantity, control_net_amount,
+            raw_line_count, raw_quantity, raw_net_amount,
+            duplicate_line_count, duplicate_quantity, duplicate_net_amount,
+            rejected_line_count, rejected_quantity, rejected_net_amount,
+            rejected_unparsed_lines, rejected_unparsed_quantity_lines,
+            rejected_implied_net_amount, rejected_net_arithmetic_gap,
+            rejected_implied_quantity, rejected_quantity_arithmetic_gap,
+            loaded_line_count, loaded_quantity, loaded_net_amount)
+        VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s,
+                %s, %s, %s, %s, %s)
         """,
         rows,
     )
@@ -349,7 +373,8 @@ def record_sales_reconciliation(cur, batch_id: int, sales: pd.DataFrame, control
         """
         SELECT count(*) FROM warehouse.sales_reconciliation
         WHERE batch_id = %s
-          AND (load_net_difference <> 0 OR loaded_line_count <> accepted_line_count)
+          AND (load_net_difference <> 0 OR load_quantity_difference <> 0
+               OR loaded_line_count <> accepted_line_count)
         """,
         (batch_id,),
     )

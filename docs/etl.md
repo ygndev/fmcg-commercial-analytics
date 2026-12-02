@@ -126,13 +126,17 @@ of one SKU are all rejected (`overlapping_cost_period`).
 unreadable dates in a `NULL` month). Each row has:
 
 - control totals as supplied by the source;
-- extract totals: raw, duplicate, rejected, with unreadable amounts counted
-  in `rejected_unparsed_lines` and never treated as zero;
+- extract totals for line counts, quantities and net amounts: raw,
+  duplicate and rejected. Unreadable values are counted in
+  `rejected_unparsed_lines` and `rejected_unparsed_quantity_lines`, never
+  treated as zero;
+- the values the rejected lines' own amounts imply, kept as evidence;
 - loaded warehouse totals.
 
 The load fails if the loaded figures differ from the accepted source lines
-(`load_net_difference`). Differences against the control totals are recorded
-as they are; examining them is Phase 05.
+(`load_net_difference`, `load_quantity_difference`). Differences against the
+control totals are recorded as they are. Their analysis is described in
+[data_quality.md](data_quality.md).
 
 ## Limitations
 
