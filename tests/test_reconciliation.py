@@ -278,7 +278,8 @@ def test_target_coverage_separates_missing_zero_and_incomplete(loaded):
     expected = {
         ("2023-01-01", "SNK"): ("target_and_actuals", True, True, Decimal("18.16"), Decimal("100.00")),
         ("2023-01-01", "BEV"): ("zero_target", True, False, None, Decimal("0.00")),
-        ("2023-02-01", "SNK"): ("missing_target", False, False, Decimal("20.76"), None),
+        # Both February SNK rows were rejected as conflicting duplicates.
+        ("2023-02-01", "SNK"): ("target_rejected", False, False, Decimal("20.76"), None),
         ("2023-02-01", "BEV"): ("target_without_actuals", False, False, None, Decimal("50.00")),
         ("2023-02-01", "(unknown)"): ("unassigned_actuals", False, False, Decimal("20.76"), None),
     }

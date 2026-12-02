@@ -188,12 +188,13 @@ zero target is stored as 0 and has its own status.
 | coverage_status | Cells | Actual net |
 | --- | ---: | ---: |
 | target_and_actuals | 2,866 | 195,200,113.32 |
-| missing_target | 14 | 1,020,282.39 |
+| target_rejected | 14 | 1,020,282.39 |
 | unassigned_actuals | 192 | 324,988.65 |
 | no_budget_for_month (2023) | 1,517 | 85,747,216.02 |
 
-The 14 missing targets are the cells whose target rows were rejected as
-conflicting duplicates. In budget months, comparable cells hold 98.95%
+The 14 `target_rejected` cells are those whose target rows were rejected as
+conflicting duplicates; staging shows the source did send a target, which
+separates them from `missing_target` (no row sent). In budget months, comparable cells hold 98.95%
 (2024) and 99.66% (2025) of loaded net revenue. The rest is in cells
 without a target or with unknown keys.
 
@@ -299,4 +300,3 @@ python -m fmcg_analytics.evaluation --data data
   other data a residual may remain, and it is shown, not hidden.
 - Restocked returns are compared on the credit note date and warehouse,
   as the source books them.
-- A month whose every target row was rejected counts as having no budget.

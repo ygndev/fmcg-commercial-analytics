@@ -210,14 +210,20 @@ FROM warehouse.fact_inventory_snapshot AS i
 FULL JOIN sales AS s USING (date_key, warehouse_key, product_key);
 
 -- Grain: month x market x channel x category, for every month with loaded
--- sales or targets. NULL actuals or targets mean no row, not zero.
--- coverage_status:
---   no_budget_for_month   no targets exist for this month at all
+-- sales, targets, or target rows the load rejected. NULL actuals or targets
+-- mean no row, not zero.
+-- coverage_status (first match wins):
+--   no_budget_for_month   the source sent no target row for this month at all
 --   unassigned_actuals    sales with an unknown market, channel or category (-1)
---   missing_target        sales but no target for this cell
+--   target_rejected       the source sent a target for this cell, but the load
+--                         rejected it (e.g. conflicting duplicate rows)
+--   missing_target        the source sent no target for this cell
 --   zero_target           target of 0 (achievement % undefined)
 --   target_without_actuals target but no loaded sales
 --   target_and_actuals
+-- Rejected target rows are read from staging, which holds the current batch.
+-- A month counts as budgeted when it has an accepted or a rejected target
+-- row, so a month whose rows were all rejected is not "no budget".
 -- is_comparable: the month is complete in the loaded data and the cell has a
 -- target above zero with known keys. Only these cells belong in an
 -- achievement %; coverage shows how much of actual revenue that leaves out.
@@ -234,16 +240,34 @@ WITH actuals AS (
            t.target_net_amount, t.target_quantity
     FROM warehouse.fact_sales_target AS t
     JOIN warehouse.dim_date AS d USING (date_key)
+), rejected_targets AS (
+    SELECT DISTINCT to_date(s.target_month || '-01', 'YYYY-MM-DD') AS month_start_date,
+           m.market_key, c.channel_key, g.category_key
+    FROM staging.sales_targets AS s
+    JOIN reporting.current_batch USING (batch_id)
+    JOIN warehouse.load_row AS r USING (batch_id, source_file, source_row_number)
+    LEFT JOIN warehouse.dim_market AS m ON m.market_code = s.market_code
+    LEFT JOIN warehouse.dim_channel AS c ON c.channel_code = s.channel_code
+    LEFT JOIN warehouse.dim_category AS g ON g.category_code = s.category_code
+    WHERE r.disposition = 'rejected'
+      AND s.target_month ~ '^\d{4}-(0[1-9]|1[0-2])$'
 ), budget_months AS (
-    SELECT DISTINCT month_start_date FROM targets
+    SELECT month_start_date FROM targets
+    UNION
+    SELECT month_start_date FROM rejected_targets
 ), cells AS (
-    SELECT coalesce(a.month_start_date, t.month_start_date) AS month_start_date,
-           coalesce(a.market_key, t.market_key) AS market_key,
-           coalesce(a.channel_key, t.channel_key) AS channel_key,
-           coalesce(a.category_key, t.category_key) AS category_key,
-           a.actual_net_amount, a.actual_quantity, t.target_net_amount, t.target_quantity
+    SELECT coalesce(a.month_start_date, t.month_start_date, r.month_start_date) AS month_start_date,
+           coalesce(a.market_key, t.market_key, r.market_key) AS market_key,
+           coalesce(a.channel_key, t.channel_key, r.channel_key) AS channel_key,
+           coalesce(a.category_key, t.category_key, r.category_key) AS category_key,
+           a.actual_net_amount, a.actual_quantity, t.target_net_amount, t.target_quantity,
+           r.month_start_date IS NOT NULL AS has_rejected_target
     FROM actuals AS a
     FULL JOIN targets AS t USING (month_start_date, market_key, channel_key, category_key)
+    FULL JOIN (SELECT * FROM rejected_targets
+               WHERE market_key IS NOT NULL AND channel_key IS NOT NULL
+                 AND category_key IS NOT NULL) AS r
+        USING (month_start_date, market_key, channel_key, category_key)
 )
 SELECT to_char(c.month_start_date, 'YYYYMMDD')::integer AS date_key,
        c.month_start_date, c.market_key, c.channel_key, c.category_key,
@@ -260,6 +284,7 @@ CROSS JOIN LATERAL (
         WHEN c.month_start_date NOT IN (SELECT month_start_date FROM budget_months)
             THEN 'no_budget_for_month'
         WHEN c.market_key = -1 OR c.channel_key = -1 OR c.category_key = -1 THEN 'unassigned_actuals'
+        WHEN c.target_net_amount IS NULL AND c.has_rejected_target THEN 'target_rejected'
         WHEN c.target_net_amount IS NULL THEN 'missing_target'
         WHEN c.target_net_amount = 0 THEN 'zero_target'
         WHEN c.actual_net_amount IS NULL THEN 'target_without_actuals'
