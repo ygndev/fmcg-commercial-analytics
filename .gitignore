@@ -14,8 +14,11 @@ data/
 .env
 
 # Power BI project (PBIP) local files
-.pbi/localSettings.json
-.pbi/cache.abf
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+
+# Local PostgreSQL development cluster and its passwords (scripts/devdb.ps1)
+.pgdev/
 
 # Editors and OS
 .vscode/
