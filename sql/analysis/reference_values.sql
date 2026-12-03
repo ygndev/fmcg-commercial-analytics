@@ -3,7 +3,8 @@
 -- warehouse and compare DAX results with these values.
 --
 -- Filter rules reproduced here:
---   year / month    dim_date; growth is only defined for one year or one month
+--   year / month    dim_date; growth is only defined for one year or one month,
+--                   and only when that period is complete in the loaded data
 --   market          the market stored on each fact row (sales, stock, targets)
 --   category        via dim_product for sales and stock, directly for targets
 --   channel         sales and targets; stock measures are NULL under a channel filter
@@ -144,7 +145,9 @@ WITH contexts (context_id, description, year, month_start, market_code, category
            s.sales_volume,
            coalesce(s.returned_units, 0)::numeric / nullif(s.invoiced_units, 0) AS return_rate,
            py.net_revenue_py,
-           (s.net_revenue - py.net_revenue_py) / nullif(py.net_revenue_py, 0) AS growth_vs_prior_year,
+           CASE WHEN coalesce(make_date(c.year, 12, 1), c.month_start) <= v.last_complete_month_start
+                THEN (s.net_revenue - py.net_revenue_py) / nullif(py.net_revenue_py, 0)
+           END AS growth_vs_prior_year,
            t.comparable_actual, t.comparable_target,
            CASE WHEN t.all_months_complete
                 THEN t.comparable_actual / nullif(t.comparable_target, 0) END AS target_achievement,
@@ -158,6 +161,7 @@ WITH contexts (context_id, description, year, month_start, market_code, category
            cl.closing_units / nullif(dm.invoiced_units_28d / 28.0, 0) AS days_of_cover,
            k.zero_stock_rows::numeric / nullif(k.snapshot_rows, 0) AS out_of_stock_rate
     FROM contexts AS c
+    CROSS JOIN reporting.sales_coverage AS v
     JOIN sales AS s USING (context_id)
     LEFT JOIN prior_year AS py USING (context_id)
     JOIN targets AS t USING (context_id)

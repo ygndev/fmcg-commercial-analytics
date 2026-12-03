@@ -214,8 +214,9 @@ def test_reference_values_for_a_year_with_an_incomplete_month(conninfo):
     assert ref[(3, "gross_margin")] == Decimal("0.420103")            # 163 / 388
     assert ref[(3, "on_invoice_discount_rate")] == Decimal("0.137778")  # 62 / 450
     assert ref[(3, "return_rate")] == Decimal("0.042553")             # 10 / 235
-    assert ref[(3, "growth_vs_prior_year")] == Decimal("0.492308")    # 388 vs 260
-    # March is incomplete, so achievement is blank; coverage is still shown.
+    assert ref[(3, "net_revenue_prior_year")] == Decimal("260.000000")
+    # March is incomplete, so growth and achievement are blank; coverage is still shown.
+    assert ref[(3, "growth_vs_prior_year")] is None
     assert ref[(3, "target_achievement")] is None
     assert ref[(3, "comparable_actual")] == Decimal("252.000000")
     assert ref[(3, "target_coverage_share")] == Decimal("0.649485")   # 252 / 388
