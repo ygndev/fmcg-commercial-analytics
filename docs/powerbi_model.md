@@ -226,9 +226,9 @@ Two defects were found during validation and fixed:
 | | |
 | --- | --- |
 | Imported rows | Sales 242,209; Inventory 1,182,653; Target Coverage 4,589; Date 4,018; Inventory Sales Exceptions 1,286; other tables 1-121 |
-| Refresh | 15-25 s for all 17 tables (timed from screenshots 10 s apart) |
-| Model size | 18.3 MB of column segments in memory; `cache.abf` 12.8 MB on disk |
-| DAX | 19 validation queries (277 values) in 1.3-1.5 s |
+| Refresh | 15-25 s for all 17 tables when the model was built; 40-48 s on 3 Dec 2026 (both timed from screenshots 5-10 s apart) |
+| Model size | 17.5 MB of column segments in memory on 3 Dec 2026 (18.3 MB earlier); `cache.abf` 12.8 MB on disk |
+| DAX | all 335 validation comparisons in 1.6-1.8 s |
 
 ## Source control
 
@@ -268,8 +268,9 @@ source of truth; edit it in Desktop or directly.
 
 ## Handover notes
 
-- **Import mode.** The data fits in memory (18 MB). Measures run against the
-  in-memory copy (the 19 validation queries took 1.5 s in total). The local
+- **Import mode, full refresh.** Every refresh reloads all tables; there is
+  no incremental refresh. The data fits in memory (18 MB). Measures run
+  against the in-memory copy (the validation queries take under 2 s). The local
   server does not need to be running while reports are used. DirectQuery
   would send every visual to PostgreSQL and limit DAX time intelligence.
 - **Filter context.** A slicer on Category filters the Category table, which

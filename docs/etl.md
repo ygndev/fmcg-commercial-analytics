@@ -141,7 +141,8 @@ control totals are recorded as they are. Their analysis is described in
 ## Limitations
 
 - Full reloads only. A full load of the default extract (1.43 million rows)
-  took 106 s here, and a `--replace` took 124 s, on a local PostgreSQL 17.
+  took 106 s when the ETL was built and 131 s on a freshly created cluster
+  on 3 Dec 2026; a `--replace` took 124 s. All on a local PostgreSQL 17.
 - Code format patterns and the -1 policy are rules of this fictional
   source system.
 - A credit note is rejected when its original line was rejected, even if the

@@ -14,8 +14,8 @@ Options: `--seed` (default 42), `--start` / `--end` (default 2023-01-01 to
 2025-12-31), `--skus` (120), `--customers` (60), `--invoice-lines` (about
 250,000; the actual count varies slightly), `--error-scale` (multiplier for
 all corruption rates, 0 = none). The same options and seed give byte-identical
-files. The default run takes about 20 seconds and writes about 160 MB; `data/`
-is ignored by Git.
+files. The default run took 31 s in a fresh environment (pandas 3.1, NumPy
+2.4) and wrote 153 MB; `data/` is ignored by Git.
 
 Output:
 

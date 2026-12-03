@@ -3,7 +3,8 @@
 Portfolio project: commercial and operational reporting for a **fictional**
 European FMCG manufacturer, referred to as "the Company". The Company, its
 products, customers and all data used in this project are invented. The project
-is not affiliated with any real FMCG company or retailer.
+is not affiliated with Procter & Gamble or any other real FMCG company or
+retailer.
 
 ## Business problem
 
@@ -53,7 +54,7 @@ python -m venv .venv
 ```
 
 The first command writes the synthetic source extract to `data/source/` and
-evaluation fixtures to `data/evaluation/` (about 160 MB, not in Git).
+evaluation fixtures to `data/evaluation/` (153 MB, not in Git).
 
 ### PostgreSQL warehouse
 
@@ -105,9 +106,8 @@ rerun behaviour.
 `powerbi/FMCG.pbip` contains the semantic model (TMDL) and a three-page
 report (PBIR) built from the [design specification](design/design_spec.md)
 with native visuals and the project theme. All figures in the screenshots
-come from the synthetic data; the company is fictional. Desktop showed them
-with Turkish regional settings, so decimals use commas and some month names
-are Turkish (Oca, Eyl, Kas).
+come from the synthetic data; the company is fictional. The screenshots were
+taken in Power BI Desktop with English (United States) display settings.
 
 ### Opening and refreshing
 
@@ -117,6 +117,10 @@ are Turkish (Oca, Eyl, Kas).
 3. Click Home > Refresh. The first time, Desktop asks for the `fmcg_reader`
    credentials; see [Power BI semantic model](docs/powerbi_model.md#refresh).
    No Power BI account sign-in is needed.
+
+The model is in import mode and every refresh is a full reload of all
+tables. The report runs locally in Desktop and is not published to the
+Power BI service.
 
 ### Commercial performance
 
@@ -186,9 +190,12 @@ by the DAX validation only.
 
 ### Limitations
 
-- Local only: the report is not published, and refresh needs the local
-  PostgreSQL server.
-- Number and month formats follow the regional settings of Power BI Desktop.
+- Refresh needs the local PostgreSQL server.
+- Number and month formats follow the display language of Power BI Desktop.
+  The Microsoft Store edition takes it from the Windows display language.
+  Its own Application language option did not persist in version 2.160.
+  Results do not depend on it: the DAX validation gave the same 335 results
+  under Turkish and English settings.
 - The warehouse table on page 2 scrolls; not every warehouse is visible at
   once.
 

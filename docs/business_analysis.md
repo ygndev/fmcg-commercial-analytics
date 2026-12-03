@@ -256,55 +256,27 @@ the SQL file and in the KPI dictionary. In particular:
 - Target achievement is blank when the selection includes an incomplete
   month.
 
-## Power BI model (design for Phase 07)
+## Power BI model
 
-Star schema on the `reporting` views:
-
-| Table | Role | Relationships (one-to-many, single direction) |
-| --- | --- | --- |
-| dim_date | Dimension | date_key to fact_sales, fact_inventory_snapshot, target_coverage, inventory_coverage |
-| dim_market | Dimension | market_key to fact_sales, fact_inventory_snapshot, target_coverage |
-| dim_channel | Dimension | channel_key to fact_sales, target_coverage |
-| dim_category | Dimension | category_key to dim_product and target_coverage |
-| dim_product | Dimension | product_key to fact_sales, fact_inventory_snapshot, inventory_coverage |
-| dim_customer | Dimension | customer_key to fact_sales |
-| dim_warehouse | Dimension | warehouse_key to fact_sales, fact_inventory_snapshot, inventory_coverage |
-| fact_sales | Fact, line grain | |
-| fact_inventory_snapshot | Fact, daily snapshot | |
-| target_coverage | Fact, target grain | Replaces fact_sales_target in the model: it has the target, the cell's actual, `coverage_status` and `is_comparable` |
-| data_quality_summary, validation_issue_summary, sales_reconciliation(_totals), inventory_sales_reconciliation, load_file_status | Data quality page | No relationships, except optionally inventory_sales_reconciliation to dim_date, dim_warehouse, dim_product |
-
-Review results:
-
-- Every relationship is one-to-many from a dimension. There is no
-  many-to-many relationship and no fact-to-fact relationship.
-- Category reaches sales and stock only through dim_product, and targets
-  only directly, so there is no ambiguous path.
-  `reporting.dim_product` has no category name.
-- Market and channel on dim_customer and dim_warehouse are text labels,
-  not keys.
-- Monthly targets join dim_date on the month-start `date_key`. Target
-  measures check that the selection holds whole months.
-- Keys are integers in all views. Amounts are `numeric(14,2)` and map to
-  Fixed Decimal.
-- target_coverage actuals must be used only for target measures; revenue
-  KPIs come from fact_sales. Both are aggregated per table and never joined
-  row by row.
-- The warehouse holds only the current batch. The data quality views filter
-  on `reporting.current_batch`; load history is `load_file_status`.
+The semantic model built on these views, its relationships and the DAX
+validation against `reference_values.sql` are described in
+[powerbi_model.md](powerbi_model.md).
 
 ## Timings
 
-On the full synthetic load (local PostgreSQL 17), second run:
+On the full synthetic load (local PostgreSQL 17), second run of each file
+through `psql`. The first column was measured when the queries were written;
+the second on 3 Dec 2026 on the development database, including about 0.2 s
+to start `psql`, while Power BI Desktop was open on the same machine:
 
-| Query | Time |
-| --- | --- |
-| q1, q2, q4, q6 | 0.09-0.15 s |
-| commercial_monthly | 0.17 s |
-| target_performance, q3, q7 | 0.27-0.34 s |
-| commercial_by_dimension | 0.56 s |
-| inventory_monthly, q5 | 2.8-2.9 s (scan of 1.18 million snapshot rows) |
-| reference_values | 12.3 s (13 contexts, each scanning the facts) |
+| Query | First measurement | 3 Dec 2026 |
+| --- | --- | --- |
+| q1, q2, q4, q6 | 0.09-0.15 s | 0.29-0.63 s |
+| commercial_monthly | 0.17 s | 0.41 s |
+| target_performance, q3, q7 | 0.27-0.34 s | 0.48-0.57 s |
+| commercial_by_dimension | 0.56 s | 1.16 s |
+| inventory_monthly, q5 | 2.8-2.9 s | 3.2-3.3 s (scan of 1.18 million snapshot rows) |
+| reference_values | 12.3 s | 14.2 s (13 contexts, each scanning the facts) |
 
 No index or materialised view was added. The slower queries are run
 occasionally, and their time comes from full scans that an index would not
