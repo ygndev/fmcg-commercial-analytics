@@ -85,7 +85,7 @@ def simulate(
     """Run the simulation. Returns (sales lines, inventory snapshots) with integer indices."""
     days = pd.date_range(cfg.start, cfg.end, freq="D")
     n_days, n_cust, n_sku, n_wh = len(days), len(customers), len(products), len(warehouses)
-    weekday = days.weekday.to_numpy()
+    weekday = days.day_of_week.to_numpy()
     month = days.month.to_numpy() - 1
     month_idx = (days.year.to_numpy() - cfg.start.year) * 12 + month
 

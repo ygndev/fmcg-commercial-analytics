@@ -167,7 +167,7 @@ def _check_control_totals(t, v):
         line_count=("net_amount", "size"), quantity=("quantity", "sum"), net_amount=("net_amount", "sum")
     )
     control = t["sales_control_totals.csv"].set_index(["period_month", "document_type"])
-    joined = control.join(actual, how="outer", rsuffix="_lines")
+    joined = control.merge(actual, how="outer", left_index=True, right_index=True, suffixes=("", "_lines"))
     differs = False
     for col in ["line_count", "quantity", "net_amount"]:
         differs = differs | (joined[col] != joined[f"{col}_lines"])
