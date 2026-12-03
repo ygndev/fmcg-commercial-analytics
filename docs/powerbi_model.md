@@ -123,8 +123,8 @@ from dimension to fact:
 | Data Quality | Rows Received / Accepted / Accepted With Warnings / Rejected / Duplicate / With Issues / With Unknown Reference, Issue Count, Acceptance / Clean / Rejection / Duplicate Rate %, Validation Issue Count, Affected Rows, Affected Rejected Rows, Exception Cells, Shipment / Return Difference Units; reconciliation: Unexplained Net (signed / absolute), Control Net, Loaded Net, Rejected Net, Rejected Lines Without Amount, Controlled Buckets, Buckets With Unexplained Net, Overall / Residual Unexplained Net, Allocation Effect Net, Implied Net of Unreadable Lines, Arithmetic Gap of Mismatching Lines, Unallocatable Lines, Outside Period Lines |
 | Report Text | 14 text measures for card subtitles and labels (for example Target Context, Coverage Context, Batch Label); they only format other measures |
 
-The Phase 09 additions are plain sums or counts of reporting view columns,
-except:
+The measures added for the report pages are plain sums or counts of
+reporting view columns, except:
 
 - **Affected Rows / Affected Rejected Rows** are blank unless exactly one
   rule is in context, because one row can fail several rules.
@@ -163,7 +163,7 @@ client already on the machine. It covers:
 - the 13 filter contexts of `sql/analysis/reference_values.sql` as DAX
   queries (20 measures each);
 - 6 manual contexts the SQL reference set does not cover;
-- 21 contexts for the measures added in Phase 09, with expected values
+- 21 contexts for the measures added for the report pages, with expected values
   computed by SQL on the same load and written into the script.
 
 It compares the results with
@@ -186,10 +186,10 @@ CSV):
 | --- | ---: | ---: | ---: |
 | SQL reference contexts | 260 | 260 | 0 |
 | Manual contexts | 17 | 17 | 0 |
-| Phase 09 measures | 58 | 58 | 0 |
+| Report page measures | 58 | 58 | 0 |
 
 The last run (3 Dec 2026, after the report was built) took 1.6 s for all 335
-comparisons. The Phase 09 contexts cover the full load, 2025, 2023, 2025
+comparisons. The report page contexts cover the full load, 2025, 2023, 2025
 beverages, February 2024 in DE beverages, the rejected target cell (March
 2024, DE, personal care, hypermarkets), the first half of March 2025,
 warehouse WH-DE01 in 2025, March 2025 for stock, a channel filter on stock,
@@ -249,8 +249,10 @@ Ignored:
 
 The TMDL was first written by a one-off generator, then opened and saved by
 Power BI Desktop. Desktop added lineage tags, raised the compatibility level to
-1606, and replaced two `yyyy-mm` formats with Long Date. The saved TMDL is the
-source of truth; edit it in Desktop or directly.
+1606, and replaced two `yyyy-mm` formats with Long Date. The report pages
+(PBIR) were also first written by a one-off script, then checked, adjusted and
+saved in Desktop. Neither generator is kept in the repository: the saved TMDL
+and PBIR files are the source of truth; edit them in Desktop or directly.
 
 ## Limitations
 

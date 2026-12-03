@@ -1,15 +1,14 @@
 # Report design specification
 
 Design for the three report pages of the Power BI project
-(`powerbi/FMCG.pbip`). The pages themselves are built in Phase 09. The company
-is fictional and the data synthetic; the report carries no real-company
+(`powerbi/FMCG.pbip`), written before the pages were built. Where the built
+report differs, see "Deviations in the built report" below. The company is
+fictional and the data synthetic; the report carries no real-company
 branding.
 
-**Figma status:** Figma Desktop is not installed, and no Figma integration was
-available in the session that produced this design. No Figma file exists.
-Instead, the design is this specification plus static SVG wireframes in
-`design/wireframes/`, which can be rebuilt in Figma by hand. The wireframes
-show measure and field names, not values.
+**No Figma file:** Figma was not used. The design is this specification plus
+static SVG wireframes in `design/wireframes/`, which show measure and field
+names, not values.
 
 ## Design system
 
@@ -116,7 +115,7 @@ would be blank under such a filter.
 | Monthly stock value | Line chart | Closing Stock Value, Days of Cover (secondary axis) | Date[Month Start] | Each point is the month's closing date, not a sum of days |
 | Stockout rate by category | Clustered bar | Out-of-Stock Rate % | Category[Category] | |
 | Warehouse overview | Table | Closing Stock Units, Closing Stock Value, Days of Cover, Out-of-Stock Rate %, Closing Stock Coverage % | Warehouse[Warehouse] | |
-| Stockout exceptions | Table, top 15 by Out-of-Stock Rate % | Out-of-Stock Rate %, Closing Stock Units, Days of Cover | Product[SKU], Product[Product], Warehouse[Warehouse] | Rates over fewer than 180 observed days are noisy (Q5 threshold); Phase 09 needs a snapshot-day count measure to apply it |
+| Stockout exceptions | Table, top 15 by Out-of-Stock Rate % | Out-of-Stock Rate %, Closing Stock Units, Days of Cover | Product[SKU], Product[Product], Warehouse[Warehouse] | Rates over fewer than 180 observed days are noisy (Q5 threshold); applied with Observed Snapshot Days (gap G6) |
 
 Missing snapshots are never shown as zero stock. The coverage card and the
 note under the monthly chart say when a closing value is incomplete.
@@ -152,11 +151,11 @@ and what the reconciliation against independent control totals shows.
 | Reconciliation evidence | Card group / table | Overall Unexplained Net, Residual Unexplained Net, **Gap G4** for allocation effect, implied net, arithmetic gap | Sales Reconciliation Totals[Document Type] | |
 | Inventory-sales exceptions | Clustered bar | **Gap G2** | Inventory Sales Exceptions[Check Status] | Only non-matched cells are imported |
 
-## Measure gaps for Phase 09
+## Measure gaps
 
 The model sets `discourageImplicitMeasures`, so a visual can only aggregate a
-column through an explicit measure. Page 3 needs these additions, all simple
-sums or counts over existing columns:
+column through an explicit measure. When this design was written, the pages
+needed these additions, all simple sums or counts over existing columns:
 
 | Gap | Table | Needed measures | Also needed |
 | --- | --- | --- | --- |
@@ -170,7 +169,7 @@ sums or counts over existing columns:
 The new measures would need SQL reference values only where they are not
 plain sums of a reporting view column (G5).
 
-**Status after Phase 09:** G1, G3, G4, G5 and G6 were added as listed. G2 got
+**Status in the built model:** G1, G3, G4, G5 and G6 were added as listed. G2 got
 its measures but no relationships: the exception cells stay disconnected and
 the page says so. Affected Rows returns blank unless exactly one rule is in
 context, so it cannot be summed across rules.

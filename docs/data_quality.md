@@ -96,7 +96,7 @@ they are not corrections, and nothing is loaded from them.
 | Arithmetic gap of mismatching lines | -80.16 | 0.00 |
 | Residual | 0.00 | 0.00 |
 
-The figure reported after Phase 04, 292,695.79, was the signed sum over all
+The figure first reported for the ETL, 292,695.79, was the signed sum over all
 72 controlled buckets, INV and CRN together. Of it:
 
 - 230,088.16 are known amounts of 180 rejected lines that cannot be placed

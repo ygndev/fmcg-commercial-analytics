@@ -89,7 +89,7 @@ $Manual = @(
     @{ Id = "M6"; Description = "warehouse WH-DE01, 2025"; Filters = @("'Date'[Year] = 2025", "Warehouse[Warehouse Code] = ""WH-DE01"""); Checks = [ordered]@{ "Closing Stock Units" = "162646"; "Target Achievement %" = "" } }
 )
 
-# Measures added for the report pages (Phase 09). Expected values were computed
+# Measures added for the report pages. Expected values were computed
 # with SQL on the reporting views of the same load; empty means blank.
 $Added = @(
     @{ Id = "A1"; Description = "validation issues, all"; Filters = @(); Checks = [ordered]@{ "Validation Issue Count" = "3413"; "Affected Rows" = "" } }
