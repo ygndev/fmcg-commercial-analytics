@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" font-family="Segoe UI, Arial, sans-serif">
+<title>Page 2 - Inventory and operations (wireframe)</title>
+<rect width="1440" height="900" fill="#F4F6F9"/>
+<rect x="0" y="0" width="1440" height="64" rx="0" fill="#FFFFFF" stroke="#FFFFFF"/>
+<line x1="0" y1="64" x2="1440" y2="64" stroke="#DDE3EA" stroke-width="1"/>
+<text x="24" y="30" font-size="20" fill="#17365D" font-weight="600" text-anchor="start">Inventory and operations</text>
+<text x="24" y="50" font-size="11" fill="#4F5B6B" font-weight="normal" text-anchor="start">Fictional FMCG company - synthetic data - wireframe, not a Figma file</text>
+<text x="1416" y="30" font-size="11" fill="#4F5B6B" font-weight="normal" text-anchor="end">Data through: Sales Coverage[Last Sales Date]</text>
+<text x="1416" y="50" font-size="11" fill="#4F5B6B" font-weight="normal" text-anchor="end">No channel or customer filter: stock has neither</text>
+<rect x="24" y="80" width="220" height="48" rx="4" fill="#FFFFFF" stroke="#DDE3EA"/>
+<text x="34" y="97" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="start">Date (month or range)</text>
+<text x="34" y="117" font-size="12" fill="#17365D" font-weight="normal" text-anchor="start">All</text>
+<text x="230" y="117" font-size="12" fill="#4F5B6B" font-weight="normal" text-anchor="start">v</text>
+<rect x="260" y="80" width="200" height="48" rx="4" fill="#FFFFFF" stroke="#DDE3EA"/>
+<text x="270" y="97" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="start">Market</text>
+<text x="270" y="117" font-size="12" fill="#17365D" font-weight="normal" text-anchor="start">All</text>
+<text x="446" y="117" font-size="12" fill="#4F5B6B" font-weight="normal" text-anchor="start">v</text>
+<rect x="476" y="80" width="200" height="48" rx="4" fill="#FFFFFF" stroke="#DDE3EA"/>
+<text x="486" y="97" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="start">Category</text>
+<text x="486" y="117" font-size="12" fill="#17365D" font-weight="normal" text-anchor="start">All</text>
+<text x="662" y="117" font-size="12" fill="#4F5B6B" font-weight="normal" text-anchor="start">v</text>
+<rect x="692" y="80" width="200" height="48" rx="4" fill="#FFFFFF" stroke="#DDE3EA"/>
+<text x="702" y="97" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="start">Warehouse</text>
+<text x="702" y="117" font-size="12" fill="#17365D" font-weight="normal" text-anchor="start">All</text>
+<text x="878" y="117" font-size="12" fill="#4F5B6B" font-weight="normal" text-anchor="start">v</text>
+<rect x="24.0" y="144" width="265.6" height="104" rx="4" fill="#FFFFFF" stroke="#DDE3EA"/>
+<text x="38.0" y="166" font-size="12" fill="#4F5B6B" font-weight="normal" text-anchor="start">Closing stock</text>
+<text x="38.0" y="198" font-size="18" fill="#17365D" font-weight="600" text-anchor="start">[Closing Stock Units]</text>
+<text x="38.0" y="220" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="start">On [Closing Date]</text>
+<rect x="305.6" y="144" width="265.6" height="104" rx="4" fill="#FFFFFF" stroke="#DDE3EA"/>
+<text x="319.6" y="166" font-size="12" fill="#4F5B6B" font-weight="normal" text-anchor="start">Stock value</text>
+<text x="319.6" y="198" font-size="18" fill="#17365D" font-weight="600" text-anchor="start">[Closing Stock Value]</text>
+<text x="319.6" y="220" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="start">Standard cost on the closing date</text>
+<rect x="587.2" y="144" width="265.6" height="104" rx="4" fill="#FFFFFF" stroke="#DDE3EA"/>
+<text x="601.2" y="166" font-size="12" fill="#4F5B6B" font-weight="normal" text-anchor="start">Days of cover</text>
+<text x="601.2" y="198" font-size="18" fill="#17365D" font-weight="600" text-anchor="start">[Days of Cover]</text>
+<text x="601.2" y="220" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="start">Closing units / 28-day invoiced demand</text>
+<rect x="868.8000000000001" y="144" width="265.6" height="104" rx="4" fill="#FFFFFF" stroke="#DDE3EA"/>
+<text x="882.8000000000001" y="166" font-size="12" fill="#4F5B6B" font-weight="normal" text-anchor="start">Stockout rate</text>
+<text x="882.8000000000001" y="198" font-size="18" fill="#17365D" font-weight="600" text-anchor="start">[Out-of-Stock Rate %]</text>
+<text x="882.8000000000001" y="220" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="start">Share of observed SKU-warehouse days</text>
+<rect x="1150.4" y="144" width="265.6" height="104" rx="4" fill="#FFFFFF" stroke="#DDE3EA"/>
+<text x="1164.4" y="166" font-size="12" fill="#4F5B6B" font-weight="normal" text-anchor="start">Closing-date coverage</text>
+<text x="1164.4" y="198" font-size="15" fill="#17365D" font-weight="600" text-anchor="start">[Closing Stock Coverage %]</text>
+<text x="1164.4" y="220" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="start">Series with a snapshot on the closing date</text>
+<text x="1164.4" y="238" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="start" font-style="italic">Below 100 %: stock understated, not zero</text>
+<rect x="24" y="264" width="912" height="300" rx="4" fill="#FFFFFF" stroke="#DDE3EA"/>
+<text x="38" y="286" font-size="14" fill="#17365D" font-weight="600" text-anchor="start">Month-end stock value and days of cover</text>
+<text x="38" y="304" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="start">Each point is the month's closing date, never a sum of days</text>
+<text x="38" y="554" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="start" font-style="italic">Months with closing coverage below 100 % are flagged in the tooltip</text>
+<line x1="72" y1="320.0" x2="920" y2="320.0" stroke="#DDE3EA" stroke-width="1"/>
+<line x1="72" y1="363.5" x2="920" y2="363.5" stroke="#DDE3EA" stroke-width="1"/>
+<line x1="72" y1="407.0" x2="920" y2="407.0" stroke="#DDE3EA" stroke-width="1"/>
+<line x1="72" y1="450.5" x2="920" y2="450.5" stroke="#DDE3EA" stroke-width="1"/>
+<line x1="72" y1="494.0" x2="920" y2="494.0" stroke="#DDE3EA" stroke-width="1"/>
+<text x="496.0" y="512" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="middle">Date[Month Start]</text>
+<polyline points="72.0,415.7 149.0909090909091,407.0 226.1818181818182,424.4 303.27272727272725,398.3 380.3636363636364,407.0 457.45454545454544,389.6 534.5454545454545,398.3 611.6363636363636,380.9 688.7272727272727,389.6 765.8181818181819,372.2 842.9090909090909,380.9 920.0,372.2" fill="none" stroke="#17365D" stroke-width="2"/>
+<line x1="80" y1="314" x2="98" y2="314" stroke="#17365D" stroke-width="2"/>
+<text x="102" y="318" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="start">Closing Stock Value</text>
+<polyline points="380.3636363636364,415.7 457.45454545454544,398.3 534.5454545454545,407.0 611.6363636363636,389.6 688.7272727272727,398.3 765.8181818181819,380.9 842.9090909090909,389.6 920.0,380.9" fill="none" stroke="#3979C7" stroke-width="2" stroke-dasharray="6 4"/>
+<line x1="235" y1="314" x2="253" y2="314" stroke="#3979C7" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="257" y="318" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="start">Days of Cover</text>
+<rect x="952" y="264" width="464" height="300" rx="4" fill="#FFFFFF" stroke="#DDE3EA"/>
+<text x="966" y="286" font-size="14" fill="#17365D" font-weight="600" text-anchor="start">Stockout rate by category</text>
+<text x="966" y="304" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="start">Observed days only; missing days excluded</text>
+<text x="1064" y="340.0" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">Category 1</text>
+<rect x="1072" y="320.0" width="288.0" height="32.0" rx="1" fill="#3979C7" stroke="#3979C7"/>
+<text x="1064" y="380.0" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">Category 2</text>
+<rect x="1072" y="360.0" width="240.0" height="32.0" rx="1" fill="#3979C7" stroke="#3979C7"/>
+<text x="1064" y="420.0" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">Category 3</text>
+<rect x="1072" y="400.0" width="198.4" height="32.0" rx="1" fill="#3979C7" stroke="#3979C7"/>
+<text x="1064" y="460.0" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">Category 4</text>
+<rect x="1072" y="440.0" width="160.0" height="32.0" rx="1" fill="#3979C7" stroke="#3979C7"/>
+<text x="1064" y="500.0" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">Category 5</text>
+<rect x="1072" y="480.0" width="121.6" height="32.0" rx="1" fill="#3979C7" stroke="#3979C7"/>
+<text x="1392" y="532" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">[Out-of-Stock Rate %]</text>
+<rect x="24" y="580" width="680" height="296" rx="4" fill="#FFFFFF" stroke="#DDE3EA"/>
+<text x="38" y="602" font-size="14" fill="#17365D" font-weight="600" text-anchor="start">Warehouse overview</text>
+<text x="38" y="620" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="start">Stock, cover and availability per warehouse</text>
+<text x="38.0" y="646" font-size="10" fill="#17365D" font-weight="600" text-anchor="start">Warehouse</text>
+<text x="249.33333333333337" y="646" font-size="10" fill="#17365D" font-weight="600" text-anchor="end">Closing Stock Units</text>
+<text x="358.0" y="646" font-size="10" fill="#17365D" font-weight="600" text-anchor="end">Closing Stock Value</text>
+<text x="466.6666666666667" y="646" font-size="10" fill="#17365D" font-weight="600" text-anchor="end">Days of Cover</text>
+<text x="575.3333333333334" y="646" font-size="10" fill="#17365D" font-weight="600" text-anchor="end">Out-of-Stock Rate %</text>
+<text x="684.0" y="646" font-size="10" fill="#17365D" font-weight="600" text-anchor="end">Coverage %</text>
+<line x1="38" y1="654" x2="690" y2="654" stroke="#17365D" stroke-width="1"/>
+<line x1="38" y1="680" x2="690" y2="680" stroke="#DDE3EA" stroke-width="1"/>
+<text x="38.0" y="672" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="start">row value</text>
+<text x="249.33333333333337" y="672" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="358.0" y="672" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="466.6666666666667" y="672" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="575.3333333333334" y="672" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="684.0" y="672" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<line x1="38" y1="706" x2="690" y2="706" stroke="#DDE3EA" stroke-width="1"/>
+<text x="38.0" y="698" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="start">row value</text>
+<text x="249.33333333333337" y="698" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="358.0" y="698" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="466.6666666666667" y="698" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="575.3333333333334" y="698" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="684.0" y="698" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<line x1="38" y1="732" x2="690" y2="732" stroke="#DDE3EA" stroke-width="1"/>
+<text x="38.0" y="724" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="start">row value</text>
+<text x="249.33333333333337" y="724" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="358.0" y="724" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="466.6666666666667" y="724" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="575.3333333333334" y="724" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="684.0" y="724" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<line x1="38" y1="758" x2="690" y2="758" stroke="#DDE3EA" stroke-width="1"/>
+<text x="38.0" y="750" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="start">row value</text>
+<text x="249.33333333333337" y="750" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="358.0" y="750" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="466.6666666666667" y="750" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="575.3333333333334" y="750" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="684.0" y="750" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<line x1="38" y1="784" x2="690" y2="784" stroke="#DDE3EA" stroke-width="1"/>
+<text x="38.0" y="776" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="start">row value</text>
+<text x="249.33333333333337" y="776" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="358.0" y="776" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="466.6666666666667" y="776" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="575.3333333333334" y="776" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="684.0" y="776" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<line x1="38" y1="810" x2="690" y2="810" stroke="#DDE3EA" stroke-width="1"/>
+<text x="38.0" y="802" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="start">row value</text>
+<text x="249.33333333333337" y="802" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="358.0" y="802" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="466.6666666666667" y="802" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="575.3333333333334" y="802" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="684.0" y="802" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<rect x="720" y="580" width="696" height="296" rx="4" fill="#FFFFFF" stroke="#DDE3EA"/>
+<text x="734" y="602" font-size="14" fill="#17365D" font-weight="600" text-anchor="start">Stockout exceptions (top 15)</text>
+<text x="734" y="620" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="start">SKU-warehouse series with the highest stockout rate</text>
+<text x="734" y="866" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="start" font-style="italic">Needs [Observed Snapshot Days] (gap G6) to hide series under 180 days</text>
+<text x="734.0" y="646" font-size="10" fill="#17365D" font-weight="600" text-anchor="start">Product[SKU]</text>
+<text x="995.2" y="646" font-size="10" fill="#17365D" font-weight="600" text-anchor="end">Warehouse</text>
+<text x="1128.8" y="646" font-size="10" fill="#17365D" font-weight="600" text-anchor="end">Out-of-Stock Rate %</text>
+<text x="1262.3999999999999" y="646" font-size="10" fill="#17365D" font-weight="600" text-anchor="end">Closing Stock Units</text>
+<text x="1396.0" y="646" font-size="10" fill="#17365D" font-weight="600" text-anchor="end">Days of Cover</text>
+<line x1="734" y1="654" x2="1402" y2="654" stroke="#17365D" stroke-width="1"/>
+<line x1="734" y1="680" x2="1402" y2="680" stroke="#DDE3EA" stroke-width="1"/>
+<text x="734.0" y="672" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="start">row value</text>
+<text x="995.2" y="672" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="1128.8" y="672" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="1262.3999999999999" y="672" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="1396.0" y="672" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<line x1="734" y1="706" x2="1402" y2="706" stroke="#DDE3EA" stroke-width="1"/>
+<text x="734.0" y="698" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="start">row value</text>
+<text x="995.2" y="698" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="1128.8" y="698" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="1262.3999999999999" y="698" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="1396.0" y="698" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<line x1="734" y1="732" x2="1402" y2="732" stroke="#DDE3EA" stroke-width="1"/>
+<text x="734.0" y="724" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="start">row value</text>
+<text x="995.2" y="724" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="1128.8" y="724" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="1262.3999999999999" y="724" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="1396.0" y="724" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<line x1="734" y1="758" x2="1402" y2="758" stroke="#DDE3EA" stroke-width="1"/>
+<text x="734.0" y="750" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="start">row value</text>
+<text x="995.2" y="750" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="1128.8" y="750" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="1262.3999999999999" y="750" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="1396.0" y="750" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<line x1="734" y1="784" x2="1402" y2="784" stroke="#DDE3EA" stroke-width="1"/>
+<text x="734.0" y="776" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="start">row value</text>
+<text x="995.2" y="776" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="1128.8" y="776" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="1262.3999999999999" y="776" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="1396.0" y="776" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<line x1="734" y1="810" x2="1402" y2="810" stroke="#DDE3EA" stroke-width="1"/>
+<text x="734.0" y="802" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="start">row value</text>
+<text x="995.2" y="802" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="1128.8" y="802" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="1262.3999999999999" y="802" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="1396.0" y="802" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+</svg>

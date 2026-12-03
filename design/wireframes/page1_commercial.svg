@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" font-family="Segoe UI, Arial, sans-serif">
+<title>Page 1 - Commercial performance (wireframe)</title>
+<rect width="1440" height="900" fill="#F4F6F9"/>
+<rect x="0" y="0" width="1440" height="64" rx="0" fill="#FFFFFF" stroke="#FFFFFF"/>
+<line x1="0" y1="64" x2="1440" y2="64" stroke="#DDE3EA" stroke-width="1"/>
+<text x="24" y="30" font-size="20" fill="#17365D" font-weight="600" text-anchor="start">Commercial performance</text>
+<text x="24" y="50" font-size="11" fill="#4F5B6B" font-weight="normal" text-anchor="start">Fictional FMCG company - synthetic data - wireframe, not a Figma file</text>
+<text x="1416" y="30" font-size="11" fill="#4F5B6B" font-weight="normal" text-anchor="end">Data through: Sales Coverage[Last Sales Date]</text>
+<text x="1416" y="50" font-size="11" fill="#4F5B6B" font-weight="normal" text-anchor="end">Targets: complete months only; no 2023 budget</text>
+<rect x="24" y="80" width="200" height="48" rx="4" fill="#FFFFFF" stroke="#DDE3EA"/>
+<text x="34" y="97" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="start">Year (single select)</text>
+<text x="34" y="117" font-size="12" fill="#17365D" font-weight="normal" text-anchor="start">All</text>
+<text x="210" y="117" font-size="12" fill="#4F5B6B" font-weight="normal" text-anchor="start">v</text>
+<rect x="240" y="80" width="200" height="48" rx="4" fill="#FFFFFF" stroke="#DDE3EA"/>
+<text x="250" y="97" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="start">Market</text>
+<text x="250" y="117" font-size="12" fill="#17365D" font-weight="normal" text-anchor="start">All</text>
+<text x="426" y="117" font-size="12" fill="#4F5B6B" font-weight="normal" text-anchor="start">v</text>
+<rect x="456" y="80" width="200" height="48" rx="4" fill="#FFFFFF" stroke="#DDE3EA"/>
+<text x="466" y="97" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="start">Category</text>
+<text x="466" y="117" font-size="12" fill="#17365D" font-weight="normal" text-anchor="start">All</text>
+<text x="642" y="117" font-size="12" fill="#4F5B6B" font-weight="normal" text-anchor="start">v</text>
+<rect x="672" y="80" width="200" height="48" rx="4" fill="#FFFFFF" stroke="#DDE3EA"/>
+<text x="682" y="97" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="start">Channel</text>
+<text x="682" y="117" font-size="12" fill="#17365D" font-weight="normal" text-anchor="start">All</text>
+<text x="858" y="117" font-size="12" fill="#4F5B6B" font-weight="normal" text-anchor="start">v</text>
+<rect x="24.0" y="144" width="265.6" height="104" rx="4" fill="#FFFFFF" stroke="#DDE3EA"/>
+<text x="38.0" y="166" font-size="12" fill="#4F5B6B" font-weight="normal" text-anchor="start">Net revenue</text>
+<text x="38.0" y="198" font-size="18" fill="#17365D" font-weight="600" text-anchor="start">[Net Revenue]</text>
+<text x="38.0" y="220" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="start">All loaded sales, EUR</text>
+<rect x="305.6" y="144" width="265.6" height="104" rx="4" fill="#FFFFFF" stroke="#DDE3EA"/>
+<text x="319.6" y="166" font-size="12" fill="#4F5B6B" font-weight="normal" text-anchor="start">Gross margin</text>
+<text x="319.6" y="198" font-size="18" fill="#17365D" font-weight="600" text-anchor="start">[Gross Margin %]</text>
+<text x="319.6" y="220" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="start">Gross Profit: [Gross Profit]</text>
+<rect x="587.2" y="144" width="265.6" height="104" rx="4" fill="#FFFFFF" stroke="#DDE3EA"/>
+<text x="601.2" y="166" font-size="12" fill="#4F5B6B" font-weight="normal" text-anchor="start">Growth vs prior year</text>
+<text x="601.2" y="198" font-size="14" fill="#17365D" font-weight="600" text-anchor="start">[Net Revenue Growth vs PY %]</text>
+<text x="601.2" y="220" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="start">Prior year: [Net Revenue PY]</text>
+<text x="601.2" y="238" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="start" font-style="italic">Not available: select one complete year</text>
+<rect x="868.8000000000001" y="144" width="265.6" height="104" rx="4" fill="#FFFFFF" stroke="#DDE3EA"/>
+<text x="882.8000000000001" y="166" font-size="12" fill="#4F5B6B" font-weight="normal" text-anchor="start">Target achievement</text>
+<text x="882.8000000000001" y="198" font-size="18" fill="#17365D" font-weight="600" text-anchor="start">[Target Achievement %]</text>
+<text x="882.8000000000001" y="220" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="start">[Comparable Actual] vs [Comparable Target]</text>
+<text x="882.8000000000001" y="238" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="start" font-style="italic">Not available: no budget or incomplete month</text>
+<rect x="1150.4" y="144" width="265.6" height="104" rx="4" fill="#FFFFFF" stroke="#DDE3EA"/>
+<text x="1164.4" y="166" font-size="12" fill="#4F5B6B" font-weight="normal" text-anchor="start">Target coverage</text>
+<text x="1164.4" y="198" font-size="16" fill="#17365D" font-weight="600" text-anchor="start">[Target Coverage Share %]</text>
+<text x="1164.4" y="220" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="start">Comparable Actual of Net Revenue</text>
+<text x="1164.4" y="238" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="start" font-style="italic">Below 100 %: part of revenue has no valid target</text>
+<rect x="24" y="264" width="912" height="300" rx="4" fill="#FFFFFF" stroke="#DDE3EA"/>
+<text x="38" y="286" font-size="14" fill="#17365D" font-weight="600" text-anchor="start">Monthly net revenue vs target</text>
+<text x="38" y="304" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="start">Net Revenue (all sales) against the comparable scope and its target, EUR</text>
+<text x="38" y="554" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="start" font-style="italic">Gaps = no target (2023, rejected or missing cells); not zero. Tooltip: Target Coverage[Coverage Status]</text>
+<line x1="72" y1="320.0" x2="920" y2="320.0" stroke="#DDE3EA" stroke-width="1"/>
+<line x1="72" y1="363.5" x2="920" y2="363.5" stroke="#DDE3EA" stroke-width="1"/>
+<line x1="72" y1="407.0" x2="920" y2="407.0" stroke="#DDE3EA" stroke-width="1"/>
+<line x1="72" y1="450.5" x2="920" y2="450.5" stroke="#DDE3EA" stroke-width="1"/>
+<line x1="72" y1="494.0" x2="920" y2="494.0" stroke="#DDE3EA" stroke-width="1"/>
+<text x="496.0" y="512" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="middle">Date[Month Start]</text>
+<polyline points="72.0,415.7 149.0909090909091,407.0 226.1818181818182,424.4 303.27272727272725,398.3 380.3636363636364,407.0 457.45454545454544,389.6 534.5454545454545,398.3 611.6363636363636,380.9 688.7272727272727,389.6 765.8181818181819,372.2 842.9090909090909,380.9 920.0,372.2" fill="none" stroke="#17365D" stroke-width="2"/>
+<line x1="80" y1="314" x2="98" y2="314" stroke="#17365D" stroke-width="2"/>
+<text x="102" y="318" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="start">Net Revenue</text>
+<polyline points="380.3636363636364,415.7 457.45454545454544,398.3 534.5454545454545,407.0 611.6363636363636,389.6 688.7272727272727,398.3 765.8181818181819,380.9 842.9090909090909,389.6 920.0,380.9" fill="none" stroke="#3979C7" stroke-width="2"/>
+<line x1="179" y1="314" x2="197" y2="314" stroke="#3979C7" stroke-width="2"/>
+<text x="201" y="318" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="start">Comparable Actual</text>
+<polyline points="380.3636363636364,407.0 457.45454545454544,407.0 534.5454545454545,398.3 611.6363636363636,393.08 688.7272727272727,389.6 765.8181818181819,386.12 842.9090909090909,382.64 920.0,377.42" fill="none" stroke="#8A96A8" stroke-width="2" stroke-dasharray="6 4"/>
+<line x1="320" y1="314" x2="338" y2="314" stroke="#8A96A8" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="342" y="318" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="start">Comparable Target</text>
+<rect x="952" y="264" width="464" height="300" rx="4" fill="#FFFFFF" stroke="#DDE3EA"/>
+<text x="966" y="286" font-size="14" fill="#17365D" font-weight="600" text-anchor="start">Net revenue by market</text>
+<text x="966" y="304" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="start">Tooltip: Growth vs PY, Gross Margin %</text>
+<text x="966" y="554" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="start" font-style="italic">'(unknown)' = sales with unknown customer codes</text>
+<text x="1064" y="334.2857142857143" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">Market 1</text>
+<rect x="1072" y="320.0" width="288.0" height="20.571428571428573" rx="1" fill="#3979C7" stroke="#3979C7"/>
+<text x="1064" y="362.85714285714283" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">Market 2</text>
+<rect x="1072" y="348.57142857142856" width="240.0" height="20.571428571428573" rx="1" fill="#3979C7" stroke="#3979C7"/>
+<text x="1064" y="391.42857142857144" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">Market 3</text>
+<rect x="1072" y="377.14285714285717" width="198.4" height="20.571428571428573" rx="1" fill="#3979C7" stroke="#3979C7"/>
+<text x="1064" y="420.0" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">Market 4</text>
+<rect x="1072" y="405.7142857142857" width="160.0" height="20.571428571428573" rx="1" fill="#3979C7" stroke="#3979C7"/>
+<text x="1064" y="448.57142857142856" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">Market 5</text>
+<rect x="1072" y="434.2857142857143" width="121.6" height="20.571428571428573" rx="1" fill="#3979C7" stroke="#3979C7"/>
+<text x="1064" y="477.14285714285717" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">Market 6</text>
+<rect x="1072" y="462.8571428571429" width="80.0" height="20.571428571428573" rx="1" fill="#3979C7" stroke="#3979C7"/>
+<text x="1064" y="505.7142857142857" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">Market 7</text>
+<rect x="1072" y="491.42857142857144" width="57.599999999999994" height="20.571428571428573" rx="1" fill="#3979C7" stroke="#3979C7"/>
+<text x="1392" y="532" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">[Net Revenue], EUR</text>
+<rect x="24" y="580" width="456" height="296" rx="4" fill="#FFFFFF" stroke="#DDE3EA"/>
+<text x="38" y="602" font-size="14" fill="#17365D" font-weight="600" text-anchor="start">Gross margin by category</text>
+<text x="38" y="620" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="start">Tooltip: Net Revenue, Gross Profit</text>
+<text x="136" y="653.5" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">Category 1</text>
+<rect x="144" y="636.0" width="280.8" height="27.0" rx="1" fill="#3979C7" stroke="#3979C7"/>
+<text x="136" y="688.5" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">Category 2</text>
+<rect x="144" y="671.0" width="234.0" height="27.0" rx="1" fill="#3979C7" stroke="#3979C7"/>
+<text x="136" y="723.5" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">Category 3</text>
+<rect x="144" y="706.0" width="193.44" height="27.0" rx="1" fill="#3979C7" stroke="#3979C7"/>
+<text x="136" y="758.5" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">Category 4</text>
+<rect x="144" y="741.0" width="156.0" height="27.0" rx="1" fill="#3979C7" stroke="#3979C7"/>
+<text x="136" y="793.5" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">Category 5</text>
+<rect x="144" y="776.0" width="118.56" height="27.0" rx="1" fill="#3979C7" stroke="#3979C7"/>
+<text x="136" y="828.5" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">Category 6</text>
+<rect x="144" y="811.0" width="78.0" height="27.0" rx="1" fill="#3979C7" stroke="#3979C7"/>
+<text x="456" y="858" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">[Gross Margin %]</text>
+<rect x="496" y="580" width="920" height="296" rx="4" fill="#FFFFFF" stroke="#DDE3EA"/>
+<text x="510" y="602" font-size="14" fill="#17365D" font-weight="600" text-anchor="start">Channel performance</text>
+<text x="510" y="620" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="start">Discount and returns next to revenue and margin</text>
+<text x="510.0" y="646" font-size="10" fill="#17365D" font-weight="600" text-anchor="start">Channel[Channel]</text>
+<text x="860.8" y="646" font-size="10" fill="#17365D" font-weight="600" text-anchor="end">Net Revenue</text>
+<text x="1039.2" y="646" font-size="10" fill="#17365D" font-weight="600" text-anchor="end">Gross Margin %</text>
+<text x="1217.6000000000001" y="646" font-size="10" fill="#17365D" font-weight="600" text-anchor="end">On-Invoice Discount Rate %</text>
+<text x="1396.0" y="646" font-size="10" fill="#17365D" font-weight="600" text-anchor="end">Return Rate %</text>
+<line x1="510" y1="654" x2="1402" y2="654" stroke="#17365D" stroke-width="1"/>
+<line x1="510" y1="680" x2="1402" y2="680" stroke="#DDE3EA" stroke-width="1"/>
+<text x="510.0" y="672" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="start">row value</text>
+<text x="860.8" y="672" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="1039.2" y="672" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="1217.6000000000001" y="672" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="1396.0" y="672" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<line x1="510" y1="706" x2="1402" y2="706" stroke="#DDE3EA" stroke-width="1"/>
+<text x="510.0" y="698" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="start">row value</text>
+<text x="860.8" y="698" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="1039.2" y="698" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="1217.6000000000001" y="698" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="1396.0" y="698" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<line x1="510" y1="732" x2="1402" y2="732" stroke="#DDE3EA" stroke-width="1"/>
+<text x="510.0" y="724" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="start">row value</text>
+<text x="860.8" y="724" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="1039.2" y="724" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="1217.6000000000001" y="724" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="1396.0" y="724" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<line x1="510" y1="758" x2="1402" y2="758" stroke="#DDE3EA" stroke-width="1"/>
+<text x="510.0" y="750" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="start">row value</text>
+<text x="860.8" y="750" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="1039.2" y="750" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="1217.6000000000001" y="750" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="1396.0" y="750" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<line x1="510" y1="784" x2="1402" y2="784" stroke="#DDE3EA" stroke-width="1"/>
+<text x="510.0" y="776" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="start">row value</text>
+<text x="860.8" y="776" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="1039.2" y="776" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="1217.6000000000001" y="776" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="1396.0" y="776" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+</svg>

@@ -1,0 +1,221 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" font-family="Segoe UI, Arial, sans-serif">
+<title>Page 3 - Data quality and reconciliation (wireframe)</title>
+<rect width="1440" height="900" fill="#F4F6F9"/>
+<rect x="0" y="0" width="1440" height="64" rx="0" fill="#FFFFFF" stroke="#FFFFFF"/>
+<line x1="0" y1="64" x2="1440" y2="64" stroke="#DDE3EA" stroke-width="1"/>
+<text x="24" y="30" font-size="20" fill="#17365D" font-weight="600" text-anchor="start">Data quality and reconciliation</text>
+<text x="24" y="50" font-size="11" fill="#4F5B6B" font-weight="normal" text-anchor="start">Fictional FMCG company - synthetic data - wireframe, not a Figma file</text>
+<text x="1416" y="30" font-size="11" fill="#4F5B6B" font-weight="normal" text-anchor="end">Data through: Sales Coverage[Last Sales Date]</text>
+<text x="1416" y="50" font-size="11" fill="#4F5B6B" font-weight="normal" text-anchor="end">Current load only; report slicers do not apply</text>
+<rect x="24" y="80" width="1392" height="48" rx="4" fill="#FFFFFF" stroke="#DDE3EA"/>
+<text x="38" y="100" font-size="12" fill="#4F5B6B" font-weight="normal" text-anchor="start">These tables describe the load, not sales. Filters on this page are per visual (source file, document type, bucket status, check status).</text>
+<text x="38" y="118" font-size="12" fill="#4F5B6B" font-weight="normal" text-anchor="start">Rejected rows are listed and explained, not repaired or loaded.</text>
+<rect x="24.0" y="144" width="218.66666666666666" height="104" rx="4" fill="#FFFFFF" stroke="#DDE3EA"/>
+<text x="38.0" y="166" font-size="12" fill="#4F5B6B" font-weight="normal" text-anchor="start">Acceptance rate</text>
+<text x="38.0" y="198" font-size="17" fill="#17365D" font-weight="600" text-anchor="start">[Acceptance Rate %]</text>
+<text x="38.0" y="220" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="start">[Rows Accepted] of [Rows Received]</text>
+<text x="38.0" y="238" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="start" font-style="italic">Accepted rows may carry warnings</text>
+<rect x="258.66666666666663" y="144" width="218.66666666666666" height="104" rx="4" fill="#FFFFFF" stroke="#DDE3EA"/>
+<text x="272.66666666666663" y="166" font-size="12" fill="#4F5B6B" font-weight="normal" text-anchor="start">Clean rate</text>
+<text x="272.66666666666663" y="198" font-size="18" fill="#17365D" font-weight="600" text-anchor="start">[Clean Rate %]</text>
+<text x="272.66666666666663" y="220" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="start">Accepted without any issue</text>
+<rect x="493.3333333333333" y="144" width="218.66666666666666" height="104" rx="4" fill="#FFFFFF" stroke="#DDE3EA"/>
+<text x="507.3333333333333" y="166" font-size="12" fill="#4F5B6B" font-weight="normal" text-anchor="start">Rejected rows</text>
+<text x="507.3333333333333" y="198" font-size="18" fill="#17365D" font-weight="600" text-anchor="start">[Rows Rejected]</text>
+<text x="507.3333333333333" y="220" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="start">[Rejection Rate %] of rows received</text>
+<rect x="728.0" y="144" width="218.66666666666666" height="104" rx="4" fill="#FFFFFF" stroke="#DDE3EA"/>
+<text x="742.0" y="166" font-size="12" fill="#4F5B6B" font-weight="normal" text-anchor="start">Duplicate rows</text>
+<text x="742.0" y="198" font-size="18" fill="#17365D" font-weight="600" text-anchor="start">[Rows Duplicate]</text>
+<text x="742.0" y="220" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="start">[Duplicate Rate %] of rows received</text>
+<rect x="962.6666666666666" y="144" width="218.66666666666666" height="104" rx="4" fill="#FFFFFF" stroke="#DDE3EA"/>
+<text x="976.6666666666666" y="166" font-size="12" fill="#4F5B6B" font-weight="normal" text-anchor="start">Unexplained net by month</text>
+<text x="976.6666666666666" y="198" font-size="12" fill="#17365D" font-weight="600" text-anchor="start">[Unexplained Net (signed)]</text>
+<text x="976.6666666666666" y="220" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="start">Absolute: [Unexplained Net (absolute)]</text>
+<text x="976.6666666666666" y="238" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="start" font-style="italic">Signed totals can offset; see both</text>
+<rect x="1197.3333333333333" y="144" width="218.66666666666666" height="104" rx="4" fill="#FFFFFF" stroke="#DDE3EA"/>
+<text x="1211.3333333333333" y="166" font-size="12" fill="#4F5B6B" font-weight="normal" text-anchor="start">Residual after evidence</text>
+<text x="1211.3333333333333" y="198" font-size="12" fill="#17365D" font-weight="600" text-anchor="start">[Residual Unexplained Net]</text>
+<text x="1211.3333333333333" y="220" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="start">Overall: [Overall Unexplained Net]</text>
+<text x="1211.3333333333333" y="238" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="start" font-style="italic">0 = totals explained; months still differ</text>
+<rect x="24" y="264" width="560" height="300" rx="4" fill="#FFFFFF" stroke="#DDE3EA"/>
+<text x="38" y="286" font-size="14" fill="#17365D" font-weight="600" text-anchor="start">Validation issues by rule</text>
+<text x="38" y="304" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="start">Issue counts, not row counts; per-visual filter: Source File</text>
+<text x="38" y="554" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="start" font-style="italic">Needs [Validation Issue Count] (gap G1)</text>
+<text x="136" y="334.2857142857143" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">Rule 1</text>
+<rect x="144" y="320.0" width="374.40000000000003" height="20.571428571428573" rx="1" fill="#3979C7" stroke="#3979C7"/>
+<text x="136" y="362.85714285714283" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">Rule 2</text>
+<rect x="144" y="348.57142857142856" width="312.0" height="20.571428571428573" rx="1" fill="#3979C7" stroke="#3979C7"/>
+<text x="136" y="391.42857142857144" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">Rule 3</text>
+<rect x="144" y="377.14285714285717" width="257.92" height="20.571428571428573" rx="1" fill="#3979C7" stroke="#3979C7"/>
+<text x="136" y="420.0" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">Rule 4</text>
+<rect x="144" y="405.7142857142857" width="208.0" height="20.571428571428573" rx="1" fill="#3979C7" stroke="#3979C7"/>
+<text x="136" y="448.57142857142856" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">Rule 5</text>
+<rect x="144" y="434.2857142857143" width="158.08" height="20.571428571428573" rx="1" fill="#3979C7" stroke="#3979C7"/>
+<text x="136" y="477.14285714285717" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">Rule 6</text>
+<rect x="144" y="462.8571428571429" width="104.0" height="20.571428571428573" rx="1" fill="#3979C7" stroke="#3979C7"/>
+<text x="136" y="505.7142857142857" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">Rule 7</text>
+<rect x="144" y="491.42857142857144" width="74.88" height="20.571428571428573" rx="1" fill="#3979C7" stroke="#3979C7"/>
+<text x="560" y="532" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">issues</text>
+<rect x="600" y="264" width="816" height="300" rx="4" fill="#FFFFFF" stroke="#DDE3EA"/>
+<text x="614" y="286" font-size="14" fill="#17365D" font-weight="600" text-anchor="start">Rows by source file</text>
+<text x="614" y="304" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="start">Every row has exactly one disposition</text>
+<text x="614.0" y="330" font-size="10" fill="#17365D" font-weight="600" text-anchor="start">Source File</text>
+<text x="805.0" y="330" font-size="10" fill="#17365D" font-weight="600" text-anchor="end">Received</text>
+<text x="903.5" y="330" font-size="10" fill="#17365D" font-weight="600" text-anchor="end">Accepted</text>
+<text x="1002.0" y="330" font-size="10" fill="#17365D" font-weight="600" text-anchor="end">With warnings</text>
+<text x="1100.5" y="330" font-size="10" fill="#17365D" font-weight="600" text-anchor="end">Rejected</text>
+<text x="1199.0" y="330" font-size="10" fill="#17365D" font-weight="600" text-anchor="end">Duplicate</text>
+<text x="1297.5" y="330" font-size="10" fill="#17365D" font-weight="600" text-anchor="end">Acceptance %</text>
+<text x="1396.0" y="330" font-size="10" fill="#17365D" font-weight="600" text-anchor="end">Clean %</text>
+<line x1="614" y1="338" x2="1402" y2="338" stroke="#17365D" stroke-width="1"/>
+<line x1="614" y1="364" x2="1402" y2="364" stroke="#DDE3EA" stroke-width="1"/>
+<text x="614.0" y="356" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="start">row value</text>
+<text x="805.0" y="356" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="903.5" y="356" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="1002.0" y="356" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="1100.5" y="356" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="1199.0" y="356" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="1297.5" y="356" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="1396.0" y="356" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<line x1="614" y1="390" x2="1402" y2="390" stroke="#DDE3EA" stroke-width="1"/>
+<text x="614.0" y="382" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="start">row value</text>
+<text x="805.0" y="382" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="903.5" y="382" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="1002.0" y="382" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="1100.5" y="382" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="1199.0" y="382" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="1297.5" y="382" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="1396.0" y="382" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<line x1="614" y1="416" x2="1402" y2="416" stroke="#DDE3EA" stroke-width="1"/>
+<text x="614.0" y="408" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="start">row value</text>
+<text x="805.0" y="408" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="903.5" y="408" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="1002.0" y="408" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="1100.5" y="408" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="1199.0" y="408" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="1297.5" y="408" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="1396.0" y="408" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<line x1="614" y1="442" x2="1402" y2="442" stroke="#DDE3EA" stroke-width="1"/>
+<text x="614.0" y="434" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="start">row value</text>
+<text x="805.0" y="434" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="903.5" y="434" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="1002.0" y="434" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="1100.5" y="434" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="1199.0" y="434" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="1297.5" y="434" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="1396.0" y="434" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<line x1="614" y1="468" x2="1402" y2="468" stroke="#DDE3EA" stroke-width="1"/>
+<text x="614.0" y="460" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="start">row value</text>
+<text x="805.0" y="460" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="903.5" y="460" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="1002.0" y="460" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="1100.5" y="460" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="1199.0" y="460" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="1297.5" y="460" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="1396.0" y="460" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<line x1="614" y1="494" x2="1402" y2="494" stroke="#DDE3EA" stroke-width="1"/>
+<text x="614.0" y="486" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="start">row value</text>
+<text x="805.0" y="486" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="903.5" y="486" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="1002.0" y="486" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="1100.5" y="486" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="1199.0" y="486" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="1297.5" y="486" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="1396.0" y="486" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<rect x="24" y="580" width="760" height="296" rx="4" fill="#FFFFFF" stroke="#DDE3EA"/>
+<text x="38" y="602" font-size="14" fill="#17365D" font-weight="600" text-anchor="start">Monthly sales reconciliation</text>
+<text x="38" y="620" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="start">Control totals vs loaded and rejected, per month and document type</text>
+<text x="38" y="866" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="start" font-style="italic">Control, loaded and rejected columns need gap G3; unallocatable rows have no month</text>
+<text x="38.0" y="646" font-size="10" fill="#17365D" font-weight="600" text-anchor="start">Period Month</text>
+<text x="215.0" y="646" font-size="10" fill="#17365D" font-weight="600" text-anchor="end">Doc type</text>
+<text x="306.5" y="646" font-size="10" fill="#17365D" font-weight="600" text-anchor="end">Bucket status</text>
+<text x="398.0" y="646" font-size="10" fill="#17365D" font-weight="600" text-anchor="end">Control</text>
+<text x="489.5" y="646" font-size="10" fill="#17365D" font-weight="600" text-anchor="end">Loaded</text>
+<text x="581.0" y="646" font-size="10" fill="#17365D" font-weight="600" text-anchor="end">Rejected</text>
+<text x="672.5" y="646" font-size="10" fill="#17365D" font-weight="600" text-anchor="end">Unexplained</text>
+<text x="764.0" y="646" font-size="10" fill="#17365D" font-weight="600" text-anchor="end">|Unexplained|</text>
+<line x1="38" y1="654" x2="770" y2="654" stroke="#17365D" stroke-width="1"/>
+<line x1="38" y1="680" x2="770" y2="680" stroke="#DDE3EA" stroke-width="1"/>
+<text x="38.0" y="672" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="start">row value</text>
+<text x="215.0" y="672" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="306.5" y="672" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="398.0" y="672" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="489.5" y="672" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="581.0" y="672" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="672.5" y="672" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="764.0" y="672" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<line x1="38" y1="706" x2="770" y2="706" stroke="#DDE3EA" stroke-width="1"/>
+<text x="38.0" y="698" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="start">row value</text>
+<text x="215.0" y="698" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="306.5" y="698" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="398.0" y="698" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="489.5" y="698" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="581.0" y="698" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="672.5" y="698" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="764.0" y="698" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<line x1="38" y1="732" x2="770" y2="732" stroke="#DDE3EA" stroke-width="1"/>
+<text x="38.0" y="724" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="start">row value</text>
+<text x="215.0" y="724" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="306.5" y="724" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="398.0" y="724" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="489.5" y="724" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="581.0" y="724" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="672.5" y="724" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="764.0" y="724" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<line x1="38" y1="758" x2="770" y2="758" stroke="#DDE3EA" stroke-width="1"/>
+<text x="38.0" y="750" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="start">row value</text>
+<text x="215.0" y="750" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="306.5" y="750" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="398.0" y="750" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="489.5" y="750" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="581.0" y="750" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="672.5" y="750" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="764.0" y="750" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<line x1="38" y1="784" x2="770" y2="784" stroke="#DDE3EA" stroke-width="1"/>
+<text x="38.0" y="776" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="start">row value</text>
+<text x="215.0" y="776" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="306.5" y="776" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="398.0" y="776" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="489.5" y="776" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="581.0" y="776" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="672.5" y="776" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="764.0" y="776" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<line x1="38" y1="810" x2="770" y2="810" stroke="#DDE3EA" stroke-width="1"/>
+<text x="38.0" y="802" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="start">row value</text>
+<text x="215.0" y="802" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="306.5" y="802" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="398.0" y="802" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="489.5" y="802" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="581.0" y="802" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="672.5" y="802" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="764.0" y="802" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<rect x="800" y="580" width="616" height="296" rx="4" fill="#FFFFFF" stroke="#DDE3EA"/>
+<text x="814" y="602" font-size="14" fill="#17365D" font-weight="600" text-anchor="start">Reconciliation evidence and inventory-sales exceptions</text>
+<text x="814" y="620" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="start">How the difference splits; non-matched stock/sales cells</text>
+<text x="814" y="866" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="start" font-style="italic">Evidence needs gap G4; exception counts need gap G2</text>
+<text x="814.0" y="646" font-size="10" fill="#17365D" font-weight="600" text-anchor="start">Document Type</text>
+<text x="1043.2" y="646" font-size="10" fill="#17365D" font-weight="600" text-anchor="end">Allocation effect</text>
+<text x="1160.8" y="646" font-size="10" fill="#17365D" font-weight="600" text-anchor="end">Implied net</text>
+<text x="1278.3999999999999" y="646" font-size="10" fill="#17365D" font-weight="600" text-anchor="end">Arithmetic gap</text>
+<text x="1396.0" y="646" font-size="10" fill="#17365D" font-weight="600" text-anchor="end">Residual</text>
+<line x1="814" y1="654" x2="1402" y2="654" stroke="#17365D" stroke-width="1"/>
+<line x1="814" y1="679.0" x2="1402" y2="679.0" stroke="#DDE3EA" stroke-width="1"/>
+<text x="814.0" y="671.0" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="start">row value</text>
+<text x="1043.2" y="671.0" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="1160.8" y="671.0" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="1278.3999999999999" y="671.0" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="1396.0" y="671.0" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<line x1="814" y1="704.0" x2="1402" y2="704.0" stroke="#DDE3EA" stroke-width="1"/>
+<text x="814.0" y="696.0" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="start">row value</text>
+<text x="1043.2" y="696.0" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="1160.8" y="696.0" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="1278.3999999999999" y="696.0" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="1396.0" y="696.0" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">#</text>
+<text x="912" y="783.6666666666666" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">Check Status 1</text>
+<rect x="920" y="772.0" width="424.8" height="15.333333333333332" rx="1" fill="#3979C7" stroke="#3979C7"/>
+<text x="912" y="807.0" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">Check Status 2</text>
+<rect x="920" y="795.3333333333334" width="354.0" height="15.333333333333332" rx="1" fill="#3979C7" stroke="#3979C7"/>
+<text x="912" y="830.3333333333333" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">Check Status 3</text>
+<rect x="920" y="818.6666666666666" width="292.64" height="15.333333333333332" rx="1" fill="#3979C7" stroke="#3979C7"/>
+<text x="1392" y="854" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="end">exception cells</text>
+</svg>

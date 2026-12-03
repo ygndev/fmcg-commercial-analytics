@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="560" viewBox="0 0 1440 560" font-family="Segoe UI, Arial, sans-serif">
+<title>Reusable components (wireframe)</title>
+<rect width="1440" height="560" fill="#F4F6F9"/>
+<text x="24" y="36" font-size="20" fill="#17365D" font-weight="600" text-anchor="start">Reusable components - wireframe, not a Figma file</text>
+<text x="24" y="58" font-size="11" fill="#4F5B6B" font-weight="normal" text-anchor="start">Rebuild as Figma components; colours and type follow design/design_spec.md</text>
+<rect x="24" y="80" width="900" height="64" rx="4" fill="#FFFFFF" stroke="#DDE3EA"/>
+<text x="40" y="110" font-size="20" fill="#17365D" font-weight="600" text-anchor="start">Page title</text>
+<text x="40" y="130" font-size="11" fill="#4F5B6B" font-weight="normal" text-anchor="start">Scope line - fictional company, synthetic data</text>
+<text x="908" y="110" font-size="11" fill="#4F5B6B" font-weight="normal" text-anchor="end">Data through: date</text>
+<text x="944" y="116" font-size="12" fill="#4F5B6B" font-weight="normal" text-anchor="start">Page header (1440 x 64)</text>
+<rect x="24" y="168" width="200" height="48" rx="4" fill="#FFFFFF" stroke="#DDE3EA"/>
+<text x="34" y="185" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="start">Field label</text>
+<text x="34" y="205" font-size="12" fill="#17365D" font-weight="normal" text-anchor="start">All</text>
+<text x="210" y="205" font-size="12" fill="#4F5B6B" font-weight="normal" text-anchor="start">v</text>
+<text x="244" y="196" font-size="12" fill="#4F5B6B" font-weight="normal" text-anchor="start">Slicer container</text>
+<rect x="24" y="240" width="266" height="104" rx="4" fill="#FFFFFF" stroke="#DDE3EA"/>
+<text x="38" y="262" font-size="12" fill="#4F5B6B" font-weight="normal" text-anchor="start">KPI label</text>
+<text x="38" y="294" font-size="18" fill="#17365D" font-weight="600" text-anchor="start">[Measure]</text>
+<text x="38" y="316" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="start">Context: comparison or coverage</text>
+<text x="38" y="334" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="start" font-style="italic">Not available: reason</text>
+<text x="310" y="296" font-size="12" fill="#4F5B6B" font-weight="normal" text-anchor="start">KPI card (blank shows the reason, never 0)</text>
+<rect x="24" y="368" width="560" height="160" rx="4" fill="#FFFFFF" stroke="#DDE3EA"/>
+<text x="38" y="390" font-size="14" fill="#17365D" font-weight="600" text-anchor="start">Section title</text>
+<text x="38" y="408" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="start">The question this visual answers, unit</text>
+<rect x="38" y="418" width="532" height="84" rx="4" fill="#F4F6F9" stroke="#DDE3EA" stroke-dasharray="4 3"/>
+<text x="304" y="464" font-size="11" fill="#4F5B6B" font-weight="normal" text-anchor="middle">native chart or table</text>
+<text x="38" y="518" font-size="10" fill="#4F5B6B" font-weight="normal" text-anchor="start" font-style="italic">Coverage note (when a measure can be partial)</text>
+<text x="604" y="450" font-size="12" fill="#4F5B6B" font-weight="normal" text-anchor="start">Section with chart/table container and coverage note</text>
+<text x="960" y="196" font-size="14" fill="#17365D" font-weight="600" text-anchor="start">Colours</text>
+<rect x="960" y="212" width="28" height="28" rx="4" fill="#17365D" stroke="#DDE3EA"/>
+<text x="1000" y="230" font-size="12" fill="#4F5B6B" font-weight="normal" text-anchor="start">Primary  #17365D</text>
+<rect x="960" y="248" width="28" height="28" rx="4" fill="#3979C7" stroke="#DDE3EA"/>
+<text x="1000" y="266" font-size="12" fill="#4F5B6B" font-weight="normal" text-anchor="start">Accent  #3979C7</text>
+<rect x="960" y="284" width="28" height="28" rx="4" fill="#F4F6F9" stroke="#DDE3EA"/>
+<text x="1000" y="302" font-size="12" fill="#4F5B6B" font-weight="normal" text-anchor="start">Background  #F4F6F9</text>
+<rect x="960" y="320" width="28" height="28" rx="4" fill="#FFFFFF" stroke="#DDE3EA"/>
+<text x="1000" y="338" font-size="12" fill="#4F5B6B" font-weight="normal" text-anchor="start">Surface  #FFFFFF</text>
+<rect x="960" y="356" width="28" height="28" rx="4" fill="#24845B" stroke="#DDE3EA"/>
+<text x="1000" y="374" font-size="12" fill="#4F5B6B" font-weight="normal" text-anchor="start">Positive  #24845B</text>
+<rect x="960" y="392" width="28" height="28" rx="4" fill="#BC4545" stroke="#DDE3EA"/>
+<text x="1000" y="410" font-size="12" fill="#4F5B6B" font-weight="normal" text-anchor="start">Negative  #BC4545</text>
+<rect x="960" y="428" width="28" height="28" rx="4" fill="#4F5B6B" stroke="#DDE3EA"/>
+<text x="1000" y="446" font-size="12" fill="#4F5B6B" font-weight="normal" text-anchor="start">Text secondary  #4F5B6B</text>
+<rect x="960" y="464" width="28" height="28" rx="4" fill="#8A96A8" stroke="#DDE3EA"/>
+<text x="1000" y="482" font-size="12" fill="#4F5B6B" font-weight="normal" text-anchor="start">Neutral (marks only)  #8A96A8</text>
+</svg>

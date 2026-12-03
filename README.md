@@ -22,7 +22,8 @@ The project builds one reporting model that:
 
 In scope: sell-in sales (Company to retailer), daily inventory snapshots per
 warehouse, monthly sales targets, a PostgreSQL star schema, Pandas-based loading
-and data quality checks with Pytest, and a Power BI report designed in Figma.
+and data quality checks with Pytest, and a Power BI report designed from SVG
+wireframes.
 
 Out of scope: sell-out / point-of-sale data, forecasting, promotions planning,
 non-euro markets, real-time refresh.
@@ -37,6 +38,7 @@ non-euro markets, real-time refresh.
 - [Data quality and reconciliation](docs/data_quality.md)
 - [Business analysis and reference values](docs/business_analysis.md)
 - [Power BI semantic model](docs/powerbi_model.md)
+- [Report design specification](design/design_spec.md)
 
 ## Usage
 
@@ -104,7 +106,9 @@ Phases 01-07 are complete: requirements and design, synthetic source data,
 the PostgreSQL schema, the batch ETL, data quality and reconciliation views,
 SQL business analysis, and a Power BI project (`powerbi/FMCG.pbip`) whose
 semantic model and DAX measures match the SQL reference values (277 of 277
-comparisons). There are no report pages yet.
+comparisons). Phase 08 produced the report design: a specification, SVG
+wireframes and a Power BI theme in `design/` (no Figma file). There are no
+report pages yet.
 
 Planned order of work:
 
@@ -112,9 +116,10 @@ Planned order of work:
 2. ~~PostgreSQL schema and ETL~~ (done)
 3. ~~Reconciliation and data quality reporting~~ (done)
 4. ~~Power BI semantic model and DAX measures~~ (done)
-5. Report wireframes (Figma) and report pages
+5. ~~Report design and wireframes~~ (done)
+6. Report pages
 
 ## Stack
 
 Python 3.11+, Pandas, PostgreSQL, SQL, Power BI Desktop (DAX, Power Query),
-Figma, Pytest, Git.
+Pytest, Git.
