@@ -1,0 +1,40 @@
+table Market
+	lineageTag: e8f92671-5955-47aa-96e3-3f8d1a569050
+
+	column market_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8afd9cda-87c7-40c0-a627-7aef37eccfd7
+		summarizeBy: none
+		sourceColumn: market_key
+
+	column 'Market Code'
+		dataType: string
+		lineageTag: 62d6871e-8d56-4d60-ab1a-39c15585dde8
+		summarizeBy: none
+		sourceColumn: market_code
+
+	column Market
+		dataType: string
+		lineageTag: 2d44819f-91bc-409f-9321-13c3d39f34a9
+		summarizeBy: none
+		sourceColumn: market_name
+
+	column Region
+		dataType: string
+		lineageTag: 0f47888c-78ca-4f4a-afc4-ce48b1e8f435
+		summarizeBy: none
+		sourceColumn: region
+
+	partition Market = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(PgServer, PgDatabase),
+				    View = Source{[Schema = "reporting", Item = "dim_market"]}[Data],
+				    Selected = Table.SelectColumns(View, {"market_key", "market_code", "market_name", "region"}),
+				    Typed = Table.TransformColumnTypes(Selected, {{"market_key", Int64.Type}, {"market_code", type text}, {"market_name", type text}, {"region", type text}})
+				in
+				    Typed
+

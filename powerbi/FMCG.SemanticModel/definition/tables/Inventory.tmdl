@@ -1,0 +1,177 @@
+table Inventory
+	lineageTag: 6d4e99a6-5e39-42b9-b3c4-7a4cef25f97a
+
+	measure 'Closing Date Key' =
+			-- Stock has no channel or customer: blank under those filters (KPI 10-13).
+			IF ( NOT ( ISFILTERED ( 'Channel' ) || ISFILTERED ( 'Customer' ) ), MAX ( Inventory[date_key] ) )
+		formatString: 0
+		isHidden
+		displayFolder: Inventory
+		lineageTag: adad2cd5-c2ad-467f-8cd9-f909e4af9647
+
+	measure 'Closing Date' =
+			VAR ClosingKey = [Closing Date Key]
+			RETURN
+			    IF ( NOT ISBLANK ( ClosingKey ), DATE ( INT ( ClosingKey / 10000 ), MOD ( INT ( ClosingKey / 100 ), 100 ), MOD ( ClosingKey, 100 ) ) )
+		formatString: yyyy-mm-dd
+		displayFolder: Inventory
+		lineageTag: 63e98d95-a4dd-43da-a957-7ee551f4b278
+
+	measure 'Closing Stock Units' =
+			-- On the last date in the selection that has any snapshot; never summed over dates.
+			VAR ClosingKey = [Closing Date Key]
+			RETURN
+			    IF ( NOT ISBLANK ( ClosingKey ), CALCULATE ( SUM ( Inventory[closing_quantity] ), REMOVEFILTERS ( 'Date' ), 'Date'[date_key] = ClosingKey ) )
+		formatString: #,0
+		displayFolder: Inventory
+		lineageTag: aa0e2123-6ace-4aae-9e28-d76730f444fe
+
+	measure 'Closing Stock Value' =
+			VAR ClosingKey = [Closing Date Key]
+			RETURN
+			    IF ( NOT ISBLANK ( ClosingKey ), CALCULATE ( SUM ( Inventory[stock_value_amount] ), REMOVEFILTERS ( 'Date' ), 'Date'[date_key] = ClosingKey ) )
+		formatString: #,0.00
+		displayFolder: Inventory
+		lineageTag: 47ae9a6b-6bca-458d-a26b-b510116cf342
+
+	measure 'Closing Stock Coverage %' =
+			-- Series with a snapshot on the closing date / series that had started by then.
+			VAR ClosingKey = [Closing Date Key]
+			VAR Present = CALCULATE ( COUNTROWS ( Inventory ), REMOVEFILTERS ( 'Date' ), 'Date'[date_key] = ClosingKey )
+			VAR AllSeries = CALCULATETABLE ( SUMMARIZE ( Inventory, Inventory[warehouse_key], Inventory[product_key] ), REMOVEFILTERS ( 'Date' ) )
+			VAR Started = FILTER ( AllSeries, CALCULATE ( MIN ( Inventory[date_key] ), REMOVEFILTERS ( 'Date' ) ) <= ClosingKey )
+			RETURN
+			    IF ( NOT ISBLANK ( ClosingKey ), DIVIDE ( Present, COUNTROWS ( Started ) ) )
+		formatString: 0.00%
+		displayFolder: Inventory
+		lineageTag: b41e08b1-2210-4085-802e-760cff53cfef
+
+	measure 'Days of Cover' =
+			-- Invoiced units of known products and warehouses in the 28 days ending on the
+			-- closing date, in the same market and category scope (KPI 12).
+			VAR ClosingKey = [Closing Date Key]
+			VAR ClosingDay = [Closing Date]
+			VAR Demand =
+			    CALCULATE (
+			        SUM ( Sales[quantity] ),
+			        REMOVEFILTERS ( 'Date' ),
+			        FILTER ( ALL ( 'Date'[Date] ), 'Date'[Date] >= ClosingDay - 27 && 'Date'[Date] <= ClosingDay ),
+			        Sales[document_type] = "INV",
+			        Sales[product_key] <> -1,
+			        Sales[warehouse_key] <> -1
+			    )
+			RETURN
+			    IF ( NOT ISBLANK ( ClosingKey ), DIVIDE ( [Closing Stock Units], Demand / 28 ) )
+		formatString: #,0.00
+		displayFolder: Inventory
+		lineageTag: e9b988e3-b341-4cc6-be3a-1c9db486dc08
+
+	measure 'Out-of-Stock Rate %' =
+			-- Zero-stock snapshot rows / snapshot rows; missing days are in neither count.
+			VAR SnapshotRows = COUNTROWS ( Inventory )
+			VAR ZeroRows = CALCULATE ( COUNTROWS ( Inventory ), Inventory[closing_quantity] = 0 ) + 0
+			RETURN
+			    IF ( NOT ( ISFILTERED ( 'Channel' ) || ISFILTERED ( 'Customer' ) ), DIVIDE ( ZeroRows, SnapshotRows ) )
+		formatString: 0.00%
+		displayFolder: Inventory
+		lineageTag: d8f7a8a5-5893-4a85-8139-006efdd0d419
+
+	column date_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3565d825-3b67-471d-b9cd-4c405fd99b18
+		summarizeBy: none
+		sourceColumn: date_key
+
+	column warehouse_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b725a8f6-fb26-42c9-ac90-50dddc30ee21
+		summarizeBy: none
+		sourceColumn: warehouse_key
+
+	column product_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d4115a00-f59b-40d2-a40c-ebf9be8a37fa
+		summarizeBy: none
+		sourceColumn: product_key
+
+	column market_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a03e8238-7f83-4b86-84fa-fd4732ba1784
+		summarizeBy: none
+		sourceColumn: market_key
+
+	column opening_quantity
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 3495f915-91c6-4391-b2c4-8c95fb3654f0
+		summarizeBy: none
+		sourceColumn: opening_quantity
+
+	column received_quantity
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 131d8253-44a9-4ec3-968a-895c085129a4
+		summarizeBy: sum
+		sourceColumn: received_quantity
+
+	column returned_quantity
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 40a33148-9b76-4be4-b90b-86ecb7764941
+		summarizeBy: sum
+		sourceColumn: returned_quantity
+
+	column shipped_quantity
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 7b526cd2-fb1b-4d40-b43f-534cf8ef0bfa
+		summarizeBy: sum
+		sourceColumn: shipped_quantity
+
+	column closing_quantity
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 073bebed-afe9-433c-b86c-d989179e3c9b
+		summarizeBy: none
+		sourceColumn: closing_quantity
+
+	column unit_standard_cost
+		dataType: decimal
+		isHidden
+		formatString: #,0.00
+		lineageTag: e2a9f8a9-76b2-46ac-ab75-0761bac110c6
+		summarizeBy: none
+		sourceColumn: unit_standard_cost
+
+	column stock_value_amount
+		dataType: decimal
+		isHidden
+		formatString: #,0.00
+		lineageTag: 2245469c-d325-406d-9781-9a80c6e0bc26
+		summarizeBy: none
+		sourceColumn: stock_value_amount
+
+	partition Inventory = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(PgServer, PgDatabase),
+				    View = Source{[Schema = "reporting", Item = "fact_inventory_snapshot"]}[Data],
+				    Selected = Table.SelectColumns(View, {"date_key", "warehouse_key", "product_key", "market_key", "opening_quantity", "received_quantity", "returned_quantity", "shipped_quantity", "closing_quantity", "unit_standard_cost", "stock_value_amount"}),
+				    Typed = Table.TransformColumnTypes(Selected, {{"date_key", Int64.Type}, {"warehouse_key", Int64.Type}, {"product_key", Int64.Type}, {"market_key", Int64.Type}, {"opening_quantity", Int64.Type}, {"received_quantity", Int64.Type}, {"returned_quantity", Int64.Type}, {"shipped_quantity", Int64.Type}, {"closing_quantity", Int64.Type}, {"unit_standard_cost", Currency.Type}, {"stock_value_amount", Currency.Type}})
+				in
+				    Typed
+

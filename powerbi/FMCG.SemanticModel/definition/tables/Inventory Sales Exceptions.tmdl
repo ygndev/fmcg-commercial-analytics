@@ -1,0 +1,73 @@
+table 'Inventory Sales Exceptions'
+	lineageTag: a1cc4dd3-0536-4085-b243-4b19d669ba14
+
+	column date_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: fb92e450-c17b-45e0-802d-2eb7dfc69f91
+		summarizeBy: none
+		sourceColumn: date_key
+
+	column warehouse_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 35f6b462-85dd-465c-8dde-aeacc990c54c
+		summarizeBy: none
+		sourceColumn: warehouse_key
+
+	column product_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 56256164-f5a0-44b8-962c-7efa69f602ca
+		summarizeBy: none
+		sourceColumn: product_key
+
+	column 'Shipped Quantity'
+		dataType: int64
+		formatString: #,0
+		lineageTag: d0ddd0f6-2ff1-4b58-850e-280a14455a97
+		summarizeBy: sum
+		sourceColumn: shipped_quantity
+
+	column 'Invoiced Quantity'
+		dataType: int64
+		formatString: #,0
+		lineageTag: 2b1b3232-a783-412e-92e2-b8efba83952e
+		summarizeBy: sum
+		sourceColumn: invoiced_quantity
+
+	column 'Shipment Difference'
+		dataType: int64
+		formatString: #,0
+		lineageTag: 72f155f0-6951-41d0-bfa7-e006790b6d82
+		summarizeBy: sum
+		sourceColumn: shipment_difference
+
+	column 'Return Difference'
+		dataType: int64
+		formatString: #,0
+		lineageTag: f5a36865-f749-412d-bf6e-86190b798d05
+		summarizeBy: sum
+		sourceColumn: return_difference
+
+	column 'Check Status'
+		dataType: string
+		lineageTag: 31ba00e6-6608-44bf-9999-29b5f275351a
+		summarizeBy: none
+		sourceColumn: check_status
+
+	partition 'Inventory Sales Exceptions' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(PgServer, PgDatabase),
+				    View = Source{[Schema = "reporting", Item = "inventory_sales_reconciliation"]}[Data],
+				    Filtered = Table.SelectRows(View, each [check_status] <> "matched"),
+				    Selected = Table.SelectColumns(Filtered, {"date_key", "warehouse_key", "product_key", "shipped_quantity", "invoiced_quantity", "shipment_difference", "return_difference", "check_status"}),
+				    Typed = Table.TransformColumnTypes(Selected, {{"date_key", Int64.Type}, {"warehouse_key", Int64.Type}, {"product_key", Int64.Type}, {"shipped_quantity", Int64.Type}, {"invoiced_quantity", Int64.Type}, {"shipment_difference", Int64.Type}, {"return_difference", Int64.Type}, {"check_status", type text}})
+				in
+				    Typed
+

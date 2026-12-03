@@ -1,0 +1,59 @@
+table 'Validation Issues'
+	lineageTag: 25a7918c-142c-4209-86fc-40a619996b28
+
+	column 'Source File'
+		dataType: string
+		lineageTag: 259f80b2-7534-4872-8d1a-cc69344f368f
+		summarizeBy: none
+		sourceColumn: source_file
+
+	column Rule
+		dataType: string
+		lineageTag: fd77b742-f7f0-4db7-b93e-f66f0846363a
+		summarizeBy: none
+		sourceColumn: rule_code
+
+	column Column
+		dataType: string
+		lineageTag: c3ab598d-a655-413c-82ec-94aefe5fa02a
+		summarizeBy: none
+		sourceColumn: column_name
+
+	column Severity
+		dataType: string
+		lineageTag: 88df3fdd-6cb0-4a80-b289-43db554a234c
+		summarizeBy: none
+		sourceColumn: severity
+
+	column Issues
+		dataType: int64
+		formatString: #,0
+		lineageTag: c999e8c5-f785-431f-94e1-61f6d824f89d
+		summarizeBy: sum
+		sourceColumn: issue_count
+
+	column 'Affected Rows'
+		dataType: int64
+		formatString: #,0
+		lineageTag: 306d1d14-c9e1-42d2-a789-6605371091b9
+		summarizeBy: none
+		sourceColumn: affected_rows
+
+	column 'Affected Rejected Rows'
+		dataType: int64
+		formatString: #,0
+		lineageTag: a6eb151e-f9e0-4ff7-affe-7c78c3886b77
+		summarizeBy: none
+		sourceColumn: affected_rejected_rows
+
+	partition 'Validation Issues' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(PgServer, PgDatabase),
+				    View = Source{[Schema = "reporting", Item = "validation_issue_summary"]}[Data],
+				    Selected = Table.SelectColumns(View, {"source_file", "rule_code", "column_name", "severity", "issue_count", "affected_rows", "affected_rejected_rows"}),
+				    Typed = Table.TransformColumnTypes(Selected, {{"source_file", type text}, {"rule_code", type text}, {"column_name", type text}, {"severity", type text}, {"issue_count", Int64.Type}, {"affected_rows", Int64.Type}, {"affected_rejected_rows", Int64.Type}})
+				in
+				    Typed
+

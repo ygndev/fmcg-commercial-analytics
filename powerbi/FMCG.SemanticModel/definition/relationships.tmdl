@@ -1,0 +1,60 @@
+relationship Sales_date_key
+	fromColumn: Sales.date_key
+	toColumn: Date.date_key
+
+relationship Inventory_date_key
+	fromColumn: Inventory.date_key
+	toColumn: Date.date_key
+
+relationship Target_Coverage_date_key
+	fromColumn: 'Target Coverage'.date_key
+	toColumn: Date.date_key
+
+relationship Sales_market_key
+	fromColumn: Sales.market_key
+	toColumn: Market.market_key
+
+relationship Inventory_market_key
+	fromColumn: Inventory.market_key
+	toColumn: Market.market_key
+
+relationship Target_Coverage_market_key
+	fromColumn: 'Target Coverage'.market_key
+	toColumn: Market.market_key
+
+relationship Sales_channel_key
+	fromColumn: Sales.channel_key
+	toColumn: Channel.channel_key
+
+relationship Target_Coverage_channel_key
+	fromColumn: 'Target Coverage'.channel_key
+	toColumn: Channel.channel_key
+
+relationship Product_category_key
+	fromColumn: Product.category_key
+	toColumn: Category.category_key
+
+relationship Target_Coverage_category_key
+	fromColumn: 'Target Coverage'.category_key
+	toColumn: Category.category_key
+
+relationship Sales_product_key
+	fromColumn: Sales.product_key
+	toColumn: Product.product_key
+
+relationship Inventory_product_key
+	fromColumn: Inventory.product_key
+	toColumn: Product.product_key
+
+relationship Sales_customer_key
+	fromColumn: Sales.customer_key
+	toColumn: Customer.customer_key
+
+relationship Sales_warehouse_key
+	fromColumn: Sales.warehouse_key
+	toColumn: Warehouse.warehouse_key
+
+relationship Inventory_warehouse_key
+	fromColumn: Inventory.warehouse_key
+	toColumn: Warehouse.warehouse_key
+

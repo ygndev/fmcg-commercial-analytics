@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "FMCG"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "e6d8c021-c17d-49e1-8f2d-2314c8fdffb0"
+  }
+}

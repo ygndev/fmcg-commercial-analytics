@@ -1,0 +1,52 @@
+table Customer
+	lineageTag: 8d1abe29-8c7b-4489-8545-e67164ae34da
+
+	column customer_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 10226a2e-be9e-4c34-b0d5-cfbc68b6daf2
+		summarizeBy: none
+		sourceColumn: customer_key
+
+	column 'Customer Code'
+		dataType: string
+		lineageTag: e06b4151-4670-4507-b924-2d5b748d6296
+		summarizeBy: none
+		sourceColumn: customer_code
+
+	column Customer
+		dataType: string
+		lineageTag: 26c7c025-ad73-4b7b-a9bf-8f807be8b99d
+		summarizeBy: none
+		sourceColumn: customer_name
+
+	column 'Customer Tier'
+		dataType: string
+		lineageTag: 98914fe1-bd3f-4b9c-9437-c751d59c366c
+		summarizeBy: none
+		sourceColumn: customer_tier
+
+	column 'Current Market Code'
+		dataType: string
+		lineageTag: e92af463-1eaa-4fcc-b2a9-d88e4ae669ba
+		summarizeBy: none
+		sourceColumn: current_market_code
+
+	column 'Current Channel Code'
+		dataType: string
+		lineageTag: 4c270263-a950-4c4b-aba8-6aea766d8dbf
+		summarizeBy: none
+		sourceColumn: current_channel_code
+
+	partition Customer = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(PgServer, PgDatabase),
+				    View = Source{[Schema = "reporting", Item = "dim_customer"]}[Data],
+				    Selected = Table.SelectColumns(View, {"customer_key", "customer_code", "customer_name", "customer_tier", "current_market_code", "current_channel_code"}),
+				    Typed = Table.TransformColumnTypes(Selected, {{"customer_key", Int64.Type}, {"customer_code", type text}, {"customer_name", type text}, {"customer_tier", type text}, {"current_market_code", type text}, {"current_channel_code", type text}})
+				in
+				    Typed
+

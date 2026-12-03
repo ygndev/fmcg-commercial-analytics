@@ -1,0 +1,46 @@
+table Warehouse
+	lineageTag: 5dcf2b7c-6b9a-47cc-b954-1835156a5fd7
+
+	column warehouse_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 409f8e81-6418-48c1-8151-102a8650c492
+		summarizeBy: none
+		sourceColumn: warehouse_key
+
+	column 'Warehouse Code'
+		dataType: string
+		lineageTag: cfb06c72-9433-4967-98d8-0552aeab527f
+		summarizeBy: none
+		sourceColumn: warehouse_code
+
+	column Warehouse
+		dataType: string
+		lineageTag: df188fa0-4142-4d76-87c4-bac97c68ecf6
+		summarizeBy: none
+		sourceColumn: warehouse_name
+
+	column City
+		dataType: string
+		lineageTag: 7acc98ea-9332-445e-adb8-12b4102a5090
+		summarizeBy: none
+		sourceColumn: city
+
+	column 'Supplied Market Code'
+		dataType: string
+		lineageTag: ecc9044d-45ef-4e1b-86cd-cf99a5543bbe
+		summarizeBy: none
+		sourceColumn: supplied_market_code
+
+	partition Warehouse = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(PgServer, PgDatabase),
+				    View = Source{[Schema = "reporting", Item = "dim_warehouse"]}[Data],
+				    Selected = Table.SelectColumns(View, {"warehouse_key", "warehouse_code", "warehouse_name", "city", "supplied_market_code"}),
+				    Typed = Table.TransformColumnTypes(Selected, {{"warehouse_key", Int64.Type}, {"warehouse_code", type text}, {"warehouse_name", type text}, {"city", type text}, {"supplied_market_code", type text}})
+				in
+				    Typed
+

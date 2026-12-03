@@ -1,0 +1,34 @@
+table Category
+	lineageTag: 0750c9db-604e-4be8-bb61-9471cc60149a
+
+	column category_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 05cd415d-fdfc-4663-827b-b6f3c4c3e665
+		summarizeBy: none
+		sourceColumn: category_key
+
+	column 'Category Code'
+		dataType: string
+		lineageTag: bf5367b2-f522-4293-9ccf-fd4cd6622b8e
+		summarizeBy: none
+		sourceColumn: category_code
+
+	column Category
+		dataType: string
+		lineageTag: 208dc842-e1e1-4be0-9067-7e8ff9c335bd
+		summarizeBy: none
+		sourceColumn: category_name
+
+	partition Category = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(PgServer, PgDatabase),
+				    View = Source{[Schema = "reporting", Item = "dim_category"]}[Data],
+				    Selected = Table.SelectColumns(View, {"category_key", "category_code", "category_name"}),
+				    Typed = Table.TransformColumnTypes(Selected, {{"category_key", Int64.Type}, {"category_code", type text}, {"category_name", type text}})
+				in
+				    Typed
+

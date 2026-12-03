@@ -1,0 +1,159 @@
+table 'Data Quality Summary'
+	lineageTag: f5d899d0-d4de-48cf-b5f7-e74098125a87
+
+	measure 'Rows Received' = SUM ( 'Data Quality Summary'[rows_received] )
+		formatString: #,0
+		displayFolder: Data Quality
+		lineageTag: fd4bad8e-5843-4846-949c-36fb494b48cb
+
+	measure 'Rows Accepted' = SUM ( 'Data Quality Summary'[rows_accepted] )
+		formatString: #,0
+		displayFolder: Data Quality
+		lineageTag: e2e0e6f7-9c81-4717-b7f4-e624e363c210
+
+	measure 'Rows Accepted With Warnings' = SUM ( 'Data Quality Summary'[rows_accepted_with_warnings] )
+		formatString: #,0
+		displayFolder: Data Quality
+		lineageTag: 6f4fa39f-5b2f-4d14-8f09-853b9c7a506b
+
+	measure 'Rows Rejected' = SUM ( 'Data Quality Summary'[rows_rejected] )
+		formatString: #,0
+		displayFolder: Data Quality
+		lineageTag: b8e15c77-be7b-4e71-96cc-fa751f33bc73
+
+	measure 'Rows Duplicate' = SUM ( 'Data Quality Summary'[rows_duplicate] )
+		formatString: #,0
+		displayFolder: Data Quality
+		lineageTag: f04bc027-ef93-4438-bc14-a8c8cbc287ec
+
+	measure 'Rows With Issues' = SUM ( 'Data Quality Summary'[rows_with_issues] )
+		formatString: #,0
+		displayFolder: Data Quality
+		lineageTag: 28300161-b9b7-47e9-88b0-154bf707edfd
+
+	measure 'Issue Count' = SUM ( 'Data Quality Summary'[issue_count] )
+		formatString: #,0
+		displayFolder: Data Quality
+		lineageTag: 95c98ade-c7e9-4a38-bd1c-e9babbd640a0
+
+	measure 'Rows With Unknown Reference' = SUM ( 'Data Quality Summary'[rows_unknown_reference] )
+		formatString: #,0
+		displayFolder: Data Quality
+		lineageTag: a46d2691-1a1d-4331-8c01-ba5e771806b8
+
+	measure 'Acceptance Rate %' = DIVIDE ( [Rows Accepted], [Rows Received] )
+		formatString: 0.0000%
+		displayFolder: Data Quality
+		lineageTag: 36c81acc-342c-40b0-b7f9-d803529b3d68
+
+	measure 'Clean Rate %' = DIVIDE ( SUM ( 'Data Quality Summary'[rows_accepted_clean] ), [Rows Received] )
+		formatString: 0.0000%
+		displayFolder: Data Quality
+		lineageTag: 45f199f7-8835-41fe-a742-fe6df81a869c
+
+	measure 'Rejection Rate %' = DIVIDE ( [Rows Rejected], [Rows Received] )
+		formatString: 0.0000%
+		displayFolder: Data Quality
+		lineageTag: 54942e9f-3d1b-4896-bd2e-89cfd137ab6f
+
+	measure 'Duplicate Rate %' = DIVIDE ( [Rows Duplicate], [Rows Received] )
+		formatString: 0.0000%
+		displayFolder: Data Quality
+		lineageTag: a7bae6bd-78e8-4cca-8a89-9ffadfed49a0
+
+	column Batch
+		dataType: int64
+		formatString: 0
+		lineageTag: 182e9e9d-bb49-466a-8ba5-24642e0a19bd
+		summarizeBy: none
+		sourceColumn: batch_id
+
+	column 'Source File'
+		dataType: string
+		lineageTag: 83794868-9b20-400e-b63d-022119f8f4f3
+		summarizeBy: none
+		sourceColumn: source_file
+
+	column rows_received
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: aca543ad-6218-4b92-b417-6ddb02bb5f30
+		summarizeBy: sum
+		sourceColumn: rows_received
+
+	column rows_accepted
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 4be42f1c-8917-4819-a770-63c913413b6b
+		summarizeBy: sum
+		sourceColumn: rows_accepted
+
+	column rows_accepted_with_warnings
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: a30e4dfb-42e3-4e86-8906-35149cf54481
+		summarizeBy: sum
+		sourceColumn: rows_accepted_with_warnings
+
+	column rows_accepted_clean
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 389e927c-7c47-4e29-9d27-b04ea188ef4e
+		summarizeBy: sum
+		sourceColumn: rows_accepted_clean
+
+	column rows_rejected
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: be591f3a-764e-4bab-a975-d390357be81c
+		summarizeBy: sum
+		sourceColumn: rows_rejected
+
+	column rows_duplicate
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 80d2be40-1dc5-4396-9b5c-09e8221201a3
+		summarizeBy: sum
+		sourceColumn: rows_duplicate
+
+	column rows_with_issues
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 666d65e5-632d-4875-8e0a-1053ce334da8
+		summarizeBy: sum
+		sourceColumn: rows_with_issues
+
+	column issue_count
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 4c30123b-f263-4279-bbc0-8ba1baff3357
+		summarizeBy: sum
+		sourceColumn: issue_count
+
+	column rows_unknown_reference
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 75f88da5-ce8a-46e2-a769-c95b7c6f2835
+		summarizeBy: sum
+		sourceColumn: rows_unknown_reference
+
+	partition 'Data Quality Summary' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(PgServer, PgDatabase),
+				    View = Source{[Schema = "reporting", Item = "data_quality_summary"]}[Data],
+				    Selected = Table.SelectColumns(View, {"batch_id", "source_file", "rows_received", "rows_accepted", "rows_accepted_with_warnings", "rows_accepted_clean", "rows_rejected", "rows_duplicate", "rows_with_issues", "issue_count", "rows_unknown_reference"}),
+				    Typed = Table.TransformColumnTypes(Selected, {{"batch_id", Int64.Type}, {"source_file", type text}, {"rows_received", Int64.Type}, {"rows_accepted", Int64.Type}, {"rows_accepted_with_warnings", Int64.Type}, {"rows_accepted_clean", Int64.Type}, {"rows_rejected", Int64.Type}, {"rows_duplicate", Int64.Type}, {"rows_with_issues", Int64.Type}, {"issue_count", Int64.Type}, {"rows_unknown_reference", Int64.Type}})
+				in
+				    Typed
+

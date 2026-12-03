@@ -1,0 +1,70 @@
+table Product
+	lineageTag: bea8dd01-c8e9-43ef-99b5-2b84b7b07aa5
+
+	column product_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1d22b5a9-1210-4ddd-a578-04cd8de9611c
+		summarizeBy: none
+		sourceColumn: product_key
+
+	column SKU
+		dataType: string
+		lineageTag: e87c2c02-c101-4f35-adbd-be9d472b1cfe
+		summarizeBy: none
+		sourceColumn: sku_code
+
+	column Product
+		dataType: string
+		lineageTag: bb7cebe3-49ae-40b4-90d2-0cbc132e03e2
+		summarizeBy: none
+		sourceColumn: product_name
+
+	column Brand
+		dataType: string
+		lineageTag: d3cbdc26-a6af-49da-93e5-2b577de4612f
+		summarizeBy: none
+		sourceColumn: brand_name
+
+	column category_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 55bc8b96-44fb-4b0c-9a88-47abc0372157
+		summarizeBy: none
+		sourceColumn: category_key
+
+	column 'Pack Size'
+		dataType: string
+		lineageTag: b06d6907-a7c0-4269-8e79-65f8109ae02e
+		summarizeBy: none
+		sourceColumn: pack_size
+
+	column 'Units per Case'
+		dataType: int64
+		formatString: 0
+		lineageTag: 36cad8d0-38cb-4d6a-bcfb-c639f050edd9
+		summarizeBy: none
+		sourceColumn: units_per_case
+
+	column 'Launch Date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 4e6c8f1e-b33c-4c79-b27e-c74a2dac6cb2
+		summarizeBy: none
+		sourceColumn: launch_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition Product = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(PgServer, PgDatabase),
+				    View = Source{[Schema = "reporting", Item = "dim_product"]}[Data],
+				    Selected = Table.SelectColumns(View, {"product_key", "sku_code", "product_name", "brand_name", "category_key", "pack_size", "units_per_case", "launch_date"}),
+				    Typed = Table.TransformColumnTypes(Selected, {{"product_key", Int64.Type}, {"sku_code", type text}, {"product_name", type text}, {"brand_name", type text}, {"category_key", Int64.Type}, {"pack_size", type text}, {"units_per_case", Int64.Type}, {"launch_date", type date}})
+				in
+				    Typed
+

@@ -1,0 +1,36 @@
+table Channel
+	lineageTag: 10d8a1d3-48b0-4a3b-83f6-e93b908c4466
+
+	column channel_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0a68f974-2e97-4cc7-82b2-ccbe25499077
+		summarizeBy: none
+		sourceColumn: channel_key
+
+	column 'Channel Code'
+		dataType: string
+		lineageTag: c549bcb9-562a-4989-9917-93d3d9740879
+		summarizeBy: none
+		sourceColumn: channel_code
+
+	column Channel
+		dataType: string
+		lineageTag: 09159295-98a0-44c9-97b4-099e92236976
+		summarizeBy: none
+		sourceColumn: channel_name
+
+	partition Channel = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(PgServer, PgDatabase),
+				    View = Source{[Schema = "reporting", Item = "dim_channel"]}[Data],
+				    Selected = Table.SelectColumns(View, {"channel_key", "channel_code", "channel_name"}),
+				    Typed = Table.TransformColumnTypes(Selected, {{"channel_key", Int64.Type}, {"channel_code", type text}, {"channel_name", type text}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

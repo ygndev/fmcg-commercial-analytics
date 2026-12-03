@@ -1,0 +1,372 @@
+﻿// context 1
+EVALUATE
+ROW (
+    "m0", CALCULATE ( [Gross Sales] ),
+    "m1", CALCULATE ( [On-Invoice Discount Rate %] ),
+    "m2", CALCULATE ( [Net Revenue] ),
+    "m3", CALCULATE ( [Gross Profit] ),
+    "m4", CALCULATE ( [Gross Margin %] ),
+    "m5", CALCULATE ( [Sales Volume] ),
+    "m6", CALCULATE ( [Net Revenue PY] ),
+    "m7", CALCULATE ( [Net Revenue Growth vs PY %] ),
+    "m8", CALCULATE ( [Comparable Actual] ),
+    "m9", CALCULATE ( [Comparable Target] ),
+    "m10", CALCULATE ( [Target Achievement %] ),
+    "m11", CALCULATE ( [Volume Target Achievement %] ),
+    "m12", CALCULATE ( [Target Coverage Share %] ),
+    "m13", CALCULATE ( [Closing Date Key] ),
+    "m14", CALCULATE ( [Closing Stock Units] ),
+    "m15", CALCULATE ( [Closing Stock Value] ),
+    "m16", CALCULATE ( [Closing Stock Coverage %] ),
+    "m17", CALCULATE ( [Days of Cover] ),
+    "m18", CALCULATE ( [Out-of-Stock Rate %] ),
+    "m19", CALCULATE ( [Return Rate %] )
+)
+
+// context 2
+EVALUATE
+ROW (
+    "m0", CALCULATE ( [Gross Sales], 'Date'[Year] = 2024 ),
+    "m1", CALCULATE ( [On-Invoice Discount Rate %], 'Date'[Year] = 2024 ),
+    "m2", CALCULATE ( [Net Revenue], 'Date'[Year] = 2024 ),
+    "m3", CALCULATE ( [Gross Profit], 'Date'[Year] = 2024 ),
+    "m4", CALCULATE ( [Gross Margin %], 'Date'[Year] = 2024 ),
+    "m5", CALCULATE ( [Sales Volume], 'Date'[Year] = 2024 ),
+    "m6", CALCULATE ( [Net Revenue PY], 'Date'[Year] = 2024 ),
+    "m7", CALCULATE ( [Net Revenue Growth vs PY %], 'Date'[Year] = 2024 ),
+    "m8", CALCULATE ( [Comparable Actual], 'Date'[Year] = 2024 ),
+    "m9", CALCULATE ( [Comparable Target], 'Date'[Year] = 2024 ),
+    "m10", CALCULATE ( [Target Achievement %], 'Date'[Year] = 2024 ),
+    "m11", CALCULATE ( [Volume Target Achievement %], 'Date'[Year] = 2024 ),
+    "m12", CALCULATE ( [Target Coverage Share %], 'Date'[Year] = 2024 ),
+    "m13", CALCULATE ( [Closing Date Key], 'Date'[Year] = 2024 ),
+    "m14", CALCULATE ( [Closing Stock Units], 'Date'[Year] = 2024 ),
+    "m15", CALCULATE ( [Closing Stock Value], 'Date'[Year] = 2024 ),
+    "m16", CALCULATE ( [Closing Stock Coverage %], 'Date'[Year] = 2024 ),
+    "m17", CALCULATE ( [Days of Cover], 'Date'[Year] = 2024 ),
+    "m18", CALCULATE ( [Out-of-Stock Rate %], 'Date'[Year] = 2024 ),
+    "m19", CALCULATE ( [Return Rate %], 'Date'[Year] = 2024 )
+)
+
+// context 3
+EVALUATE
+ROW (
+    "m0", CALCULATE ( [Gross Sales], 'Date'[Year] = 2025 ),
+    "m1", CALCULATE ( [On-Invoice Discount Rate %], 'Date'[Year] = 2025 ),
+    "m2", CALCULATE ( [Net Revenue], 'Date'[Year] = 2025 ),
+    "m3", CALCULATE ( [Gross Profit], 'Date'[Year] = 2025 ),
+    "m4", CALCULATE ( [Gross Margin %], 'Date'[Year] = 2025 ),
+    "m5", CALCULATE ( [Sales Volume], 'Date'[Year] = 2025 ),
+    "m6", CALCULATE ( [Net Revenue PY], 'Date'[Year] = 2025 ),
+    "m7", CALCULATE ( [Net Revenue Growth vs PY %], 'Date'[Year] = 2025 ),
+    "m8", CALCULATE ( [Comparable Actual], 'Date'[Year] = 2025 ),
+    "m9", CALCULATE ( [Comparable Target], 'Date'[Year] = 2025 ),
+    "m10", CALCULATE ( [Target Achievement %], 'Date'[Year] = 2025 ),
+    "m11", CALCULATE ( [Volume Target Achievement %], 'Date'[Year] = 2025 ),
+    "m12", CALCULATE ( [Target Coverage Share %], 'Date'[Year] = 2025 ),
+    "m13", CALCULATE ( [Closing Date Key], 'Date'[Year] = 2025 ),
+    "m14", CALCULATE ( [Closing Stock Units], 'Date'[Year] = 2025 ),
+    "m15", CALCULATE ( [Closing Stock Value], 'Date'[Year] = 2025 ),
+    "m16", CALCULATE ( [Closing Stock Coverage %], 'Date'[Year] = 2025 ),
+    "m17", CALCULATE ( [Days of Cover], 'Date'[Year] = 2025 ),
+    "m18", CALCULATE ( [Out-of-Stock Rate %], 'Date'[Year] = 2025 ),
+    "m19", CALCULATE ( [Return Rate %], 'Date'[Year] = 2025 )
+)
+
+// context 4
+EVALUATE
+ROW (
+    "m0", CALCULATE ( [Gross Sales], 'Date'[Month Start] = DATE ( 2025, 3, 1 ) ),
+    "m1", CALCULATE ( [On-Invoice Discount Rate %], 'Date'[Month Start] = DATE ( 2025, 3, 1 ) ),
+    "m2", CALCULATE ( [Net Revenue], 'Date'[Month Start] = DATE ( 2025, 3, 1 ) ),
+    "m3", CALCULATE ( [Gross Profit], 'Date'[Month Start] = DATE ( 2025, 3, 1 ) ),
+    "m4", CALCULATE ( [Gross Margin %], 'Date'[Month Start] = DATE ( 2025, 3, 1 ) ),
+    "m5", CALCULATE ( [Sales Volume], 'Date'[Month Start] = DATE ( 2025, 3, 1 ) ),
+    "m6", CALCULATE ( [Net Revenue PY], 'Date'[Month Start] = DATE ( 2025, 3, 1 ) ),
+    "m7", CALCULATE ( [Net Revenue Growth vs PY %], 'Date'[Month Start] = DATE ( 2025, 3, 1 ) ),
+    "m8", CALCULATE ( [Comparable Actual], 'Date'[Month Start] = DATE ( 2025, 3, 1 ) ),
+    "m9", CALCULATE ( [Comparable Target], 'Date'[Month Start] = DATE ( 2025, 3, 1 ) ),
+    "m10", CALCULATE ( [Target Achievement %], 'Date'[Month Start] = DATE ( 2025, 3, 1 ) ),
+    "m11", CALCULATE ( [Volume Target Achievement %], 'Date'[Month Start] = DATE ( 2025, 3, 1 ) ),
+    "m12", CALCULATE ( [Target Coverage Share %], 'Date'[Month Start] = DATE ( 2025, 3, 1 ) ),
+    "m13", CALCULATE ( [Closing Date Key], 'Date'[Month Start] = DATE ( 2025, 3, 1 ) ),
+    "m14", CALCULATE ( [Closing Stock Units], 'Date'[Month Start] = DATE ( 2025, 3, 1 ) ),
+    "m15", CALCULATE ( [Closing Stock Value], 'Date'[Month Start] = DATE ( 2025, 3, 1 ) ),
+    "m16", CALCULATE ( [Closing Stock Coverage %], 'Date'[Month Start] = DATE ( 2025, 3, 1 ) ),
+    "m17", CALCULATE ( [Days of Cover], 'Date'[Month Start] = DATE ( 2025, 3, 1 ) ),
+    "m18", CALCULATE ( [Out-of-Stock Rate %], 'Date'[Month Start] = DATE ( 2025, 3, 1 ) ),
+    "m19", CALCULATE ( [Return Rate %], 'Date'[Month Start] = DATE ( 2025, 3, 1 ) )
+)
+
+// context 5
+EVALUATE
+ROW (
+    "m0", CALCULATE ( [Gross Sales], Market[Market Code] = "DE" ),
+    "m1", CALCULATE ( [On-Invoice Discount Rate %], Market[Market Code] = "DE" ),
+    "m2", CALCULATE ( [Net Revenue], Market[Market Code] = "DE" ),
+    "m3", CALCULATE ( [Gross Profit], Market[Market Code] = "DE" ),
+    "m4", CALCULATE ( [Gross Margin %], Market[Market Code] = "DE" ),
+    "m5", CALCULATE ( [Sales Volume], Market[Market Code] = "DE" ),
+    "m6", CALCULATE ( [Net Revenue PY], Market[Market Code] = "DE" ),
+    "m7", CALCULATE ( [Net Revenue Growth vs PY %], Market[Market Code] = "DE" ),
+    "m8", CALCULATE ( [Comparable Actual], Market[Market Code] = "DE" ),
+    "m9", CALCULATE ( [Comparable Target], Market[Market Code] = "DE" ),
+    "m10", CALCULATE ( [Target Achievement %], Market[Market Code] = "DE" ),
+    "m11", CALCULATE ( [Volume Target Achievement %], Market[Market Code] = "DE" ),
+    "m12", CALCULATE ( [Target Coverage Share %], Market[Market Code] = "DE" ),
+    "m13", CALCULATE ( [Closing Date Key], Market[Market Code] = "DE" ),
+    "m14", CALCULATE ( [Closing Stock Units], Market[Market Code] = "DE" ),
+    "m15", CALCULATE ( [Closing Stock Value], Market[Market Code] = "DE" ),
+    "m16", CALCULATE ( [Closing Stock Coverage %], Market[Market Code] = "DE" ),
+    "m17", CALCULATE ( [Days of Cover], Market[Market Code] = "DE" ),
+    "m18", CALCULATE ( [Out-of-Stock Rate %], Market[Market Code] = "DE" ),
+    "m19", CALCULATE ( [Return Rate %], Market[Market Code] = "DE" )
+)
+
+// context 6
+EVALUATE
+ROW (
+    "m0", CALCULATE ( [Gross Sales], 'Date'[Year] = 2025, Category[Category Code] = "BEV" ),
+    "m1", CALCULATE ( [On-Invoice Discount Rate %], 'Date'[Year] = 2025, Category[Category Code] = "BEV" ),
+    "m2", CALCULATE ( [Net Revenue], 'Date'[Year] = 2025, Category[Category Code] = "BEV" ),
+    "m3", CALCULATE ( [Gross Profit], 'Date'[Year] = 2025, Category[Category Code] = "BEV" ),
+    "m4", CALCULATE ( [Gross Margin %], 'Date'[Year] = 2025, Category[Category Code] = "BEV" ),
+    "m5", CALCULATE ( [Sales Volume], 'Date'[Year] = 2025, Category[Category Code] = "BEV" ),
+    "m6", CALCULATE ( [Net Revenue PY], 'Date'[Year] = 2025, Category[Category Code] = "BEV" ),
+    "m7", CALCULATE ( [Net Revenue Growth vs PY %], 'Date'[Year] = 2025, Category[Category Code] = "BEV" ),
+    "m8", CALCULATE ( [Comparable Actual], 'Date'[Year] = 2025, Category[Category Code] = "BEV" ),
+    "m9", CALCULATE ( [Comparable Target], 'Date'[Year] = 2025, Category[Category Code] = "BEV" ),
+    "m10", CALCULATE ( [Target Achievement %], 'Date'[Year] = 2025, Category[Category Code] = "BEV" ),
+    "m11", CALCULATE ( [Volume Target Achievement %], 'Date'[Year] = 2025, Category[Category Code] = "BEV" ),
+    "m12", CALCULATE ( [Target Coverage Share %], 'Date'[Year] = 2025, Category[Category Code] = "BEV" ),
+    "m13", CALCULATE ( [Closing Date Key], 'Date'[Year] = 2025, Category[Category Code] = "BEV" ),
+    "m14", CALCULATE ( [Closing Stock Units], 'Date'[Year] = 2025, Category[Category Code] = "BEV" ),
+    "m15", CALCULATE ( [Closing Stock Value], 'Date'[Year] = 2025, Category[Category Code] = "BEV" ),
+    "m16", CALCULATE ( [Closing Stock Coverage %], 'Date'[Year] = 2025, Category[Category Code] = "BEV" ),
+    "m17", CALCULATE ( [Days of Cover], 'Date'[Year] = 2025, Category[Category Code] = "BEV" ),
+    "m18", CALCULATE ( [Out-of-Stock Rate %], 'Date'[Year] = 2025, Category[Category Code] = "BEV" ),
+    "m19", CALCULATE ( [Return Rate %], 'Date'[Year] = 2025, Category[Category Code] = "BEV" )
+)
+
+// context 7
+EVALUATE
+ROW (
+    "m0", CALCULATE ( [Gross Sales], 'Date'[Year] = 2025, Channel[Channel Code] = "DISC" ),
+    "m1", CALCULATE ( [On-Invoice Discount Rate %], 'Date'[Year] = 2025, Channel[Channel Code] = "DISC" ),
+    "m2", CALCULATE ( [Net Revenue], 'Date'[Year] = 2025, Channel[Channel Code] = "DISC" ),
+    "m3", CALCULATE ( [Gross Profit], 'Date'[Year] = 2025, Channel[Channel Code] = "DISC" ),
+    "m4", CALCULATE ( [Gross Margin %], 'Date'[Year] = 2025, Channel[Channel Code] = "DISC" ),
+    "m5", CALCULATE ( [Sales Volume], 'Date'[Year] = 2025, Channel[Channel Code] = "DISC" ),
+    "m6", CALCULATE ( [Net Revenue PY], 'Date'[Year] = 2025, Channel[Channel Code] = "DISC" ),
+    "m7", CALCULATE ( [Net Revenue Growth vs PY %], 'Date'[Year] = 2025, Channel[Channel Code] = "DISC" ),
+    "m8", CALCULATE ( [Comparable Actual], 'Date'[Year] = 2025, Channel[Channel Code] = "DISC" ),
+    "m9", CALCULATE ( [Comparable Target], 'Date'[Year] = 2025, Channel[Channel Code] = "DISC" ),
+    "m10", CALCULATE ( [Target Achievement %], 'Date'[Year] = 2025, Channel[Channel Code] = "DISC" ),
+    "m11", CALCULATE ( [Volume Target Achievement %], 'Date'[Year] = 2025, Channel[Channel Code] = "DISC" ),
+    "m12", CALCULATE ( [Target Coverage Share %], 'Date'[Year] = 2025, Channel[Channel Code] = "DISC" ),
+    "m13", CALCULATE ( [Closing Date Key], 'Date'[Year] = 2025, Channel[Channel Code] = "DISC" ),
+    "m14", CALCULATE ( [Closing Stock Units], 'Date'[Year] = 2025, Channel[Channel Code] = "DISC" ),
+    "m15", CALCULATE ( [Closing Stock Value], 'Date'[Year] = 2025, Channel[Channel Code] = "DISC" ),
+    "m16", CALCULATE ( [Closing Stock Coverage %], 'Date'[Year] = 2025, Channel[Channel Code] = "DISC" ),
+    "m17", CALCULATE ( [Days of Cover], 'Date'[Year] = 2025, Channel[Channel Code] = "DISC" ),
+    "m18", CALCULATE ( [Out-of-Stock Rate %], 'Date'[Year] = 2025, Channel[Channel Code] = "DISC" ),
+    "m19", CALCULATE ( [Return Rate %], 'Date'[Year] = 2025, Channel[Channel Code] = "DISC" )
+)
+
+// context 8
+EVALUATE
+ROW (
+    "m0", CALCULATE ( [Gross Sales], 'Date'[Year] = 2025, Market[Market Code] = "DE", Category[Category Code] = "SNK", Channel[Channel Code] = "HSM" ),
+    "m1", CALCULATE ( [On-Invoice Discount Rate %], 'Date'[Year] = 2025, Market[Market Code] = "DE", Category[Category Code] = "SNK", Channel[Channel Code] = "HSM" ),
+    "m2", CALCULATE ( [Net Revenue], 'Date'[Year] = 2025, Market[Market Code] = "DE", Category[Category Code] = "SNK", Channel[Channel Code] = "HSM" ),
+    "m3", CALCULATE ( [Gross Profit], 'Date'[Year] = 2025, Market[Market Code] = "DE", Category[Category Code] = "SNK", Channel[Channel Code] = "HSM" ),
+    "m4", CALCULATE ( [Gross Margin %], 'Date'[Year] = 2025, Market[Market Code] = "DE", Category[Category Code] = "SNK", Channel[Channel Code] = "HSM" ),
+    "m5", CALCULATE ( [Sales Volume], 'Date'[Year] = 2025, Market[Market Code] = "DE", Category[Category Code] = "SNK", Channel[Channel Code] = "HSM" ),
+    "m6", CALCULATE ( [Net Revenue PY], 'Date'[Year] = 2025, Market[Market Code] = "DE", Category[Category Code] = "SNK", Channel[Channel Code] = "HSM" ),
+    "m7", CALCULATE ( [Net Revenue Growth vs PY %], 'Date'[Year] = 2025, Market[Market Code] = "DE", Category[Category Code] = "SNK", Channel[Channel Code] = "HSM" ),
+    "m8", CALCULATE ( [Comparable Actual], 'Date'[Year] = 2025, Market[Market Code] = "DE", Category[Category Code] = "SNK", Channel[Channel Code] = "HSM" ),
+    "m9", CALCULATE ( [Comparable Target], 'Date'[Year] = 2025, Market[Market Code] = "DE", Category[Category Code] = "SNK", Channel[Channel Code] = "HSM" ),
+    "m10", CALCULATE ( [Target Achievement %], 'Date'[Year] = 2025, Market[Market Code] = "DE", Category[Category Code] = "SNK", Channel[Channel Code] = "HSM" ),
+    "m11", CALCULATE ( [Volume Target Achievement %], 'Date'[Year] = 2025, Market[Market Code] = "DE", Category[Category Code] = "SNK", Channel[Channel Code] = "HSM" ),
+    "m12", CALCULATE ( [Target Coverage Share %], 'Date'[Year] = 2025, Market[Market Code] = "DE", Category[Category Code] = "SNK", Channel[Channel Code] = "HSM" ),
+    "m13", CALCULATE ( [Closing Date Key], 'Date'[Year] = 2025, Market[Market Code] = "DE", Category[Category Code] = "SNK", Channel[Channel Code] = "HSM" ),
+    "m14", CALCULATE ( [Closing Stock Units], 'Date'[Year] = 2025, Market[Market Code] = "DE", Category[Category Code] = "SNK", Channel[Channel Code] = "HSM" ),
+    "m15", CALCULATE ( [Closing Stock Value], 'Date'[Year] = 2025, Market[Market Code] = "DE", Category[Category Code] = "SNK", Channel[Channel Code] = "HSM" ),
+    "m16", CALCULATE ( [Closing Stock Coverage %], 'Date'[Year] = 2025, Market[Market Code] = "DE", Category[Category Code] = "SNK", Channel[Channel Code] = "HSM" ),
+    "m17", CALCULATE ( [Days of Cover], 'Date'[Year] = 2025, Market[Market Code] = "DE", Category[Category Code] = "SNK", Channel[Channel Code] = "HSM" ),
+    "m18", CALCULATE ( [Out-of-Stock Rate %], 'Date'[Year] = 2025, Market[Market Code] = "DE", Category[Category Code] = "SNK", Channel[Channel Code] = "HSM" ),
+    "m19", CALCULATE ( [Return Rate %], 'Date'[Year] = 2025, Market[Market Code] = "DE", Category[Category Code] = "SNK", Channel[Channel Code] = "HSM" )
+)
+
+// context 9
+EVALUATE
+ROW (
+    "m0", CALCULATE ( [Gross Sales], 'Date'[Year] = 2023 ),
+    "m1", CALCULATE ( [On-Invoice Discount Rate %], 'Date'[Year] = 2023 ),
+    "m2", CALCULATE ( [Net Revenue], 'Date'[Year] = 2023 ),
+    "m3", CALCULATE ( [Gross Profit], 'Date'[Year] = 2023 ),
+    "m4", CALCULATE ( [Gross Margin %], 'Date'[Year] = 2023 ),
+    "m5", CALCULATE ( [Sales Volume], 'Date'[Year] = 2023 ),
+    "m6", CALCULATE ( [Net Revenue PY], 'Date'[Year] = 2023 ),
+    "m7", CALCULATE ( [Net Revenue Growth vs PY %], 'Date'[Year] = 2023 ),
+    "m8", CALCULATE ( [Comparable Actual], 'Date'[Year] = 2023 ),
+    "m9", CALCULATE ( [Comparable Target], 'Date'[Year] = 2023 ),
+    "m10", CALCULATE ( [Target Achievement %], 'Date'[Year] = 2023 ),
+    "m11", CALCULATE ( [Volume Target Achievement %], 'Date'[Year] = 2023 ),
+    "m12", CALCULATE ( [Target Coverage Share %], 'Date'[Year] = 2023 ),
+    "m13", CALCULATE ( [Closing Date Key], 'Date'[Year] = 2023 ),
+    "m14", CALCULATE ( [Closing Stock Units], 'Date'[Year] = 2023 ),
+    "m15", CALCULATE ( [Closing Stock Value], 'Date'[Year] = 2023 ),
+    "m16", CALCULATE ( [Closing Stock Coverage %], 'Date'[Year] = 2023 ),
+    "m17", CALCULATE ( [Days of Cover], 'Date'[Year] = 2023 ),
+    "m18", CALCULATE ( [Out-of-Stock Rate %], 'Date'[Year] = 2023 ),
+    "m19", CALCULATE ( [Return Rate %], 'Date'[Year] = 2023 )
+)
+
+// context 10
+EVALUATE
+ROW (
+    "m0", CALCULATE ( [Gross Sales], 'Date'[Year] = 2024, Market[Market Code] = "(unknown)" ),
+    "m1", CALCULATE ( [On-Invoice Discount Rate %], 'Date'[Year] = 2024, Market[Market Code] = "(unknown)" ),
+    "m2", CALCULATE ( [Net Revenue], 'Date'[Year] = 2024, Market[Market Code] = "(unknown)" ),
+    "m3", CALCULATE ( [Gross Profit], 'Date'[Year] = 2024, Market[Market Code] = "(unknown)" ),
+    "m4", CALCULATE ( [Gross Margin %], 'Date'[Year] = 2024, Market[Market Code] = "(unknown)" ),
+    "m5", CALCULATE ( [Sales Volume], 'Date'[Year] = 2024, Market[Market Code] = "(unknown)" ),
+    "m6", CALCULATE ( [Net Revenue PY], 'Date'[Year] = 2024, Market[Market Code] = "(unknown)" ),
+    "m7", CALCULATE ( [Net Revenue Growth vs PY %], 'Date'[Year] = 2024, Market[Market Code] = "(unknown)" ),
+    "m8", CALCULATE ( [Comparable Actual], 'Date'[Year] = 2024, Market[Market Code] = "(unknown)" ),
+    "m9", CALCULATE ( [Comparable Target], 'Date'[Year] = 2024, Market[Market Code] = "(unknown)" ),
+    "m10", CALCULATE ( [Target Achievement %], 'Date'[Year] = 2024, Market[Market Code] = "(unknown)" ),
+    "m11", CALCULATE ( [Volume Target Achievement %], 'Date'[Year] = 2024, Market[Market Code] = "(unknown)" ),
+    "m12", CALCULATE ( [Target Coverage Share %], 'Date'[Year] = 2024, Market[Market Code] = "(unknown)" ),
+    "m13", CALCULATE ( [Closing Date Key], 'Date'[Year] = 2024, Market[Market Code] = "(unknown)" ),
+    "m14", CALCULATE ( [Closing Stock Units], 'Date'[Year] = 2024, Market[Market Code] = "(unknown)" ),
+    "m15", CALCULATE ( [Closing Stock Value], 'Date'[Year] = 2024, Market[Market Code] = "(unknown)" ),
+    "m16", CALCULATE ( [Closing Stock Coverage %], 'Date'[Year] = 2024, Market[Market Code] = "(unknown)" ),
+    "m17", CALCULATE ( [Days of Cover], 'Date'[Year] = 2024, Market[Market Code] = "(unknown)" ),
+    "m18", CALCULATE ( [Out-of-Stock Rate %], 'Date'[Year] = 2024, Market[Market Code] = "(unknown)" ),
+    "m19", CALCULATE ( [Return Rate %], 'Date'[Year] = 2024, Market[Market Code] = "(unknown)" )
+)
+
+// context 11
+EVALUATE
+ROW (
+    "m0", CALCULATE ( [Gross Sales], 'Date'[Month Start] = DATE ( 2026, 1, 1 ) ),
+    "m1", CALCULATE ( [On-Invoice Discount Rate %], 'Date'[Month Start] = DATE ( 2026, 1, 1 ) ),
+    "m2", CALCULATE ( [Net Revenue], 'Date'[Month Start] = DATE ( 2026, 1, 1 ) ),
+    "m3", CALCULATE ( [Gross Profit], 'Date'[Month Start] = DATE ( 2026, 1, 1 ) ),
+    "m4", CALCULATE ( [Gross Margin %], 'Date'[Month Start] = DATE ( 2026, 1, 1 ) ),
+    "m5", CALCULATE ( [Sales Volume], 'Date'[Month Start] = DATE ( 2026, 1, 1 ) ),
+    "m6", CALCULATE ( [Net Revenue PY], 'Date'[Month Start] = DATE ( 2026, 1, 1 ) ),
+    "m7", CALCULATE ( [Net Revenue Growth vs PY %], 'Date'[Month Start] = DATE ( 2026, 1, 1 ) ),
+    "m8", CALCULATE ( [Comparable Actual], 'Date'[Month Start] = DATE ( 2026, 1, 1 ) ),
+    "m9", CALCULATE ( [Comparable Target], 'Date'[Month Start] = DATE ( 2026, 1, 1 ) ),
+    "m10", CALCULATE ( [Target Achievement %], 'Date'[Month Start] = DATE ( 2026, 1, 1 ) ),
+    "m11", CALCULATE ( [Volume Target Achievement %], 'Date'[Month Start] = DATE ( 2026, 1, 1 ) ),
+    "m12", CALCULATE ( [Target Coverage Share %], 'Date'[Month Start] = DATE ( 2026, 1, 1 ) ),
+    "m13", CALCULATE ( [Closing Date Key], 'Date'[Month Start] = DATE ( 2026, 1, 1 ) ),
+    "m14", CALCULATE ( [Closing Stock Units], 'Date'[Month Start] = DATE ( 2026, 1, 1 ) ),
+    "m15", CALCULATE ( [Closing Stock Value], 'Date'[Month Start] = DATE ( 2026, 1, 1 ) ),
+    "m16", CALCULATE ( [Closing Stock Coverage %], 'Date'[Month Start] = DATE ( 2026, 1, 1 ) ),
+    "m17", CALCULATE ( [Days of Cover], 'Date'[Month Start] = DATE ( 2026, 1, 1 ) ),
+    "m18", CALCULATE ( [Out-of-Stock Rate %], 'Date'[Month Start] = DATE ( 2026, 1, 1 ) ),
+    "m19", CALCULATE ( [Return Rate %], 'Date'[Month Start] = DATE ( 2026, 1, 1 ) )
+)
+
+// context 12
+EVALUATE
+ROW (
+    "m0", CALCULATE ( [Gross Sales], 'Date'[Month Start] = DATE ( 2024, 3, 1 ), Market[Market Code] = "DE", Category[Category Code] = "PER", Channel[Channel Code] = "HSM" ),
+    "m1", CALCULATE ( [On-Invoice Discount Rate %], 'Date'[Month Start] = DATE ( 2024, 3, 1 ), Market[Market Code] = "DE", Category[Category Code] = "PER", Channel[Channel Code] = "HSM" ),
+    "m2", CALCULATE ( [Net Revenue], 'Date'[Month Start] = DATE ( 2024, 3, 1 ), Market[Market Code] = "DE", Category[Category Code] = "PER", Channel[Channel Code] = "HSM" ),
+    "m3", CALCULATE ( [Gross Profit], 'Date'[Month Start] = DATE ( 2024, 3, 1 ), Market[Market Code] = "DE", Category[Category Code] = "PER", Channel[Channel Code] = "HSM" ),
+    "m4", CALCULATE ( [Gross Margin %], 'Date'[Month Start] = DATE ( 2024, 3, 1 ), Market[Market Code] = "DE", Category[Category Code] = "PER", Channel[Channel Code] = "HSM" ),
+    "m5", CALCULATE ( [Sales Volume], 'Date'[Month Start] = DATE ( 2024, 3, 1 ), Market[Market Code] = "DE", Category[Category Code] = "PER", Channel[Channel Code] = "HSM" ),
+    "m6", CALCULATE ( [Net Revenue PY], 'Date'[Month Start] = DATE ( 2024, 3, 1 ), Market[Market Code] = "DE", Category[Category Code] = "PER", Channel[Channel Code] = "HSM" ),
+    "m7", CALCULATE ( [Net Revenue Growth vs PY %], 'Date'[Month Start] = DATE ( 2024, 3, 1 ), Market[Market Code] = "DE", Category[Category Code] = "PER", Channel[Channel Code] = "HSM" ),
+    "m8", CALCULATE ( [Comparable Actual], 'Date'[Month Start] = DATE ( 2024, 3, 1 ), Market[Market Code] = "DE", Category[Category Code] = "PER", Channel[Channel Code] = "HSM" ),
+    "m9", CALCULATE ( [Comparable Target], 'Date'[Month Start] = DATE ( 2024, 3, 1 ), Market[Market Code] = "DE", Category[Category Code] = "PER", Channel[Channel Code] = "HSM" ),
+    "m10", CALCULATE ( [Target Achievement %], 'Date'[Month Start] = DATE ( 2024, 3, 1 ), Market[Market Code] = "DE", Category[Category Code] = "PER", Channel[Channel Code] = "HSM" ),
+    "m11", CALCULATE ( [Volume Target Achievement %], 'Date'[Month Start] = DATE ( 2024, 3, 1 ), Market[Market Code] = "DE", Category[Category Code] = "PER", Channel[Channel Code] = "HSM" ),
+    "m12", CALCULATE ( [Target Coverage Share %], 'Date'[Month Start] = DATE ( 2024, 3, 1 ), Market[Market Code] = "DE", Category[Category Code] = "PER", Channel[Channel Code] = "HSM" ),
+    "m13", CALCULATE ( [Closing Date Key], 'Date'[Month Start] = DATE ( 2024, 3, 1 ), Market[Market Code] = "DE", Category[Category Code] = "PER", Channel[Channel Code] = "HSM" ),
+    "m14", CALCULATE ( [Closing Stock Units], 'Date'[Month Start] = DATE ( 2024, 3, 1 ), Market[Market Code] = "DE", Category[Category Code] = "PER", Channel[Channel Code] = "HSM" ),
+    "m15", CALCULATE ( [Closing Stock Value], 'Date'[Month Start] = DATE ( 2024, 3, 1 ), Market[Market Code] = "DE", Category[Category Code] = "PER", Channel[Channel Code] = "HSM" ),
+    "m16", CALCULATE ( [Closing Stock Coverage %], 'Date'[Month Start] = DATE ( 2024, 3, 1 ), Market[Market Code] = "DE", Category[Category Code] = "PER", Channel[Channel Code] = "HSM" ),
+    "m17", CALCULATE ( [Days of Cover], 'Date'[Month Start] = DATE ( 2024, 3, 1 ), Market[Market Code] = "DE", Category[Category Code] = "PER", Channel[Channel Code] = "HSM" ),
+    "m18", CALCULATE ( [Out-of-Stock Rate %], 'Date'[Month Start] = DATE ( 2024, 3, 1 ), Market[Market Code] = "DE", Category[Category Code] = "PER", Channel[Channel Code] = "HSM" ),
+    "m19", CALCULATE ( [Return Rate %], 'Date'[Month Start] = DATE ( 2024, 3, 1 ), Market[Market Code] = "DE", Category[Category Code] = "PER", Channel[Channel Code] = "HSM" )
+)
+
+// context 13
+EVALUATE
+ROW (
+    "m0", CALCULATE ( [Gross Sales], 'Date'[Month Start] = DATE ( 2024, 2, 1 ), Market[Market Code] = "DE", Category[Category Code] = "BEV" ),
+    "m1", CALCULATE ( [On-Invoice Discount Rate %], 'Date'[Month Start] = DATE ( 2024, 2, 1 ), Market[Market Code] = "DE", Category[Category Code] = "BEV" ),
+    "m2", CALCULATE ( [Net Revenue], 'Date'[Month Start] = DATE ( 2024, 2, 1 ), Market[Market Code] = "DE", Category[Category Code] = "BEV" ),
+    "m3", CALCULATE ( [Gross Profit], 'Date'[Month Start] = DATE ( 2024, 2, 1 ), Market[Market Code] = "DE", Category[Category Code] = "BEV" ),
+    "m4", CALCULATE ( [Gross Margin %], 'Date'[Month Start] = DATE ( 2024, 2, 1 ), Market[Market Code] = "DE", Category[Category Code] = "BEV" ),
+    "m5", CALCULATE ( [Sales Volume], 'Date'[Month Start] = DATE ( 2024, 2, 1 ), Market[Market Code] = "DE", Category[Category Code] = "BEV" ),
+    "m6", CALCULATE ( [Net Revenue PY], 'Date'[Month Start] = DATE ( 2024, 2, 1 ), Market[Market Code] = "DE", Category[Category Code] = "BEV" ),
+    "m7", CALCULATE ( [Net Revenue Growth vs PY %], 'Date'[Month Start] = DATE ( 2024, 2, 1 ), Market[Market Code] = "DE", Category[Category Code] = "BEV" ),
+    "m8", CALCULATE ( [Comparable Actual], 'Date'[Month Start] = DATE ( 2024, 2, 1 ), Market[Market Code] = "DE", Category[Category Code] = "BEV" ),
+    "m9", CALCULATE ( [Comparable Target], 'Date'[Month Start] = DATE ( 2024, 2, 1 ), Market[Market Code] = "DE", Category[Category Code] = "BEV" ),
+    "m10", CALCULATE ( [Target Achievement %], 'Date'[Month Start] = DATE ( 2024, 2, 1 ), Market[Market Code] = "DE", Category[Category Code] = "BEV" ),
+    "m11", CALCULATE ( [Volume Target Achievement %], 'Date'[Month Start] = DATE ( 2024, 2, 1 ), Market[Market Code] = "DE", Category[Category Code] = "BEV" ),
+    "m12", CALCULATE ( [Target Coverage Share %], 'Date'[Month Start] = DATE ( 2024, 2, 1 ), Market[Market Code] = "DE", Category[Category Code] = "BEV" ),
+    "m13", CALCULATE ( [Closing Date Key], 'Date'[Month Start] = DATE ( 2024, 2, 1 ), Market[Market Code] = "DE", Category[Category Code] = "BEV" ),
+    "m14", CALCULATE ( [Closing Stock Units], 'Date'[Month Start] = DATE ( 2024, 2, 1 ), Market[Market Code] = "DE", Category[Category Code] = "BEV" ),
+    "m15", CALCULATE ( [Closing Stock Value], 'Date'[Month Start] = DATE ( 2024, 2, 1 ), Market[Market Code] = "DE", Category[Category Code] = "BEV" ),
+    "m16", CALCULATE ( [Closing Stock Coverage %], 'Date'[Month Start] = DATE ( 2024, 2, 1 ), Market[Market Code] = "DE", Category[Category Code] = "BEV" ),
+    "m17", CALCULATE ( [Days of Cover], 'Date'[Month Start] = DATE ( 2024, 2, 1 ), Market[Market Code] = "DE", Category[Category Code] = "BEV" ),
+    "m18", CALCULATE ( [Out-of-Stock Rate %], 'Date'[Month Start] = DATE ( 2024, 2, 1 ), Market[Market Code] = "DE", Category[Category Code] = "BEV" ),
+    "m19", CALCULATE ( [Return Rate %], 'Date'[Month Start] = DATE ( 2024, 2, 1 ), Market[Market Code] = "DE", Category[Category Code] = "BEV" )
+)
+
+// manual context M1: previous month of 2025-03
+EVALUATE
+ROW (
+    "m0", CALCULATE ( [Net Revenue Previous Month], 'Date'[Month Start] = DATE ( 2025, 3, 1 ) ),
+    "m1", CALCULATE ( [Net Revenue Growth vs Previous Month %], 'Date'[Month Start] = DATE ( 2025, 3, 1 ) )
+)
+
+// manual context M2: partial month 2025-03-01..15
+EVALUATE
+ROW (
+    "m0", CALCULATE ( [Net Revenue], DATESBETWEEN ( 'Date'[Date], DATE ( 2025, 3, 1 ), DATE ( 2025, 3, 15 ) ) ),
+    "m1", CALCULATE ( [Target Achievement %], DATESBETWEEN ( 'Date'[Date], DATE ( 2025, 3, 1 ), DATE ( 2025, 3, 15 ) ) ),
+    "m2", CALCULATE ( [Comparable Actual], DATESBETWEEN ( 'Date'[Date], DATE ( 2025, 3, 1 ), DATE ( 2025, 3, 15 ) ) ),
+    "m3", CALCULATE ( [Target Coverage Share %], DATESBETWEEN ( 'Date'[Date], DATE ( 2025, 3, 1 ), DATE ( 2025, 3, 15 ) ) )
+)
+
+// manual context M3: customer C10001, 2025
+EVALUATE
+ROW (
+    "m0", CALCULATE ( [Net Revenue], 'Date'[Year] = 2025, Customer[Customer Code] = "C10001" ),
+    "m1", CALCULATE ( [Closing Stock Units], 'Date'[Year] = 2025, Customer[Customer Code] = "C10001" ),
+    "m2", CALCULATE ( [Out-of-Stock Rate %], 'Date'[Year] = 2025, Customer[Customer Code] = "C10001" ),
+    "m3", CALCULATE ( [Target Achievement %], 'Date'[Year] = 2025, Customer[Customer Code] = "C10001" )
+)
+
+// manual context M4: SKU-100001, 2025
+EVALUATE
+ROW (
+    "m0", CALCULATE ( [Net Revenue], 'Date'[Year] = 2025, Product[SKU] = "SKU-100001" ),
+    "m1", CALCULATE ( [Target Achievement %], 'Date'[Year] = 2025, Product[SKU] = "SKU-100001" ),
+    "m2", CALCULATE ( [Comparable Actual], 'Date'[Year] = 2025, Product[SKU] = "SKU-100001" )
+)
+
+// manual context M5: whole months 2025-01 and 2025-03
+EVALUATE
+ROW (
+    "m0", CALCULATE ( [Target Achievement %], 'Date'[Month Start] IN { DATE ( 2025, 1, 1 ), DATE ( 2025, 3, 1 ) } ),
+    "m1", CALCULATE ( [Comparable Actual], 'Date'[Month Start] IN { DATE ( 2025, 1, 1 ), DATE ( 2025, 3, 1 ) } )
+)
+
+// manual context M6: warehouse WH-DE01, 2025
+EVALUATE
+ROW (
+    "m0", CALCULATE ( [Closing Stock Units], 'Date'[Year] = 2025, Warehouse[Warehouse Code] = "WH-DE01" ),
+    "m1", CALCULATE ( [Target Achievement %], 'Date'[Year] = 2025, Warehouse[Warehouse Code] = "WH-DE01" )
+)
+

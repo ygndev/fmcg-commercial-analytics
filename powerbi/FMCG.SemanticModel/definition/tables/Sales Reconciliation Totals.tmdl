@@ -1,0 +1,81 @@
+table 'Sales Reconciliation Totals'
+	lineageTag: 4543c8f5-5f18-427d-9f73-b49ca56c6690
+
+	measure 'Overall Unexplained Net' = SUM ( 'Sales Reconciliation Totals'[overall_unexplained_net] )
+		formatString: #,0.00
+		displayFolder: Data Quality
+		lineageTag: e4c6c7be-800d-4927-aedb-1472d6a67b69
+
+	measure 'Residual Unexplained Net' = SUM ( 'Sales Reconciliation Totals'[residual_unexplained_net] )
+		formatString: #,0.00
+		displayFolder: Data Quality
+		lineageTag: 7315c6ca-a114-4356-8f08-1ae2d181cab5
+
+	column 'Document Type'
+		dataType: string
+		lineageTag: 5ccdfdde-2f54-4911-b9e5-67c51314c19c
+		summarizeBy: none
+		sourceColumn: document_type
+
+	column overall_unexplained_net
+		dataType: decimal
+		isHidden
+		formatString: #,0.00
+		lineageTag: 121c1e9c-0e3e-4e09-bcdc-2a3463b96706
+		summarizeBy: sum
+		sourceColumn: overall_unexplained_net
+
+	column 'Allocation Effect Net'
+		dataType: decimal
+		formatString: #,0.00
+		lineageTag: fc9f74a6-3d25-4c29-915e-613c4f2803da
+		summarizeBy: sum
+		sourceColumn: allocation_effect_net
+
+	column 'Implied Net of Unreadable Lines'
+		dataType: decimal
+		formatString: #,0.00
+		lineageTag: 131bf6a3-eb18-4aef-91d9-6d3db66f5bd0
+		summarizeBy: sum
+		sourceColumn: rejected_implied_net_amount
+
+	column 'Arithmetic Gap of Mismatching Lines'
+		dataType: decimal
+		formatString: #,0.00
+		lineageTag: 949ff7cf-d127-48a0-ad5c-077de2e7e87b
+		summarizeBy: sum
+		sourceColumn: rejected_net_arithmetic_gap
+
+	column residual_unexplained_net
+		dataType: decimal
+		isHidden
+		formatString: #,0.00
+		lineageTag: 666e2112-cc4a-4e9c-b3d7-857788bfe4ce
+		summarizeBy: sum
+		sourceColumn: residual_unexplained_net
+
+	column 'Unallocatable Lines'
+		dataType: int64
+		formatString: #,0
+		lineageTag: 9768c241-d8a4-4d1d-bc0c-85996d6f6bc3
+		summarizeBy: sum
+		sourceColumn: unallocatable_lines
+
+	column 'Outside Period Lines'
+		dataType: int64
+		formatString: #,0
+		lineageTag: b223f759-d41b-4979-a370-3e02823ec27b
+		summarizeBy: sum
+		sourceColumn: outside_period_lines
+
+	partition 'Sales Reconciliation Totals' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(PgServer, PgDatabase),
+				    View = Source{[Schema = "reporting", Item = "sales_reconciliation_totals"]}[Data],
+				    Selected = Table.SelectColumns(View, {"document_type", "overall_unexplained_net", "allocation_effect_net", "rejected_implied_net_amount", "rejected_net_arithmetic_gap", "residual_unexplained_net", "unallocatable_lines", "outside_period_lines"}),
+				    Typed = Table.TransformColumnTypes(Selected, {{"document_type", type text}, {"overall_unexplained_net", Currency.Type}, {"allocation_effect_net", Currency.Type}, {"rejected_implied_net_amount", Currency.Type}, {"rejected_net_arithmetic_gap", Currency.Type}, {"residual_unexplained_net", Currency.Type}, {"unallocatable_lines", Int64.Type}, {"outside_period_lines", Int64.Type}})
+				in
+				    Typed
+

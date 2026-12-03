@@ -1,0 +1,110 @@
+table 'Sales Reconciliation'
+	lineageTag: a904148e-d7e4-4dfc-8c36-8a2d72954eb0
+
+	measure 'Unexplained Net (signed)' = SUM ( 'Sales Reconciliation'[unexplained_net_difference] )
+		formatString: #,0.00
+		displayFolder: Data Quality
+		lineageTag: d5478aa8-3815-4f7c-b0f9-a1d703e12cfe
+
+	measure 'Unexplained Net (absolute)' = SUM ( 'Sales Reconciliation'[abs_unexplained_net_difference] )
+		formatString: #,0.00
+		displayFolder: Data Quality
+		lineageTag: de73ee66-5b73-4c9b-b226-0acf3e912447
+
+	column 'Period Month'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 7d876e27-7309-44c2-861c-3f143f535662
+		summarizeBy: none
+		sourceColumn: period_month
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Document Type'
+		dataType: string
+		lineageTag: 0b5b695c-f205-4f5c-a806-cd9b43c2f3e2
+		summarizeBy: none
+		sourceColumn: document_type
+
+	column 'Bucket Status'
+		dataType: string
+		lineageTag: 441c962e-6f01-4d64-be0f-2dc9dcdc8650
+		summarizeBy: none
+		sourceColumn: bucket_status
+
+	column 'Control Net'
+		dataType: decimal
+		formatString: #,0.00
+		lineageTag: 19284e01-4ef5-4d7c-aa16-ca92c19c1099
+		summarizeBy: sum
+		sourceColumn: control_net_amount
+
+	column 'Raw Net'
+		dataType: decimal
+		formatString: #,0.00
+		lineageTag: f7985311-ae7a-464f-95ad-faead41c7505
+		summarizeBy: sum
+		sourceColumn: raw_net_amount
+
+	column 'Duplicate Net'
+		dataType: decimal
+		formatString: #,0.00
+		lineageTag: ce4b3277-1def-4270-9e08-26c974d2be7a
+		summarizeBy: sum
+		sourceColumn: duplicate_net_amount
+
+	column 'Rejected Net'
+		dataType: decimal
+		formatString: #,0.00
+		lineageTag: 1c113bab-eebe-495b-8943-66808018692c
+		summarizeBy: sum
+		sourceColumn: rejected_net_amount
+
+	column 'Rejected Lines Without Amount'
+		dataType: int64
+		formatString: #,0
+		lineageTag: a39c229e-56f6-4938-a6f0-b208699a2598
+		summarizeBy: sum
+		sourceColumn: rejected_unparsed_lines
+
+	column 'Loaded Net'
+		dataType: decimal
+		formatString: #,0.00
+		lineageTag: 07728912-428c-4421-8900-b0701596caa5
+		summarizeBy: sum
+		sourceColumn: loaded_net_amount
+
+	column 'Load Net Difference'
+		dataType: decimal
+		formatString: #,0.00
+		lineageTag: ca325003-2397-447d-9531-904b19a2cf42
+		summarizeBy: sum
+		sourceColumn: load_net_difference
+
+	column unexplained_net_difference
+		dataType: decimal
+		isHidden
+		formatString: #,0.00
+		lineageTag: d7a9123c-68e9-493a-99ef-31f7ac71d7f2
+		summarizeBy: sum
+		sourceColumn: unexplained_net_difference
+
+	column abs_unexplained_net_difference
+		dataType: decimal
+		isHidden
+		formatString: #,0.00
+		lineageTag: 911783dc-ee45-4479-be1b-3e3a696b1e36
+		summarizeBy: sum
+		sourceColumn: abs_unexplained_net_difference
+
+	partition 'Sales Reconciliation' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(PgServer, PgDatabase),
+				    View = Source{[Schema = "reporting", Item = "sales_reconciliation"]}[Data],
+				    Selected = Table.SelectColumns(View, {"period_month", "document_type", "bucket_status", "control_net_amount", "raw_net_amount", "duplicate_net_amount", "rejected_net_amount", "rejected_unparsed_lines", "loaded_net_amount", "load_net_difference", "unexplained_net_difference", "abs_unexplained_net_difference"}),
+				    Typed = Table.TransformColumnTypes(Selected, {{"period_month", type date}, {"document_type", type text}, {"bucket_status", type text}, {"control_net_amount", Currency.Type}, {"raw_net_amount", Currency.Type}, {"duplicate_net_amount", Currency.Type}, {"rejected_net_amount", Currency.Type}, {"rejected_unparsed_lines", Int64.Type}, {"loaded_net_amount", Currency.Type}, {"load_net_difference", Currency.Type}, {"unexplained_net_difference", Currency.Type}, {"abs_unexplained_net_difference", Currency.Type}})
+				in
+				    Typed
+

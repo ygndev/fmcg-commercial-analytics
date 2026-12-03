@@ -1,0 +1,84 @@
+table Date
+	lineageTag: 8c2a703a-1aae-41fa-adea-0b151b4b7845
+	dataCategory: Time
+
+	column date_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4f607b7b-4277-4292-92f7-ba4873b3660e
+		summarizeBy: none
+		sourceColumn: date_key
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: yyyy-mm-dd
+		lineageTag: eb09ee09-d078-468a-9a22-9a4d3f5bc9c0
+		summarizeBy: none
+		sourceColumn: full_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: dd172a95-d3b9-4a17-94af-9d80d5c99dbf
+		summarizeBy: none
+		sourceColumn: year
+
+	column Quarter
+		dataType: int64
+		formatString: 0
+		lineageTag: 716c4d0e-49b0-4f2d-b814-3f596b135c46
+		summarizeBy: none
+		sourceColumn: quarter
+
+	column 'Month Number'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9455b8da-796d-4bf3-89cd-60764e9d94d3
+		summarizeBy: none
+		sourceColumn: month
+
+	column Month
+		dataType: string
+		lineageTag: 36443de9-fcad-4058-814c-6709b6506c57
+		summarizeBy: none
+		sourceColumn: month_name
+		sortByColumn: 'Month Number'
+
+	column 'Month Start'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 1fd6522b-0dbf-4de1-bb3b-2d8dda4509b9
+		summarizeBy: none
+		sourceColumn: month_start_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'ISO Week'
+		dataType: int64
+		formatString: 0
+		lineageTag: fc210b4b-ba2c-45ec-be89-5eb7bd710c9b
+		summarizeBy: none
+		sourceColumn: iso_week
+
+	column 'Is Working Day'
+		dataType: boolean
+		lineageTag: 3e8231e9-85fe-4582-83de-84182b5271c6
+		summarizeBy: none
+		sourceColumn: is_working_day
+
+	partition Date = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(PgServer, PgDatabase),
+				    View = Source{[Schema = "reporting", Item = "dim_date"]}[Data],
+				    Selected = Table.SelectColumns(View, {"date_key", "full_date", "year", "quarter", "month", "month_name", "month_start_date", "iso_week", "is_working_day"}),
+				    Typed = Table.TransformColumnTypes(Selected, {{"date_key", Int64.Type}, {"full_date", type date}, {"year", Int64.Type}, {"quarter", Int64.Type}, {"month", Int64.Type}, {"month_name", type text}, {"month_start_date", type date}, {"iso_week", Int64.Type}, {"is_working_day", type logical}})
+				in
+				    Typed
+

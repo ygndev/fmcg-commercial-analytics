@@ -36,6 +36,7 @@ non-euro markets, real-time refresh.
 - [ETL](docs/etl.md)
 - [Data quality and reconciliation](docs/data_quality.md)
 - [Business analysis and reference values](docs/business_analysis.md)
+- [Power BI semantic model](docs/powerbi_model.md)
 
 ## Usage
 
@@ -81,6 +82,11 @@ when `FMCG_TEST_PG` names a test server, for example
 `FMCG_TEST_PG="host=localhost port=5432 user=postgres"`. Set `FMCG_PSQL` if
 `psql` is not on `PATH`. Without `FMCG_TEST_PG` these tests are skipped.
 
+On Windows, `scripts\devdb.ps1` runs a project-local development server on
+`localhost:54329` with generated passwords and a read-only `fmcg_reader`
+role for Power BI (`init`, `start`, `stop`, `load`); see
+[Power BI semantic model](docs/powerbi_model.md).
+
 ### Loading the warehouse
 
 ```
@@ -94,18 +100,19 @@ rerun behaviour.
 
 ## Status
 
-Phases 01-06 are complete: requirements and design, synthetic source data,
+Phases 01-07 are complete: requirements and design, synthetic source data,
 the PostgreSQL schema, the batch ETL, data quality and reconciliation views,
-and SQL business analysis with reference values for the Power BI measures.
-The Power BI report is not built yet.
+SQL business analysis, and a Power BI project (`powerbi/FMCG.pbip`) whose
+semantic model and DAX measures match the SQL reference values (277 of 277
+comparisons). There are no report pages yet.
 
 Planned order of work:
 
 1. ~~Synthetic source data generation~~ (done)
 2. ~~PostgreSQL schema and ETL~~ (done)
 3. ~~Reconciliation and data quality reporting~~ (done)
-4. Report wireframes (Figma)
-5. Power BI semantic model, DAX measures and report
+4. ~~Power BI semantic model and DAX measures~~ (done)
+5. Report wireframes (Figma) and report pages
 
 ## Stack
 

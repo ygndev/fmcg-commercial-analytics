@@ -1,0 +1,250 @@
+table Sales
+	lineageTag: 72093933-7f62-43ed-a536-ffdf2fafe32d
+
+	measure 'Gross Sales' = SUM ( Sales[gross_amount] )
+		formatString: #,0.00
+		displayFolder: Commercial
+		lineageTag: 6f28755b-fcd4-4f19-95e4-9ce9e1b21566
+
+	measure 'Net Revenue' = SUM ( Sales[net_amount] )
+		formatString: #,0.00
+		displayFolder: Commercial
+		lineageTag: 2b8cbacd-6f69-4f9c-b58a-9840bb0e204f
+
+	measure 'Gross Profit' = SUM ( Sales[gross_profit_amount] )
+		formatString: #,0.00
+		displayFolder: Commercial
+		lineageTag: 50d597ec-78b3-4fbb-805a-49b3e2bb5034
+
+	measure 'Gross Margin %' = DIVIDE ( [Gross Profit], [Net Revenue] )
+		formatString: 0.00%
+		displayFolder: Commercial
+		lineageTag: 0a279000-df99-4bff-93d7-fddd21039561
+
+	measure 'On-Invoice Discount Rate %' = DIVIDE ( SUM ( Sales[discount_amount] ), [Gross Sales] )
+		formatString: 0.00%
+		displayFolder: Commercial
+		lineageTag: afbad73d-b9b8-4511-a837-773f23fecc3b
+
+	measure 'Sales Volume' = SUM ( Sales[quantity] )
+		formatString: #,0
+		displayFolder: Commercial
+		lineageTag: bffb4238-7aa0-43fa-8df4-eb45cfc92900
+
+	measure 'Invoiced Units' = CALCULATE ( SUM ( Sales[quantity] ), Sales[document_type] = "INV" )
+		formatString: #,0
+		displayFolder: Commercial
+		lineageTag: 1b3d855f-2e1c-498d-be2e-29b8b4b185be
+
+	measure 'Returned Units' =
+			VAR CreditNoteUnits = CALCULATE ( SUM ( Sales[quantity] ), Sales[document_type] = "CRN" )
+			RETURN
+			    -- 0 when there were sales but no returns; blank when there were no sales.
+			    IF ( ISBLANK ( CreditNoteUnits ), IF ( NOT ISBLANK ( [Invoiced Units] ), 0 ), - CreditNoteUnits )
+		formatString: #,0
+		displayFolder: Commercial
+		lineageTag: aaf8e2ef-2c73-4a2a-a16d-b396d6b50513
+
+	measure 'Return Rate %' = DIVIDE ( [Returned Units], [Invoiced Units] )
+		formatString: 0.000%
+		displayFolder: Commercial
+		lineageTag: 98476016-3e0f-4314-9229-edda0b5f4e3e
+
+	measure 'Net Revenue PY' =
+			-- Defined for one year or one month whose prior-year period lies inside the
+			-- loaded data (KPI 7).
+			VAR FirstLoadedMonth = EOMONTH ( MIN ( 'Sales Coverage'[First Sales Date] ), -1 ) + 1
+			VAR PeriodStart = MIN ( 'Date'[Date] )
+			VAR IsSinglePeriod = HASONEVALUE ( 'Date'[Year] ) || HASONEVALUE ( 'Date'[Month Start] )
+			RETURN
+			    IF (
+			        IsSinglePeriod && EDATE ( PeriodStart, -12 ) >= FirstLoadedMonth,
+			        CALCULATE ( [Net Revenue], REMOVEFILTERS ( 'Date' ), SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+			    )
+		formatString: #,0.00
+		displayFolder: Growth
+		lineageTag: 180c76da-c705-45f8-9cb8-cad220cc4194
+
+	measure 'Net Revenue Growth vs PY %' =
+			VAR CurrentRevenue = [Net Revenue]
+			VAR PriorRevenue = [Net Revenue PY]
+			VAR IsComplete = MAX ( 'Date'[Month Start] ) <= MIN ( 'Sales Coverage'[Last Complete Month Start] )
+			RETURN
+			    IF ( IsComplete && NOT ISBLANK ( CurrentRevenue ), DIVIDE ( CurrentRevenue - PriorRevenue, PriorRevenue ) )
+		formatString: 0.00%
+		displayFolder: Growth
+		lineageTag: 9719ba54-ece6-4ee1-9d1f-a95f9a76f056
+
+	measure 'Net Revenue Previous Month' =
+			VAR FirstLoadedMonth = EOMONTH ( MIN ( 'Sales Coverage'[First Sales Date] ), -1 ) + 1
+			VAR MonthStart = MIN ( 'Date'[Month Start] )
+			RETURN
+			    IF (
+			        HASONEVALUE ( 'Date'[Month Start] ) && EDATE ( MonthStart, -1 ) >= FirstLoadedMonth,
+			        CALCULATE ( [Net Revenue], REMOVEFILTERS ( 'Date' ), 'Date'[Month Start] = EDATE ( MonthStart, -1 ) )
+			    )
+		formatString: #,0.00
+		displayFolder: Growth
+		lineageTag: 7c3a5e20-eb59-46d6-b9ea-42b02065f256
+
+	measure 'Net Revenue Growth vs Previous Month %' =
+			VAR CurrentRevenue = [Net Revenue]
+			VAR PreviousRevenue = [Net Revenue Previous Month]
+			VAR IsComplete = MAX ( 'Date'[Month Start] ) <= MIN ( 'Sales Coverage'[Last Complete Month Start] )
+			RETURN
+			    IF ( IsComplete && NOT ISBLANK ( CurrentRevenue ), DIVIDE ( CurrentRevenue - PreviousRevenue, PreviousRevenue ) )
+		formatString: 0.00%
+		displayFolder: Growth
+		lineageTag: de55be10-1d52-4001-b5e1-091fdbfe3692
+
+	column 'Document Number'
+		dataType: string
+		lineageTag: 7dfd4f66-e978-4aa5-b2aa-07b5fe2c1a68
+		summarizeBy: none
+		sourceColumn: document_number
+
+	column 'Line Number'
+		dataType: int64
+		formatString: 0
+		lineageTag: 307accf6-cb71-47b2-85da-14483bae4ba9
+		summarizeBy: none
+		sourceColumn: line_number
+
+	column document_type
+		dataType: string
+		isHidden
+		lineageTag: 5ff55d7d-8ad6-457e-a7da-995cc26915aa
+		summarizeBy: none
+		sourceColumn: document_type
+
+	column 'Is Return'
+		dataType: boolean
+		lineageTag: d64c806c-0735-4fc9-8954-d39447a2248d
+		summarizeBy: none
+		sourceColumn: is_return
+
+	column date_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: bf125789-b258-4e61-b15c-06cecd306515
+		summarizeBy: none
+		sourceColumn: date_key
+
+	column customer_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 7b627899-bb20-4e0a-a358-0aacbd19651e
+		summarizeBy: none
+		sourceColumn: customer_key
+
+	column product_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ceb4cd82-3313-4d0d-97c9-ea06eef8fb33
+		summarizeBy: none
+		sourceColumn: product_key
+
+	column warehouse_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 359797fb-bd28-4e68-b5c0-ab6c4e89b616
+		summarizeBy: none
+		sourceColumn: warehouse_key
+
+	column market_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 369064e5-709a-4680-ba08-c14a8ef874a0
+		summarizeBy: none
+		sourceColumn: market_key
+
+	column channel_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ff5a0bb8-fde0-4d08-9edf-0cd81b450f34
+		summarizeBy: none
+		sourceColumn: channel_key
+
+	column quantity
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 900bd2b0-dec4-43de-822a-3bfa7aa7a6d9
+		summarizeBy: sum
+		sourceColumn: quantity
+
+	column gross_amount
+		dataType: decimal
+		isHidden
+		formatString: #,0.00
+		lineageTag: 64a8778e-3b74-486c-bfe6-c572be504711
+		summarizeBy: sum
+		sourceColumn: gross_amount
+
+	column discount_amount
+		dataType: decimal
+		isHidden
+		formatString: #,0.00
+		lineageTag: 1064e527-80a3-4218-8449-b3d237fcc8ba
+		summarizeBy: sum
+		sourceColumn: discount_amount
+
+	column net_amount
+		dataType: decimal
+		isHidden
+		formatString: #,0.00
+		lineageTag: cc47d0e7-b217-4d1b-833a-da1907867c37
+		summarizeBy: sum
+		sourceColumn: net_amount
+
+	column cogs_amount
+		dataType: decimal
+		isHidden
+		formatString: #,0.00
+		lineageTag: b695a0a2-d087-4e64-a9d7-1278c878bef4
+		summarizeBy: sum
+		sourceColumn: cogs_amount
+
+	column gross_profit_amount
+		dataType: decimal
+		isHidden
+		formatString: #,0.00
+		lineageTag: fbfce241-d6ce-4bd8-a16e-a5fc25082f4d
+		summarizeBy: sum
+		sourceColumn: gross_profit_amount
+
+	column 'Promotion Code'
+		dataType: string
+		lineageTag: 315deac9-a925-41f6-a63e-a29a0666332c
+		summarizeBy: none
+		sourceColumn: promotion_code
+
+	column 'Return Reason'
+		dataType: string
+		lineageTag: 2d69336b-137e-4692-ac8e-41a7fc9f0b96
+		summarizeBy: none
+		sourceColumn: return_reason
+
+	column 'Original Document Number'
+		dataType: string
+		lineageTag: 6f0da1c3-04e1-4bec-99de-c66e9dd67747
+		summarizeBy: none
+		sourceColumn: original_document_number
+
+	partition Sales = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(PgServer, PgDatabase),
+				    View = Source{[Schema = "reporting", Item = "fact_sales"]}[Data],
+				    Selected = Table.SelectColumns(View, {"document_number", "line_number", "document_type", "is_return", "date_key", "customer_key", "product_key", "warehouse_key", "market_key", "channel_key", "quantity", "gross_amount", "discount_amount", "net_amount", "cogs_amount", "gross_profit_amount", "promotion_code", "return_reason", "original_document_number"}),
+				    Typed = Table.TransformColumnTypes(Selected, {{"document_number", type text}, {"line_number", Int64.Type}, {"document_type", type text}, {"is_return", type logical}, {"date_key", Int64.Type}, {"customer_key", Int64.Type}, {"product_key", Int64.Type}, {"warehouse_key", Int64.Type}, {"market_key", Int64.Type}, {"channel_key", Int64.Type}, {"quantity", Int64.Type}, {"gross_amount", Currency.Type}, {"discount_amount", Currency.Type}, {"net_amount", Currency.Type}, {"cogs_amount", Currency.Type}, {"gross_profit_amount", Currency.Type}, {"promotion_code", type text}, {"return_reason", type text}, {"original_document_number", type text}})
+				in
+				    Typed
+

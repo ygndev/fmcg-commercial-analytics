@@ -1,0 +1,41 @@
+table 'Sales Coverage'
+	lineageTag: 67584451-fe00-4922-b7d5-386e4df60175
+
+	column 'First Sales Date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 094840a8-c2e0-48af-ad12-100a429a1249
+		summarizeBy: none
+		sourceColumn: first_sales_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Last Sales Date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: e361ae99-5698-4bc5-bc6c-389af6922b18
+		summarizeBy: none
+		sourceColumn: last_sales_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Last Complete Month Start'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: f4e5a351-2994-428d-857e-17b4c44a9c25
+		summarizeBy: none
+		sourceColumn: last_complete_month_start
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition 'Sales Coverage' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(PgServer, PgDatabase),
+				    View = Source{[Schema = "reporting", Item = "sales_coverage"]}[Data],
+				    Selected = Table.SelectColumns(View, {"first_sales_date", "last_sales_date", "last_complete_month_start"}),
+				    Typed = Table.TransformColumnTypes(Selected, {{"first_sales_date", type date}, {"last_sales_date", type date}, {"last_complete_month_start", type date}})
+				in
+				    Typed
+

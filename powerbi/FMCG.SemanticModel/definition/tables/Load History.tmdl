@@ -1,0 +1,61 @@
+table 'Load History'
+	lineageTag: a50506ec-6206-455b-a3d4-e442bdaec805
+
+	column Batch
+		dataType: int64
+		formatString: 0
+		lineageTag: 245e9fe3-ed6a-49bf-968c-45b8d8b47ed2
+		summarizeBy: none
+		sourceColumn: batch_id
+
+	column 'Batch Status'
+		dataType: string
+		lineageTag: 23da2bc2-2010-49e0-b3e3-0c62622387e4
+		summarizeBy: none
+		sourceColumn: batch_status
+
+	column 'Source File'
+		dataType: string
+		lineageTag: d213ddae-dd96-443c-95f9-4377014cda8d
+		summarizeBy: none
+		sourceColumn: source_file
+
+	column 'Rows Received'
+		dataType: int64
+		formatString: #,0
+		lineageTag: f9f02d52-4b7d-4fbf-889d-f1443473a40a
+		summarizeBy: sum
+		sourceColumn: rows_received
+
+	column 'Rows Accepted'
+		dataType: int64
+		formatString: #,0
+		lineageTag: d4e37580-5d5e-4a87-ad31-fc02bbe2e959
+		summarizeBy: sum
+		sourceColumn: rows_accepted
+
+	column 'Rows Rejected'
+		dataType: int64
+		formatString: #,0
+		lineageTag: 3e95a501-a18f-4605-b547-051337330cf3
+		summarizeBy: sum
+		sourceColumn: rows_rejected
+
+	column 'Rows Duplicate'
+		dataType: int64
+		formatString: #,0
+		lineageTag: 6802ff6d-ee68-462a-8a95-eb22312de546
+		summarizeBy: sum
+		sourceColumn: rows_duplicate
+
+	partition 'Load History' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(PgServer, PgDatabase),
+				    View = Source{[Schema = "reporting", Item = "load_file_status"]}[Data],
+				    Selected = Table.SelectColumns(View, {"batch_id", "batch_status", "source_file", "rows_received", "rows_accepted", "rows_rejected", "rows_duplicate"}),
+				    Typed = Table.TransformColumnTypes(Selected, {{"batch_id", Int64.Type}, {"batch_status", type text}, {"source_file", type text}, {"rows_received", Int64.Type}, {"rows_accepted", Int64.Type}, {"rows_rejected", Int64.Type}, {"rows_duplicate", Int64.Type}})
+				in
+				    Typed
+

@@ -1,0 +1,179 @@
+table 'Target Coverage'
+	lineageTag: 7c0cb643-5b63-4356-b243-447795d12b46
+
+	measure 'Target Filter Supported' =
+			-- Targets exist per whole month x market x channel x category. True when the
+			-- selection is whole months (contiguous or not) and has no SKU, customer or
+			-- warehouse filter, which targets cannot follow.
+			VAR SelectedDays = COUNTROWS ( VALUES ( 'Date'[Date] ) )
+			VAR DaysInSelectedMonths =
+			    COUNTROWS ( CALCULATETABLE ( VALUES ( 'Date'[Date] ), REMOVEFILTERS ( 'Date' ), VALUES ( 'Date'[Month Start] ) ) )
+			RETURN
+			    NOT ( ISFILTERED ( 'Product' ) || ISFILTERED ( 'Customer' ) || ISFILTERED ( 'Warehouse' ) ) && SelectedDays = DaysInSelectedMonths
+		isHidden
+		displayFolder: Targets
+		lineageTag: 1b260832-77a8-4825-bfc3-c55f6163e849
+
+	measure 'Comparable Actual' =
+			-- Actual net revenue of comparable cells (KPI 8); 0 for comparable cells without sales.
+			VAR ComparableCells = CALCULATE ( COUNTROWS ( 'Target Coverage' ), 'Target Coverage'[Is Comparable] = TRUE () )
+			RETURN
+			    IF (
+			        [Target Filter Supported] && ComparableCells > 0,
+			        CALCULATE ( SUM ( 'Target Coverage'[actual_net_amount] ), 'Target Coverage'[Is Comparable] = TRUE () ) + 0
+			    )
+		formatString: #,0.00
+		displayFolder: Targets
+		lineageTag: c13cc442-c747-4257-8e11-57eeb83404e8
+
+	measure 'Comparable Target' =
+			IF (
+			    [Target Filter Supported],
+			    CALCULATE ( SUM ( 'Target Coverage'[target_net_amount] ), 'Target Coverage'[Is Comparable] = TRUE () )
+			)
+		formatString: #,0.00
+		displayFolder: Targets
+		lineageTag: 7a4baca9-4188-4722-80f8-02a6bdc6eedf
+
+	measure 'Comparable Actual Units' =
+			VAR ComparableCells = CALCULATE ( COUNTROWS ( 'Target Coverage' ), 'Target Coverage'[Is Comparable] = TRUE () )
+			RETURN
+			    IF (
+			        [Target Filter Supported] && ComparableCells > 0,
+			        CALCULATE ( SUM ( 'Target Coverage'[actual_quantity] ), 'Target Coverage'[Is Comparable] = TRUE () ) + 0
+			    )
+		formatString: #,0
+		displayFolder: Targets
+		lineageTag: b5ffc5a9-dd38-4b4c-aa50-002354a1906a
+
+	measure 'Comparable Target Units' =
+			IF (
+			    [Target Filter Supported],
+			    CALCULATE ( SUM ( 'Target Coverage'[target_quantity] ), 'Target Coverage'[Is Comparable] = TRUE () )
+			)
+		formatString: #,0
+		displayFolder: Targets
+		lineageTag: 323d4fb0-3d5f-4139-93ac-6dea3f5cbdca
+
+	measure 'Target Comparison Allowed' =
+			-- Supported selection and every target cell in it lies in a complete month.
+			VAR IncompleteCells = CALCULATE ( COUNTROWS ( 'Target Coverage' ), 'Target Coverage'[Is Complete Month] = FALSE () )
+			RETURN
+			    [Target Filter Supported] && ISBLANK ( IncompleteCells )
+		isHidden
+		displayFolder: Targets
+		lineageTag: dbc6e2a4-6336-4a58-bb58-244708af8bc4
+
+	measure 'Target Achievement %' = IF ( [Target Comparison Allowed], DIVIDE ( [Comparable Actual], [Comparable Target] ) )
+		formatString: 0.00%
+		displayFolder: Targets
+		lineageTag: 17f335ea-4605-4a2c-b6bb-f56f8b145cc4
+
+	measure 'Volume Target Achievement %' = IF ( [Target Comparison Allowed], DIVIDE ( [Comparable Actual Units], [Comparable Target Units] ) )
+		formatString: 0.00%
+		displayFolder: Targets
+		lineageTag: 106a222e-4dd7-4c61-81aa-e0b31120d256
+
+	measure 'Target Coverage Share %' =
+			-- Share of the selection's actual revenue that sits in comparable cells.
+			IF (
+			    [Target Filter Supported],
+			    DIVIDE ( [Comparable Actual] + 0, SUM ( 'Target Coverage'[actual_net_amount] ) )
+			)
+		formatString: 0.00%
+		displayFolder: Targets
+		lineageTag: 903e5f42-0d21-49f4-ba78-bab9aa37d7c5
+
+	column date_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 46081522-e8f2-4967-aaa2-5d8a803e228a
+		summarizeBy: none
+		sourceColumn: date_key
+
+	column market_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f73b2933-97ec-42ce-bcc0-eac2ba593b93
+		summarizeBy: none
+		sourceColumn: market_key
+
+	column channel_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 7848148a-fe38-40af-817f-c5963e4c9fe6
+		summarizeBy: none
+		sourceColumn: channel_key
+
+	column category_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e172b8f3-22ab-4505-88ed-330b71dd2741
+		summarizeBy: none
+		sourceColumn: category_key
+
+	column actual_net_amount
+		dataType: decimal
+		isHidden
+		formatString: #,0.00
+		lineageTag: ea6351ef-3a11-4fd9-b712-d73c9b201d55
+		summarizeBy: sum
+		sourceColumn: actual_net_amount
+
+	column actual_quantity
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 12f8d40e-6836-4870-a36b-1d7553b6bacc
+		summarizeBy: sum
+		sourceColumn: actual_quantity
+
+	column target_net_amount
+		dataType: decimal
+		isHidden
+		formatString: #,0.00
+		lineageTag: 4576a067-5c9a-449d-ab2c-26c469e7df39
+		summarizeBy: sum
+		sourceColumn: target_net_amount
+
+	column target_quantity
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: da78fdff-1cdc-470d-b054-e711cddcae14
+		summarizeBy: sum
+		sourceColumn: target_quantity
+
+	column 'Is Complete Month'
+		dataType: boolean
+		lineageTag: d6ac072f-7796-47bb-a62d-80063adc2727
+		summarizeBy: none
+		sourceColumn: is_complete_month
+
+	column 'Coverage Status'
+		dataType: string
+		lineageTag: 49b8f2de-6cc9-4fc1-92e1-1da0c09e2a3e
+		summarizeBy: none
+		sourceColumn: coverage_status
+
+	column 'Is Comparable'
+		dataType: boolean
+		lineageTag: 95ef9ba3-c03b-45ab-aee3-a9f55cc14d92
+		summarizeBy: none
+		sourceColumn: is_comparable
+
+	partition 'Target Coverage' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(PgServer, PgDatabase),
+				    View = Source{[Schema = "reporting", Item = "target_coverage"]}[Data],
+				    Selected = Table.SelectColumns(View, {"date_key", "market_key", "channel_key", "category_key", "actual_net_amount", "actual_quantity", "target_net_amount", "target_quantity", "is_complete_month", "coverage_status", "is_comparable"}),
+				    Typed = Table.TransformColumnTypes(Selected, {{"date_key", Int64.Type}, {"market_key", Int64.Type}, {"channel_key", Int64.Type}, {"category_key", Int64.Type}, {"actual_net_amount", Currency.Type}, {"actual_quantity", Int64.Type}, {"target_net_amount", Currency.Type}, {"target_quantity", Int64.Type}, {"is_complete_month", type logical}, {"coverage_status", type text}, {"is_comparable", type logical}})
+				in
+				    Typed
+
