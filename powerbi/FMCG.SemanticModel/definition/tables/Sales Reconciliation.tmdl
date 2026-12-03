@@ -2,18 +2,59 @@ table 'Sales Reconciliation'
 	lineageTag: a904148e-d7e4-4dfc-8c36-8a2d72954eb0
 
 	measure 'Unexplained Net (signed)' = SUM ( 'Sales Reconciliation'[unexplained_net_difference] )
-		formatString: #,0.00
+		formatString: € #,0
 		displayFolder: Data Quality
 		lineageTag: d5478aa8-3815-4f7c-b0f9-a1d703e12cfe
 
 	measure 'Unexplained Net (absolute)' = SUM ( 'Sales Reconciliation'[abs_unexplained_net_difference] )
-		formatString: #,0.00
+		formatString: € #,0
 		displayFolder: Data Quality
 		lineageTag: de73ee66-5b73-4c9b-b226-0acf3e912447
 
+	measure 'Control Net' = SUM ( 'Sales Reconciliation'[control_net_amount] )
+		formatString: € #,0
+		displayFolder: Data Quality
+		lineageTag: 7f63392f-d95f-49bb-82f2-d7b90fa7d5fc
+
+	measure 'Loaded Net' = SUM ( 'Sales Reconciliation'[loaded_net_amount] )
+		formatString: € #,0
+		displayFolder: Data Quality
+		lineageTag: f30987a7-0cc4-44f2-8b8f-118580555a72
+
+	measure 'Rejected Net' =
+			-- Known amounts of rejected lines; they were not loaded or repaired.
+			SUM ( 'Sales Reconciliation'[rejected_net_amount] )
+		formatString: € #,0
+		displayFolder: Data Quality
+		lineageTag: d8502514-5625-4bf2-b78a-926e5262291f
+
+	measure 'Rejected Lines Without Amount' = SUM ( 'Sales Reconciliation'[rejected_unparsed_lines] )
+		formatString: #,0
+		displayFolder: Data Quality
+		lineageTag: 77240de2-d7aa-418b-86ca-7f98cf0f9937
+
+	measure 'Controlled Buckets' = CALCULATE ( COUNTROWS ( 'Sales Reconciliation' ), 'Sales Reconciliation'[Bucket Status] = "controlled" )
+		formatString: #,0
+		displayFolder: Data Quality
+		lineageTag: 740d82e0-3ff9-49e9-8d89-881b7a8a59cb
+
+	measure 'Buckets With Unexplained Net' =
+			-- Month x document type buckets whose loaded net differs from the control total.
+			IF (
+			    [Controlled Buckets] > 0,
+			    CALCULATE ( COUNTROWS ( 'Sales Reconciliation' ), 'Sales Reconciliation'[unexplained_net_difference] <> 0 ) + 0
+			)
+		formatString: #,0
+		displayFolder: Data Quality
+		lineageTag: b2a9d40c-acc0-4726-816c-5e5fd69d9897
+
+	measure 'Unexplained Context' = "Absolute € " & FORMAT ( [Unexplained Net (absolute)], "#,0" ) & "; " & FORMAT ( [Buckets With Unexplained Net], "0" ) & " of " & FORMAT ( [Controlled Buckets], "0" ) & " buckets differ"
+		displayFolder: Report Text
+		lineageTag: a57af780-ea4d-4906-baee-0ba3a5b5dcf7
+
 	column 'Period Month'
 		dataType: dateTime
-		formatString: Long Date
+		formatString: MMM yyyy
 		lineageTag: 7d876e27-7309-44c2-861c-3f143f535662
 		summarizeBy: none
 		sourceColumn: period_month
@@ -32,13 +73,6 @@ table 'Sales Reconciliation'
 		summarizeBy: none
 		sourceColumn: bucket_status
 
-	column 'Control Net'
-		dataType: decimal
-		formatString: #,0.00
-		lineageTag: 19284e01-4ef5-4d7c-aa16-ca92c19c1099
-		summarizeBy: sum
-		sourceColumn: control_net_amount
-
 	column 'Raw Net'
 		dataType: decimal
 		formatString: #,0.00
@@ -52,27 +86,6 @@ table 'Sales Reconciliation'
 		lineageTag: ce4b3277-1def-4270-9e08-26c974d2be7a
 		summarizeBy: sum
 		sourceColumn: duplicate_net_amount
-
-	column 'Rejected Net'
-		dataType: decimal
-		formatString: #,0.00
-		lineageTag: 1c113bab-eebe-495b-8943-66808018692c
-		summarizeBy: sum
-		sourceColumn: rejected_net_amount
-
-	column 'Rejected Lines Without Amount'
-		dataType: int64
-		formatString: #,0
-		lineageTag: a39c229e-56f6-4938-a6f0-b208699a2598
-		summarizeBy: sum
-		sourceColumn: rejected_unparsed_lines
-
-	column 'Loaded Net'
-		dataType: decimal
-		formatString: #,0.00
-		lineageTag: 07728912-428c-4421-8900-b0701596caa5
-		summarizeBy: sum
-		sourceColumn: loaded_net_amount
 
 	column 'Load Net Difference'
 		dataType: decimal
@@ -96,6 +109,38 @@ table 'Sales Reconciliation'
 		lineageTag: 911783dc-ee45-4479-be1b-3e3a696b1e36
 		summarizeBy: sum
 		sourceColumn: abs_unexplained_net_difference
+
+	column control_net_amount
+		dataType: decimal
+		isHidden
+		formatString: #,0.00
+		lineageTag: 19284e01-4ef5-4d7c-aa16-ca92c19c1099
+		summarizeBy: sum
+		sourceColumn: control_net_amount
+
+	column rejected_net_amount
+		dataType: decimal
+		isHidden
+		formatString: #,0.00
+		lineageTag: 1c113bab-eebe-495b-8943-66808018692c
+		summarizeBy: sum
+		sourceColumn: rejected_net_amount
+
+	column rejected_unparsed_lines
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: a39c229e-56f6-4938-a6f0-b208699a2598
+		summarizeBy: sum
+		sourceColumn: rejected_unparsed_lines
+
+	column loaded_net_amount
+		dataType: decimal
+		isHidden
+		formatString: #,0.00
+		lineageTag: 07728912-428c-4421-8900-b0701596caa5
+		summarizeBy: sum
+		sourceColumn: loaded_net_amount
 
 	partition 'Sales Reconciliation' = m
 		mode: import

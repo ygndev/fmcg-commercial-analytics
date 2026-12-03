@@ -1,0 +1,256 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "p3_files",
+  "position": {
+    "x": 560,
+    "y": 316,
+    "z": 12000,
+    "width": 856,
+    "height": 272,
+    "tabOrder": 12000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Data Quality Summary"
+                    }
+                  },
+                  "Property": "Source File"
+                }
+              },
+              "queryRef": "Data Quality Summary.Source File",
+              "nativeQueryRef": "Source File"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Data Quality Summary"
+                    }
+                  },
+                  "Property": "Rows Received"
+                }
+              },
+              "queryRef": "Data Quality Summary.Rows Received",
+              "nativeQueryRef": "Rows Received",
+              "displayName": "Received"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Data Quality Summary"
+                    }
+                  },
+                  "Property": "Rows Accepted"
+                }
+              },
+              "queryRef": "Data Quality Summary.Rows Accepted",
+              "nativeQueryRef": "Rows Accepted",
+              "displayName": "Accepted"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Data Quality Summary"
+                    }
+                  },
+                  "Property": "Rows Accepted With Warnings"
+                }
+              },
+              "queryRef": "Data Quality Summary.Rows Accepted With Warnings",
+              "nativeQueryRef": "Rows Accepted With Warnings",
+              "displayName": "With warnings"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Data Quality Summary"
+                    }
+                  },
+                  "Property": "Rows Rejected"
+                }
+              },
+              "queryRef": "Data Quality Summary.Rows Rejected",
+              "nativeQueryRef": "Rows Rejected",
+              "displayName": "Rejected"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Data Quality Summary"
+                    }
+                  },
+                  "Property": "Rows Duplicate"
+                }
+              },
+              "queryRef": "Data Quality Summary.Rows Duplicate",
+              "nativeQueryRef": "Rows Duplicate",
+              "displayName": "Duplicate"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Data Quality Summary"
+                    }
+                  },
+                  "Property": "Rows With Issues"
+                }
+              },
+              "queryRef": "Data Quality Summary.Rows With Issues",
+              "nativeQueryRef": "Rows With Issues",
+              "displayName": "Rows with issues"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Data Quality Summary"
+                    }
+                  },
+                  "Property": "Issue Count"
+                }
+              },
+              "queryRef": "Data Quality Summary.Issue Count",
+              "nativeQueryRef": "Issue Count",
+              "displayName": "Issues"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Data Quality Summary"
+                    }
+                  },
+                  "Property": "Acceptance Rate %"
+                }
+              },
+              "queryRef": "Data Quality Summary.Acceptance Rate %",
+              "nativeQueryRef": "Acceptance Rate %",
+              "displayName": "Acceptance"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Data Quality Summary"
+                  }
+                },
+                "Property": "Rows Received"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Rows by source file'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Rows with issues count each row once; issues count every failed rule'"
+                }
+              }
+            },
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#4F5B6B'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Rows by source file'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

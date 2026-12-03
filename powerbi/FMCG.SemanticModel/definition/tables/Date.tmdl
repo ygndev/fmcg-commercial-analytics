@@ -51,7 +51,7 @@ table Date
 
 	column 'Month Start'
 		dataType: dateTime
-		formatString: Long Date
+		formatString: MMM yyyy
 		lineageTag: 1fd6522b-0dbf-4de1-bb3b-2d8dda4509b9
 		summarizeBy: none
 		sourceColumn: month_start_date

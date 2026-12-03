@@ -2,27 +2,27 @@ table Sales
 	lineageTag: 72093933-7f62-43ed-a536-ffdf2fafe32d
 
 	measure 'Gross Sales' = SUM ( Sales[gross_amount] )
-		formatString: #,0.00
+		formatString: € #,0
 		displayFolder: Commercial
 		lineageTag: 6f28755b-fcd4-4f19-95e4-9ce9e1b21566
 
 	measure 'Net Revenue' = SUM ( Sales[net_amount] )
-		formatString: #,0.00
+		formatString: € #,0
 		displayFolder: Commercial
 		lineageTag: 2b8cbacd-6f69-4f9c-b58a-9840bb0e204f
 
 	measure 'Gross Profit' = SUM ( Sales[gross_profit_amount] )
-		formatString: #,0.00
+		formatString: € #,0
 		displayFolder: Commercial
 		lineageTag: 50d597ec-78b3-4fbb-805a-49b3e2bb5034
 
 	measure 'Gross Margin %' = DIVIDE ( [Gross Profit], [Net Revenue] )
-		formatString: 0.00%
+		formatString: 0.0%
 		displayFolder: Commercial
 		lineageTag: 0a279000-df99-4bff-93d7-fddd21039561
 
 	measure 'On-Invoice Discount Rate %' = DIVIDE ( SUM ( Sales[discount_amount] ), [Gross Sales] )
-		formatString: 0.00%
+		formatString: 0.0%
 		displayFolder: Commercial
 		lineageTag: afbad73d-b9b8-4511-a837-773f23fecc3b
 
@@ -46,7 +46,7 @@ table Sales
 		lineageTag: aaf8e2ef-2c73-4a2a-a16d-b396d6b50513
 
 	measure 'Return Rate %' = DIVIDE ( [Returned Units], [Invoiced Units] )
-		formatString: 0.000%
+		formatString: 0.00%
 		displayFolder: Commercial
 		lineageTag: 98476016-3e0f-4314-9229-edda0b5f4e3e
 
@@ -61,7 +61,7 @@ table Sales
 			        IsSinglePeriod && EDATE ( PeriodStart, -12 ) >= FirstLoadedMonth,
 			        CALCULATE ( [Net Revenue], REMOVEFILTERS ( 'Date' ), SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
 			    )
-		formatString: #,0.00
+		formatString: € #,0
 		displayFolder: Growth
 		lineageTag: 180c76da-c705-45f8-9cb8-cad220cc4194
 
@@ -71,7 +71,7 @@ table Sales
 			VAR IsComplete = MAX ( 'Date'[Month Start] ) <= MIN ( 'Sales Coverage'[Last Complete Month Start] )
 			RETURN
 			    IF ( IsComplete && NOT ISBLANK ( CurrentRevenue ), DIVIDE ( CurrentRevenue - PriorRevenue, PriorRevenue ) )
-		formatString: 0.00%
+		formatString: 0.0%
 		displayFolder: Growth
 		lineageTag: 9719ba54-ece6-4ee1-9d1f-a95f9a76f056
 
@@ -83,7 +83,7 @@ table Sales
 			        HASONEVALUE ( 'Date'[Month Start] ) && EDATE ( MonthStart, -1 ) >= FirstLoadedMonth,
 			        CALCULATE ( [Net Revenue], REMOVEFILTERS ( 'Date' ), 'Date'[Month Start] = EDATE ( MonthStart, -1 ) )
 			    )
-		formatString: #,0.00
+		formatString: € #,0
 		displayFolder: Growth
 		lineageTag: 7c3a5e20-eb59-46d6-b9ea-42b02065f256
 
@@ -93,9 +93,26 @@ table Sales
 			VAR IsComplete = MAX ( 'Date'[Month Start] ) <= MIN ( 'Sales Coverage'[Last Complete Month Start] )
 			RETURN
 			    IF ( IsComplete && NOT ISBLANK ( CurrentRevenue ), DIVIDE ( CurrentRevenue - PreviousRevenue, PreviousRevenue ) )
-		formatString: 0.00%
+		formatString: 0.0%
 		displayFolder: Growth
 		lineageTag: de55be10-1d52-4001-b5e1-091fdbfe3692
+
+	measure 'Data Through Label' = "Sales data through " & FORMAT ( MAX ( 'Sales Coverage'[Last Sales Date] ), "d mmm yyyy" )
+		displayFolder: Report Text
+		lineageTag: 22428944-afea-4802-aadc-5205ca00c4f1
+
+	measure 'Margin Context' = IF ( NOT ISBLANK ( [Gross Profit] ), "Gross profit " & IF ( [Gross Profit] < 0, "-" ) & "€ " & IF ( ABS ( [Gross Profit] ) >= 1e6, FORMAT ( ABS ( [Gross Profit] ) / 1e6, "#,0.0" ) & " M", FORMAT ( ABS ( [Gross Profit] ) / 1e3, "#,0" ) & " K" ) )
+		displayFolder: Report Text
+		lineageTag: 800f0c19-0c94-4c9d-9b2b-d3344b3a3fb8
+
+	measure 'Growth Context' =
+			IF (
+			    ISBLANK ( [Net Revenue Growth vs PY %] ),
+			    "Not available: select one complete year or month that has a prior year",
+			    "Prior year € " & IF ( ABS ( [Net Revenue PY] ) >= 1e6, FORMAT ( ABS ( [Net Revenue PY] ) / 1e6, "#,0.0" ) & " M", FORMAT ( ABS ( [Net Revenue PY] ) / 1e3, "#,0" ) & " K" )
+			)
+		displayFolder: Report Text
+		lineageTag: e0da23ae-ae03-4cb0-bd51-41e6cc0163cc
 
 	column 'Document Number'
 		dataType: string

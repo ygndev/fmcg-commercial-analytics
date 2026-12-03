@@ -1,5 +1,31 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.4.0/schema.json",
-  "themeCollection": {},
+  "themeCollection": {
+    "customTheme": {
+      "name": "FMCG_Commercial_Analytics5245402134480099.json",
+      "reportVersionAtImport": {
+        "visual": "2.15.0",
+        "report": "3.4.0",
+        "page": "2.3.1"
+      },
+      "type": "RegisteredResources"
+    }
+  },
+  "resourcePackages": [
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "FMCG_Commercial_Analytics5245402134480099.json",
+          "path": "FMCG_Commercial_Analytics5245402134480099.json",
+          "type": "CustomTheme"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "useEnhancedTooltips": false
+  },
   "linguisticSchemaSyncVersion": 2
 }

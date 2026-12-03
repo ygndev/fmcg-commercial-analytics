@@ -1,0 +1,227 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "p3_monthly",
+  "position": {
+    "x": 24,
+    "y": 604,
+    "z": 13000,
+    "width": 552,
+    "height": 272,
+    "tabOrder": 13000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sales Reconciliation"
+                    }
+                  },
+                  "Property": "Period Month"
+                }
+              },
+              "queryRef": "Sales Reconciliation.Period Month",
+              "nativeQueryRef": "Period Month",
+              "displayName": "Month"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sales Reconciliation"
+                    }
+                  },
+                  "Property": "Document Type"
+                }
+              },
+              "queryRef": "Sales Reconciliation.Document Type",
+              "nativeQueryRef": "Document Type",
+              "displayName": "Doc"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sales Reconciliation"
+                    }
+                  },
+                  "Property": "Bucket Status"
+                }
+              },
+              "queryRef": "Sales Reconciliation.Bucket Status",
+              "nativeQueryRef": "Bucket Status",
+              "displayName": "Status"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sales Reconciliation"
+                    }
+                  },
+                  "Property": "Control Net"
+                }
+              },
+              "queryRef": "Sales Reconciliation.Control Net",
+              "nativeQueryRef": "Control Net",
+              "displayName": "Control"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sales Reconciliation"
+                    }
+                  },
+                  "Property": "Rejected Net"
+                }
+              },
+              "queryRef": "Sales Reconciliation.Rejected Net",
+              "nativeQueryRef": "Rejected Net",
+              "displayName": "Rejected"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sales Reconciliation"
+                    }
+                  },
+                  "Property": "Unexplained Net (signed)"
+                }
+              },
+              "queryRef": "Sales Reconciliation.Unexplained Net (signed)",
+              "nativeQueryRef": "Unexplained Net (signed)",
+              "displayName": "Unexplained"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sales Reconciliation"
+                    }
+                  },
+                  "Property": "Unexplained Net (absolute)"
+                }
+              },
+              "queryRef": "Sales Reconciliation.Unexplained Net (absolute)",
+              "nativeQueryRef": "Unexplained Net (absolute)",
+              "displayName": "Absolute"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Sales Reconciliation"
+                  }
+                },
+                "Property": "Unexplained Net (absolute)"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Monthly sales reconciliation (EUR)'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Largest differences first; unallocatable and outside-period rows have no control month'"
+                }
+              }
+            },
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#4F5B6B'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Monthly sales reconciliation (EUR)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

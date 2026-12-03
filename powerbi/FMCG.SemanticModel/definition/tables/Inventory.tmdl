@@ -30,7 +30,7 @@ table Inventory
 			VAR ClosingKey = [Closing Date Key]
 			RETURN
 			    IF ( NOT ISBLANK ( ClosingKey ), CALCULATE ( SUM ( Inventory[stock_value_amount] ), REMOVEFILTERS ( 'Date' ), 'Date'[date_key] = ClosingKey ) )
-		formatString: #,0.00
+		formatString: € #,0
 		displayFolder: Inventory
 		lineageTag: 47ae9a6b-6bca-458d-a26b-b510116cf342
 
@@ -42,7 +42,7 @@ table Inventory
 			VAR Started = FILTER ( AllSeries, CALCULATE ( MIN ( Inventory[date_key] ), REMOVEFILTERS ( 'Date' ) ) <= ClosingKey )
 			RETURN
 			    IF ( NOT ISBLANK ( ClosingKey ), DIVIDE ( Present, COUNTROWS ( Started ) ) )
-		formatString: 0.00%
+		formatString: 0.0%
 		displayFolder: Inventory
 		lineageTag: b41e08b1-2210-4085-802e-760cff53cfef
 
@@ -62,7 +62,7 @@ table Inventory
 			    )
 			RETURN
 			    IF ( NOT ISBLANK ( ClosingKey ), DIVIDE ( [Closing Stock Units], Demand / 28 ) )
-		formatString: #,0.00
+		formatString: #,0.0
 		displayFolder: Inventory
 		lineageTag: e9b988e3-b341-4cc6-be3a-1c9db486dc08
 
@@ -72,9 +72,32 @@ table Inventory
 			VAR ZeroRows = CALCULATE ( COUNTROWS ( Inventory ), Inventory[closing_quantity] = 0 ) + 0
 			RETURN
 			    IF ( NOT ( ISFILTERED ( 'Channel' ) || ISFILTERED ( 'Customer' ) ), DIVIDE ( ZeroRows, SnapshotRows ) )
-		formatString: 0.00%
+		formatString: 0.0%
 		displayFolder: Inventory
 		lineageTag: d8f7a8a5-5893-4a85-8139-006efdd0d419
+
+	measure 'Observed Snapshot Days' =
+			-- Snapshot rows = observed SKU-warehouse days; the base of Out-of-Stock Rate %.
+			IF ( NOT ( ISFILTERED ( 'Channel' ) || ISFILTERED ( 'Customer' ) ), COUNTROWS ( Inventory ) )
+		formatString: #,0
+		displayFolder: Inventory
+		lineageTag: 2451bf7d-e450-4daf-a0a0-428cc4b34eba
+
+	measure 'Closing Date Context' = IF ( NOT ISBLANK ( [Closing Date] ), "On " & FORMAT ( [Closing Date], "d mmm yyyy" ), "Not available: stock has no channel or customer" )
+		displayFolder: Report Text
+		lineageTag: 320084b5-a5e8-42b0-a775-b6a9ad682662
+
+	measure 'Stock Coverage Context' =
+			VAR Coverage = [Closing Stock Coverage %]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( Coverage ), "Not available for this selection",
+			        Coverage < 1, "Some series lack a closing snapshot; stock understated, not zero",
+			        "Every started series has a closing snapshot"
+			    )
+		displayFolder: Report Text
+		lineageTag: 7b596d5a-d508-4862-ada9-521c7e890fee
 
 	column date_key
 		dataType: int64

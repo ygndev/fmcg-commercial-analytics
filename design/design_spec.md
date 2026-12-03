@@ -170,6 +170,27 @@ sums or counts over existing columns:
 The new measures would need SQL reference values only where they are not
 plain sums of a reporting view column (G5).
 
+**Status after Phase 09:** G1, G3, G4, G5 and G6 were added as listed. G2 got
+its measures but no relationships: the exception cells stay disconnected and
+the page says so. Affected Rows returns blank unless exactly one rule is in
+context, so it cannot be summed across rules.
+
+## Deviations in the built report
+
+- **Date slicer:** a single-select Year slicer (default 2025) instead of a
+  month or range slicer. Growth and achievement need one complete period, and
+  a year slicer keeps every selection valid. Months can still be selected by
+  clicking a point in the monthly chart.
+- **Page 2 monthly chart:** Days of Cover is in the tooltip, not on a
+  secondary axis. Desktop did not apply the secondary axis start at 0, so the
+  axis was truncated.
+- **Page 2 stockout table:** top series by Out-of-Stock Rate % with at least
+  180 observed days, shown as Product, Warehouse, rate and observed days.
+- **Page 3 exceptions:** a small table by Check Status instead of a bar chart,
+  to fit the third column of the bottom row.
+- **Page 3 filters:** no visual-level slicers on the data quality tables;
+  cross-filtering between their own visuals is enough for one batch.
+
 ## Interaction plan
 
 - **Slicers** are synced between pages 1 and 2 only for fields both pages
@@ -205,12 +226,9 @@ plain sums of a reporting view column (G5).
 ## Design limitations
 
 - No Figma file; the wireframes are static SVGs and show no real values.
-- Page 3 depends on measure gaps G1-G4 before it can be built as designed.
-- Unknown-key revenue appears as "(unknown)" members in market and category
+- Unknown-key revenue appears as "Unknown" members in market and category
   visuals. That is correct, but needs the coverage note to be understood.
-- Month Start and Period Month currently use the Long Date format; a month
-  format ("MMM yyyy") should be set in Phase 09.
-- The theme (`design/theme/fmcg_report_theme.json`) was imported into a
-  scratch copy of the project in Power BI Desktop 2.160 and accepted without
-  errors. Its look on real visuals can only be checked once the pages are
-  built in Phase 09; the project itself does not use it yet.
+- The theme is applied to the report. Desktop stored a copy under
+  `powerbi/FMCG.Report/StaticResources/RegisteredResources/` and appended its
+  default extended palette after the theme's eight data colours; the eight
+  colours are unchanged.

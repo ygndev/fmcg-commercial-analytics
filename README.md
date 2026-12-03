@@ -100,24 +100,105 @@ same input is not loaded twice, and replacing a loaded snapshot needs
 `--replace`. See [ETL](docs/etl.md) for configuration, validation rules and
 rerun behaviour.
 
+## Power BI report
+
+`powerbi/FMCG.pbip` contains the semantic model (TMDL) and a three-page
+report (PBIR) built from the [design specification](design/design_spec.md)
+with native visuals and the project theme. All figures in the screenshots
+come from the synthetic data; the company is fictional. Desktop showed them
+with Turkish regional settings, so decimals use commas and some month names
+are Turkish (Oca, Eyl, Kas).
+
+### Opening and refreshing
+
+1. Start the local database: `scripts\devdb.ps1 start` (after `init` and
+   `load` once, see above).
+2. Open `powerbi\FMCG.pbip` in Power BI Desktop (developed with 2.160).
+3. Click Home > Refresh. The first time, Desktop asks for the `fmcg_reader`
+   credentials; see [Power BI semantic model](docs/powerbi_model.md#refresh).
+   No Power BI account sign-in is needed.
+
+### Commercial performance
+
+![Commercial performance page](docs/images/commercial.png)
+
+Net revenue, gross margin, growth and target achievement for one year, with
+monthly actual versus target, revenue by market, margin by category and a
+channel table.
+
+- **Filters:** Year (single select, default 2025), Market, Category,
+  Channel. Year, Market and Category are synced with page 2.
+- **Growth** is shown only for a complete year or month that has a prior
+  year in the data. For 2023 the card says "Not available".
+- **Targets** compare only cells with a valid budget. Missing or rejected
+  targets are not treated as zero: the coverage card shows the share of
+  revenue without a valid target (99.7 % covered in 2025, 0 % in 2023).
+
+### Inventory and operations
+
+![Inventory and operations page](docs/images/inventory.png)
+
+Closing stock, days of cover and out-of-stock rate, month-end stock value,
+stockouts by category, a warehouse table and the SKU-warehouse series with
+the most stockouts.
+
+- **Filters:** Year, Market, Category, Warehouse. There is no Channel or
+  Customer slicer: stock has neither.
+- **Closing stock** is taken on the last snapshot date of the selection and
+  never summed over dates.
+- **Coverage:** when a series has no snapshot on the closing date, the
+  coverage card drops below 100 % (99.9 % in 2025) and says the stock is
+  understated, not zero.
+- The stockout table lists only series with at least 180 observed days, and
+  is not filtered by clicks on the monthly chart.
+
+### Data quality and reconciliation
+
+![Data quality and reconciliation page](docs/images/data_quality.png)
+
+What the ETL loaded, rejected and flagged in load batch 1, and how the
+loaded sales reconcile with the independent control totals.
+
+- **Scope:** these tables describe the load as a whole and are not related
+  to dates, markets or categories. The slicers of pages 1 and 2 do not apply,
+  and the page says so.
+- **Rows and issues** are counted separately: one row can fail several rules.
+  Acceptance rate and clean rate are shown side by side; there is no combined
+  quality score.
+- **Rejected rows** were not loaded and not repaired.
+- **Reconciliation:** the signed and absolute unexplained differences are
+  shown per month (39 of 72 month buckets differ, € 297,256 absolute). The
+  residual after row evidence is € 0 for the whole period, which does not
+  mean that every month reconciles.
+
+### Validation
+
+`powerbi\validation\run_dax_validation.ps1` compares the model open in
+Desktop with SQL reference values computed on the same load. Last run:
+335 of 335 comparisons passed (the 260 SQL reference and 17 manual
+comparisons from Phase 07, and 58 for the measures added with the report).
+The report pages (1440 x 900 canvas) were checked in Desktop for 2025, 2023,
+one market, category and channel together (2025, DE, salty snacks,
+hypermarkets), a warehouse, the rejected target cell and the incomplete
+closing coverage of 2025, against the same SQL values. Full scope
+and partial months cannot be selected with the Year slicer; they are covered
+by the DAX validation only.
+
+### Limitations
+
+- Local only: the report is not published, and refresh needs the local
+  PostgreSQL server.
+- Number and month formats follow the regional settings of Power BI Desktop.
+- The warehouse table on page 2 scrolls; not every warehouse is visible at
+  once.
+
 ## Status
 
-Phases 01-07 are complete: requirements and design, synthetic source data,
+Phases 01-09 are complete: requirements and design, synthetic source data,
 the PostgreSQL schema, the batch ETL, data quality and reconciliation views,
-SQL business analysis, and a Power BI project (`powerbi/FMCG.pbip`) whose
-semantic model and DAX measures match the SQL reference values (277 of 277
-comparisons). Phase 08 produced the report design: a specification, SVG
-wireframes and a Power BI theme in `design/` (no Figma file). There are no
-report pages yet.
-
-Planned order of work:
-
-1. ~~Synthetic source data generation~~ (done)
-2. ~~PostgreSQL schema and ETL~~ (done)
-3. ~~Reconciliation and data quality reporting~~ (done)
-4. ~~Power BI semantic model and DAX measures~~ (done)
-5. ~~Report design and wireframes~~ (done)
-6. Report pages
+SQL business analysis, the Power BI semantic model, the report design
+(specification, SVG wireframes and theme in `design/`, no Figma file) and
+the three report pages.
 
 ## Stack
 

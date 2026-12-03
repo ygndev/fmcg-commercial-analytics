@@ -1,0 +1,15 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "inventory",
+  "displayName": "Inventory & Operations",
+  "displayOption": "FitToPage",
+  "height": 900,
+  "width": 1440,
+  "visualInteractions": [
+    {
+      "source": "p2_trend",
+      "target": "p2_stockouts",
+      "type": "NoFilter"
+    }
+  ]
+}

@@ -22,7 +22,7 @@ table 'Target Coverage'
 			        [Target Filter Supported] && ComparableCells > 0,
 			        CALCULATE ( SUM ( 'Target Coverage'[actual_net_amount] ), 'Target Coverage'[Is Comparable] = TRUE () ) + 0
 			    )
-		formatString: #,0.00
+		formatString: € #,0
 		displayFolder: Targets
 		lineageTag: c13cc442-c747-4257-8e11-57eeb83404e8
 
@@ -31,7 +31,7 @@ table 'Target Coverage'
 			    [Target Filter Supported],
 			    CALCULATE ( SUM ( 'Target Coverage'[target_net_amount] ), 'Target Coverage'[Is Comparable] = TRUE () )
 			)
-		formatString: #,0.00
+		formatString: € #,0
 		displayFolder: Targets
 		lineageTag: 7a4baca9-4188-4722-80f8-02a6bdc6eedf
 
@@ -65,12 +65,12 @@ table 'Target Coverage'
 		lineageTag: dbc6e2a4-6336-4a58-bb58-244708af8bc4
 
 	measure 'Target Achievement %' = IF ( [Target Comparison Allowed], DIVIDE ( [Comparable Actual], [Comparable Target] ) )
-		formatString: 0.00%
+		formatString: 0.0%
 		displayFolder: Targets
 		lineageTag: 17f335ea-4605-4a2c-b6bb-f56f8b145cc4
 
 	measure 'Volume Target Achievement %' = IF ( [Target Comparison Allowed], DIVIDE ( [Comparable Actual Units], [Comparable Target Units] ) )
-		formatString: 0.00%
+		formatString: 0.0%
 		displayFolder: Targets
 		lineageTag: 106a222e-4dd7-4c61-81aa-e0b31120d256
 
@@ -80,9 +80,36 @@ table 'Target Coverage'
 			    [Target Filter Supported],
 			    DIVIDE ( [Comparable Actual] + 0, SUM ( 'Target Coverage'[actual_net_amount] ) )
 			)
-		formatString: 0.00%
+		formatString: 0.0%
 		displayFolder: Targets
 		lineageTag: 903e5f42-0d21-49f4-ba78-bab9aa37d7c5
+
+	measure 'Target Variance' =
+			-- Comparable actual minus target, under the same rules as Target Achievement %.
+			IF ( [Target Comparison Allowed], [Comparable Actual] - [Comparable Target] )
+		formatString: € #,0
+		displayFolder: Targets
+		lineageTag: c4239120-8cd5-4f85-934f-d865b2a5c27a
+
+	measure 'Target Context' =
+			IF (
+			    ISBLANK ( [Target Achievement %] ),
+			    "Not available: no budget, incomplete month or unsupported filter",
+			    IF ( [Target Variance] < 0, "-", "+" ) & "€ " & IF ( ABS ( [Target Variance] ) >= 1e6, FORMAT ( ABS ( [Target Variance] ) / 1e6, "#,0.0" ) & " M", FORMAT ( ABS ( [Target Variance] ) / 1e3, "#,0" ) & " K" ) & " vs target"
+			)
+		displayFolder: Report Text
+		lineageTag: bd7d05bf-7522-4dc6-8d02-291db4f909fb
+
+	measure 'Coverage Context' =
+			VAR Share = [Target Coverage Share %]
+			RETURN
+			    IF (
+			        ISBLANK ( Share ),
+			        "Not available for this selection",
+			        FORMAT ( 1 - Share, "0.0%" ) & " of net revenue has no valid target"
+			    )
+		displayFolder: Report Text
+		lineageTag: f88f64a2-f1ed-49e2-98b5-1865d9d58334
 
 	column date_key
 		dataType: int64

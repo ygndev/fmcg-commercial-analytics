@@ -3,8 +3,8 @@
 `powerbi/FMCG.pbip` is a Power BI project (PBIP) with the semantic model in
 TMDL (`powerbi/FMCG.SemanticModel/definition/`). It imports the `reporting`
 views of the local PostgreSQL warehouse. All data is synthetic; the company is
-fictional. There are no report pages yet; the report part is the single empty
-page Power BI Desktop requires for a project.
+fictional. The report part (`powerbi/FMCG.Report/`, PBIR) has three pages;
+see Report below.
 
 Verified with Power BI Desktop 2.160.1151.0 (Microsoft Store edition) on
 Windows: the project opens without errors, refreshes from PostgreSQL, and
@@ -112,15 +112,28 @@ from dimension to fact:
 | Target Coverage | Product (SKU, brand), Customer, Warehouse, part of a month | Blank |
 | Data quality tables | Any dimension | Not filtered; they describe the load, not sales |
 
-### Measures (45, in display folders)
+### Measures (78, in display folders)
 
 | Folder | Measures |
 | --- | --- |
 | Commercial | Gross Sales, Net Revenue, Gross Profit, Gross Margin %, On-Invoice Discount Rate %, Sales Volume, Invoiced Units, Returned Units, Return Rate % |
 | Growth | Net Revenue PY, Net Revenue Growth vs PY %, Net Revenue Previous Month, Net Revenue Growth vs Previous Month % |
-| Targets | Comparable Actual, Comparable Target, Comparable Actual Units, Comparable Target Units, Target Achievement %, Volume Target Achievement %, Target Coverage Share %, hidden: Target Filter Supported, Target Comparison Allowed |
-| Inventory | Closing Date, Closing Stock Units, Closing Stock Value, Closing Stock Coverage %, Days of Cover, Out-of-Stock Rate %, hidden: Closing Date Key |
-| Data Quality | Rows Received / Accepted / Accepted With Warnings / Rejected / Duplicate / With Issues / With Unknown Reference, Issue Count, Acceptance / Clean / Rejection / Duplicate Rate %, Unexplained Net (signed / absolute), Overall Unexplained Net, Residual Unexplained Net |
+| Targets | Comparable Actual, Comparable Target, Comparable Actual Units, Comparable Target Units, Target Achievement %, Volume Target Achievement %, Target Coverage Share %, Target Variance, hidden: Target Filter Supported, Target Comparison Allowed |
+| Inventory | Closing Date, Closing Stock Units, Closing Stock Value, Closing Stock Coverage %, Days of Cover, Out-of-Stock Rate %, Observed Snapshot Days, hidden: Closing Date Key |
+| Data Quality | Rows Received / Accepted / Accepted With Warnings / Rejected / Duplicate / With Issues / With Unknown Reference, Issue Count, Acceptance / Clean / Rejection / Duplicate Rate %, Validation Issue Count, Affected Rows, Affected Rejected Rows, Exception Cells, Shipment / Return Difference Units; reconciliation: Unexplained Net (signed / absolute), Control Net, Loaded Net, Rejected Net, Rejected Lines Without Amount, Controlled Buckets, Buckets With Unexplained Net, Overall / Residual Unexplained Net, Allocation Effect Net, Implied Net of Unreadable Lines, Arithmetic Gap of Mismatching Lines, Unallocatable Lines, Outside Period Lines |
+| Report Text | 14 text measures for card subtitles and labels (for example Target Context, Coverage Context, Batch Label); they only format other measures |
+
+The Phase 09 additions are plain sums or counts of reporting view columns,
+except:
+
+- **Affected Rows / Affected Rejected Rows** are blank unless exactly one
+  rule is in context, because one row can fail several rules.
+- **Target Variance** is Comparable Actual minus Comparable Target, blank
+  where achievement is blank.
+- **Observed Snapshot Days** counts snapshot rows and is blank under a
+  channel or customer filter, like the other stock measures.
+- **Buckets With Unexplained Net** counts controlled month buckets whose
+  signed difference is not 0.
 
 The definitions follow [kpi_dictionary.md](kpi_dictionary.md):
 
@@ -149,7 +162,9 @@ client already on the machine. It covers:
 
 - the 13 filter contexts of `sql/analysis/reference_values.sql` as DAX
   queries (20 measures each);
-- 6 manual contexts the SQL reference set does not cover.
+- 6 manual contexts the SQL reference set does not cover;
+- 21 contexts for the measures added in Phase 09, with expected values
+  computed by SQL on the same load and written into the script.
 
 It compares the results with
 [dax_reference_values.csv](dax_reference_values.csv). Integers must match
@@ -171,6 +186,15 @@ CSV):
 | --- | ---: | ---: | ---: |
 | SQL reference contexts | 260 | 260 | 0 |
 | Manual contexts | 17 | 17 | 0 |
+| Phase 09 measures | 58 | 58 | 0 |
+
+The last run (3 Dec 2026, after the report was built) took 1.6 s for all 335
+comparisons. The Phase 09 contexts cover the full load, 2025, 2023, 2025
+beverages, February 2024 in DE beverages, the rejected target cell (March
+2024, DE, personal care, hypermarkets), the first half of March 2025,
+warehouse WH-DE01 in 2025, March 2025 for stock, a channel filter on stock,
+and single rules, document types, months and check statuses on the data
+quality tables.
 
 - **What matched:**
   - 207 comparisons had a value. Money matched exactly; the largest
@@ -214,7 +238,7 @@ Committed:
 - the TMDL definition;
 - `definition.pbism` / `definition.pbir`;
 - `.platform` files;
-- the report definition;
+- the report definition (PBIR) and `StaticResources/` (the registered theme);
 - `.pbi/editorSettings.json`.
 
 Ignored:
@@ -239,8 +263,8 @@ source of truth; edit it in Desktop or directly.
   - `inventory_coverage`;
   - the matched rows of the inventory-sales check.
 - **Folding** was confirmed for two queries only.
-- **No report pages, row-level security or calculation groups**; none is
-  required by the KPI contract.
+- **No row-level security or calculation groups**; neither is required by
+  the KPI contract.
 
 ## Handover notes
 

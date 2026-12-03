@@ -1,6 +1,23 @@
 table 'Validation Issues'
 	lineageTag: 25a7918c-142c-4209-86fc-40a619996b28
 
+	measure 'Validation Issue Count' = SUM ( 'Validation Issues'[issue_count] )
+		formatString: #,0
+		displayFolder: Data Quality
+		lineageTag: 7aef63da-85b9-4ca2-801a-0d04f52ee9b4
+
+	measure 'Affected Rows' =
+			-- A row can fail several rules, so affected rows only hold within one summary row; use Rows With Issues for totals.
+			IF ( COUNTROWS ( 'Validation Issues' ) = 1, SUM ( 'Validation Issues'[affected_rows] ) )
+		formatString: #,0
+		displayFolder: Data Quality
+		lineageTag: cf2d1b4f-229d-4039-9e8e-8f47f9f8de03
+
+	measure 'Affected Rejected Rows' = IF ( COUNTROWS ( 'Validation Issues' ) = 1, SUM ( 'Validation Issues'[affected_rejected_rows] ) )
+		formatString: #,0
+		displayFolder: Data Quality
+		lineageTag: db037718-52a2-4449-82d7-8dae69276452
+
 	column 'Source File'
 		dataType: string
 		lineageTag: 259f80b2-7534-4872-8d1a-cc69344f368f
@@ -25,22 +42,25 @@ table 'Validation Issues'
 		summarizeBy: none
 		sourceColumn: severity
 
-	column Issues
+	column issue_count
 		dataType: int64
+		isHidden
 		formatString: #,0
 		lineageTag: c999e8c5-f785-431f-94e1-61f6d824f89d
 		summarizeBy: sum
 		sourceColumn: issue_count
 
-	column 'Affected Rows'
+	column affected_rows
 		dataType: int64
+		isHidden
 		formatString: #,0
 		lineageTag: 306d1d14-c9e1-42d2-a789-6605371091b9
 		summarizeBy: none
 		sourceColumn: affected_rows
 
-	column 'Affected Rejected Rows'
+	column affected_rejected_rows
 		dataType: int64
+		isHidden
 		formatString: #,0
 		lineageTag: a6eb151e-f9e0-4ff7-affe-7c78c3886b77
 		summarizeBy: none

@@ -2,14 +2,45 @@ table 'Sales Reconciliation Totals'
 	lineageTag: 4543c8f5-5f18-427d-9f73-b49ca56c6690
 
 	measure 'Overall Unexplained Net' = SUM ( 'Sales Reconciliation Totals'[overall_unexplained_net] )
-		formatString: #,0.00
+		formatString: € #,0
 		displayFolder: Data Quality
 		lineageTag: e4c6c7be-800d-4927-aedb-1472d6a67b69
 
 	measure 'Residual Unexplained Net' = SUM ( 'Sales Reconciliation Totals'[residual_unexplained_net] )
-		formatString: #,0.00
+		formatString: € #,0
 		displayFolder: Data Quality
 		lineageTag: 7315c6ca-a114-4356-8f08-1ae2d181cab5
+
+	measure 'Allocation Effect Net' =
+			-- Rejected amounts without a control month (unreadable or out-of-period dates).
+			SUM ( 'Sales Reconciliation Totals'[allocation_effect_net] )
+		formatString: € #,0
+		displayFolder: Data Quality
+		lineageTag: 93e478c5-df79-4f26-a6b5-5bca9ae76e40
+
+	measure 'Implied Net of Unreadable Lines' = SUM ( 'Sales Reconciliation Totals'[rejected_implied_net_amount] )
+		formatString: € #,0
+		displayFolder: Data Quality
+		lineageTag: 7092646c-ef73-451e-8956-57d72d13c3a8
+
+	measure 'Arithmetic Gap of Mismatching Lines' = SUM ( 'Sales Reconciliation Totals'[rejected_net_arithmetic_gap] )
+		formatString: € #,0
+		displayFolder: Data Quality
+		lineageTag: 8618679c-c76a-4c40-ac29-5295c2b74160
+
+	measure 'Unallocatable Lines' = SUM ( 'Sales Reconciliation Totals'[unallocatable_lines] )
+		formatString: #,0
+		displayFolder: Data Quality
+		lineageTag: 1ecc9322-0914-4e8c-a266-8bcda8393f80
+
+	measure 'Outside Period Lines' = SUM ( 'Sales Reconciliation Totals'[outside_period_lines] )
+		formatString: #,0
+		displayFolder: Data Quality
+		lineageTag: 383be6b8-624c-4e02-9da0-88abb7189b4a
+
+	measure 'Residual Context' = "Overall € " & FORMAT ( [Overall Unexplained Net], "#,0" ) & " before evidence; months still differ"
+		displayFolder: Report Text
+		lineageTag: 0469ca3e-3c2f-4019-816c-a5eb51401c47
 
 	column 'Document Type'
 		dataType: string
@@ -25,27 +56,6 @@ table 'Sales Reconciliation Totals'
 		summarizeBy: sum
 		sourceColumn: overall_unexplained_net
 
-	column 'Allocation Effect Net'
-		dataType: decimal
-		formatString: #,0.00
-		lineageTag: fc9f74a6-3d25-4c29-915e-613c4f2803da
-		summarizeBy: sum
-		sourceColumn: allocation_effect_net
-
-	column 'Implied Net of Unreadable Lines'
-		dataType: decimal
-		formatString: #,0.00
-		lineageTag: 131bf6a3-eb18-4aef-91d9-6d3db66f5bd0
-		summarizeBy: sum
-		sourceColumn: rejected_implied_net_amount
-
-	column 'Arithmetic Gap of Mismatching Lines'
-		dataType: decimal
-		formatString: #,0.00
-		lineageTag: 949ff7cf-d127-48a0-ad5c-077de2e7e87b
-		summarizeBy: sum
-		sourceColumn: rejected_net_arithmetic_gap
-
 	column residual_unexplained_net
 		dataType: decimal
 		isHidden
@@ -54,15 +64,41 @@ table 'Sales Reconciliation Totals'
 		summarizeBy: sum
 		sourceColumn: residual_unexplained_net
 
-	column 'Unallocatable Lines'
+	column allocation_effect_net
+		dataType: decimal
+		isHidden
+		formatString: #,0.00
+		lineageTag: fc9f74a6-3d25-4c29-915e-613c4f2803da
+		summarizeBy: sum
+		sourceColumn: allocation_effect_net
+
+	column rejected_implied_net_amount
+		dataType: decimal
+		isHidden
+		formatString: #,0.00
+		lineageTag: 131bf6a3-eb18-4aef-91d9-6d3db66f5bd0
+		summarizeBy: sum
+		sourceColumn: rejected_implied_net_amount
+
+	column rejected_net_arithmetic_gap
+		dataType: decimal
+		isHidden
+		formatString: #,0.00
+		lineageTag: 949ff7cf-d127-48a0-ad5c-077de2e7e87b
+		summarizeBy: sum
+		sourceColumn: rejected_net_arithmetic_gap
+
+	column unallocatable_lines
 		dataType: int64
+		isHidden
 		formatString: #,0
 		lineageTag: 9768c241-d8a4-4d1d-bc0c-85996d6f6bc3
 		summarizeBy: sum
 		sourceColumn: unallocatable_lines
 
-	column 'Outside Period Lines'
+	column outside_period_lines
 		dataType: int64
+		isHidden
 		formatString: #,0
 		lineageTag: b223f759-d41b-4979-a370-3e02823ec27b
 		summarizeBy: sum

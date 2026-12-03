@@ -1,0 +1,224 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "p3_evidence",
+  "position": {
+    "x": 592,
+    "y": 604,
+    "z": 14000,
+    "width": 568,
+    "height": 272,
+    "tabOrder": 14000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sales Reconciliation Totals"
+                    }
+                  },
+                  "Property": "Document Type"
+                }
+              },
+              "queryRef": "Sales Reconciliation Totals.Document Type",
+              "nativeQueryRef": "Document Type",
+              "displayName": "Doc"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sales Reconciliation Totals"
+                    }
+                  },
+                  "Property": "Overall Unexplained Net"
+                }
+              },
+              "queryRef": "Sales Reconciliation Totals.Overall Unexplained Net",
+              "nativeQueryRef": "Overall Unexplained Net",
+              "displayName": "Overall"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sales Reconciliation Totals"
+                    }
+                  },
+                  "Property": "Allocation Effect Net"
+                }
+              },
+              "queryRef": "Sales Reconciliation Totals.Allocation Effect Net",
+              "nativeQueryRef": "Allocation Effect Net",
+              "displayName": "No month"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sales Reconciliation Totals"
+                    }
+                  },
+                  "Property": "Implied Net of Unreadable Lines"
+                }
+              },
+              "queryRef": "Sales Reconciliation Totals.Implied Net of Unreadable Lines",
+              "nativeQueryRef": "Implied Net of Unreadable Lines",
+              "displayName": "Unreadable"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sales Reconciliation Totals"
+                    }
+                  },
+                  "Property": "Arithmetic Gap of Mismatching Lines"
+                }
+              },
+              "queryRef": "Sales Reconciliation Totals.Arithmetic Gap of Mismatching Lines",
+              "nativeQueryRef": "Arithmetic Gap of Mismatching Lines",
+              "displayName": "Arith. gap"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sales Reconciliation Totals"
+                    }
+                  },
+                  "Property": "Residual Unexplained Net"
+                }
+              },
+              "queryRef": "Sales Reconciliation Totals.Residual Unexplained Net",
+              "nativeQueryRef": "Residual Unexplained Net",
+              "displayName": "Residual"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sales Reconciliation Totals"
+                    }
+                  },
+                  "Property": "Unallocatable Lines"
+                }
+              },
+              "queryRef": "Sales Reconciliation Totals.Unallocatable Lines",
+              "nativeQueryRef": "Unallocatable Lines",
+              "displayName": "Undated"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sales Reconciliation Totals"
+                    }
+                  },
+                  "Property": "Outside Period Lines"
+                }
+              },
+              "queryRef": "Sales Reconciliation Totals.Outside Period Lines",
+              "nativeQueryRef": "Outside Period Lines",
+              "displayName": "Off-period"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Reconciliation evidence, whole period (EUR)'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'How rejected rows explain the overall difference; individual months can still differ'"
+                }
+              }
+            },
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#4F5B6B'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Reconciliation evidence, whole period (EUR)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

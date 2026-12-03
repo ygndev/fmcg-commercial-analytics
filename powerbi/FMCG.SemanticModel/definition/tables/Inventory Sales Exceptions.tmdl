@@ -1,6 +1,23 @@
 table 'Inventory Sales Exceptions'
 	lineageTag: a1cc4dd3-0536-4085-b243-4b19d669ba14
 
+	measure 'Exception Cells' =
+			-- Date x warehouse x SKU cells whose shipments and invoices disagree; matched cells are not imported.
+			COUNTROWS ( 'Inventory Sales Exceptions' )
+		formatString: #,0
+		displayFolder: Data Quality
+		lineageTag: cc27d651-dc79-4b97-bd3a-344d8e9e48d3
+
+	measure 'Shipment Difference Units' = SUM ( 'Inventory Sales Exceptions'[Shipment Difference] )
+		formatString: #,0
+		displayFolder: Data Quality
+		lineageTag: 8e9327fb-1df7-43ce-9016-6b0556a7efcf
+
+	measure 'Return Difference Units' = SUM ( 'Inventory Sales Exceptions'[Return Difference] )
+		formatString: #,0
+		displayFolder: Data Quality
+		lineageTag: 810de350-a3d8-400e-afcd-c3a9cf8e1bd4
+
 	column date_key
 		dataType: int64
 		isHidden

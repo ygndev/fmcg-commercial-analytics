@@ -9,9 +9,9 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 0
 
-annotation PBI_QueryOrder = ["Date","Market","Channel","Category","Product","Customer","Warehouse","Sales","Inventory","Target Coverage","Sales Coverage","Data Quality Summary","Validation Issues","Sales Reconciliation","Sales Reconciliation Totals","Inventory Sales Exceptions","Load History","PgServer","PgDatabase"]
-
 annotation PBI_ProTooling = ["DevMode"]
+
+annotation PBI_QueryOrder = ["Date","Market","Channel","Category","Product","Customer","Warehouse","Sales","Inventory","Target Coverage","Sales Coverage","Data Quality Summary","Validation Issues","Sales Reconciliation","Sales Reconciliation Totals","Inventory Sales Exceptions","Load History","PgServer","PgDatabase"]
 
 ref table Date
 ref table Market

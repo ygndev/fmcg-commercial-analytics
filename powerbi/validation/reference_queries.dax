@@ -370,3 +370,166 @@ ROW (
     "m1", CALCULATE ( [Target Achievement %], 'Date'[Year] = 2025, Warehouse[Warehouse Code] = "WH-DE01" )
 )
 
+// added measures A1: validation issues, all
+EVALUATE
+ROW (
+    "m0", CALCULATE ( [Validation Issue Count] ),
+    "m1", CALCULATE ( [Affected Rows] )
+)
+
+// added measures A2: issues: sales_lines.csv, net_mismatch
+EVALUATE
+ROW (
+    "m0", CALCULATE ( [Validation Issue Count], 'Validation Issues'[Source File] = "sales_lines.csv", 'Validation Issues'[Rule] = "net_mismatch" ),
+    "m1", CALCULATE ( [Affected Rows], 'Validation Issues'[Source File] = "sales_lines.csv", 'Validation Issues'[Rule] = "net_mismatch" ),
+    "m2", CALCULATE ( [Affected Rejected Rows], 'Validation Issues'[Source File] = "sales_lines.csv", 'Validation Issues'[Rule] = "net_mismatch" )
+)
+
+// added measures A3: issues: missing_value, five columns
+EVALUATE
+ROW (
+    "m0", CALCULATE ( [Validation Issue Count], 'Validation Issues'[Rule] = "missing_value" ),
+    "m1", CALCULATE ( [Affected Rows], 'Validation Issues'[Rule] = "missing_value" )
+)
+
+// added measures A4: sales reconciliation, all buckets
+EVALUATE
+ROW (
+    "m0", CALCULATE ( [Control Net] ),
+    "m1", CALCULATE ( [Loaded Net] ),
+    "m2", CALCULATE ( [Rejected Net] ),
+    "m3", CALCULATE ( [Rejected Lines Without Amount] ),
+    "m4", CALCULATE ( [Controlled Buckets] ),
+    "m5", CALCULATE ( [Buckets With Unexplained Net] ),
+    "m6", CALCULATE ( [Unexplained Net (signed)] ),
+    "m7", CALCULATE ( [Unexplained Net (absolute)] )
+)
+
+// added measures A5: sales reconciliation, credit notes
+EVALUATE
+ROW (
+    "m0", CALCULATE ( [Control Net], 'Sales Reconciliation'[Document Type] = "CRN" ),
+    "m1", CALCULATE ( [Loaded Net], 'Sales Reconciliation'[Document Type] = "CRN" ),
+    "m2", CALCULATE ( [Rejected Net], 'Sales Reconciliation'[Document Type] = "CRN" ),
+    "m3", CALCULATE ( [Rejected Lines Without Amount], 'Sales Reconciliation'[Document Type] = "CRN" ),
+    "m4", CALCULATE ( [Controlled Buckets], 'Sales Reconciliation'[Document Type] = "CRN" ),
+    "m5", CALCULATE ( [Buckets With Unexplained Net], 'Sales Reconciliation'[Document Type] = "CRN" ),
+    "m6", CALCULATE ( [Unexplained Net (signed)], 'Sales Reconciliation'[Document Type] = "CRN" ),
+    "m7", CALCULATE ( [Unexplained Net (absolute)], 'Sales Reconciliation'[Document Type] = "CRN" )
+)
+
+// added measures A6: sales reconciliation, 2025-03
+EVALUATE
+ROW (
+    "m0", CALCULATE ( [Control Net], 'Sales Reconciliation'[Period Month] = DATE ( 2025, 3, 1 ) ),
+    "m1", CALCULATE ( [Loaded Net], 'Sales Reconciliation'[Period Month] = DATE ( 2025, 3, 1 ) ),
+    "m2", CALCULATE ( [Rejected Net], 'Sales Reconciliation'[Period Month] = DATE ( 2025, 3, 1 ) ),
+    "m3", CALCULATE ( [Buckets With Unexplained Net], 'Sales Reconciliation'[Period Month] = DATE ( 2025, 3, 1 ) ),
+    "m4", CALCULATE ( [Unexplained Net (signed)], 'Sales Reconciliation'[Period Month] = DATE ( 2025, 3, 1 ) ),
+    "m5", CALCULATE ( [Unexplained Net (absolute)], 'Sales Reconciliation'[Period Month] = DATE ( 2025, 3, 1 ) )
+)
+
+// added measures A7: reconciliation totals, both document types
+EVALUATE
+ROW (
+    "m0", CALCULATE ( [Allocation Effect Net] ),
+    "m1", CALCULATE ( [Implied Net of Unreadable Lines] ),
+    "m2", CALCULATE ( [Arithmetic Gap of Mismatching Lines] ),
+    "m3", CALCULATE ( [Unallocatable Lines] ),
+    "m4", CALCULATE ( [Outside Period Lines] ),
+    "m5", CALCULATE ( [Overall Unexplained Net] ),
+    "m6", CALCULATE ( [Residual Unexplained Net] )
+)
+
+// added measures A8: inventory-sales exceptions, all
+EVALUATE
+ROW (
+    "m0", CALCULATE ( [Exception Cells] ),
+    "m1", CALCULATE ( [Shipment Difference Units] ),
+    "m2", CALCULATE ( [Return Difference Units] )
+)
+
+// added measures A9: inventory-sales exceptions, quantity_mismatch
+EVALUATE
+ROW (
+    "m0", CALCULATE ( [Exception Cells], 'Inventory Sales Exceptions'[Check Status] = "quantity_mismatch" ),
+    "m1", CALCULATE ( [Shipment Difference Units], 'Inventory Sales Exceptions'[Check Status] = "quantity_mismatch" )
+)
+
+// added measures A10: data quality summary, batch 1
+EVALUATE
+ROW (
+    "m0", CALCULATE ( [Rows Received] ),
+    "m1", CALCULATE ( [Rows Accepted] ),
+    "m2", CALCULATE ( [Rows Rejected] ),
+    "m3", CALCULATE ( [Rows Duplicate] ),
+    "m4", CALCULATE ( [Acceptance Rate %] ),
+    "m5", CALCULATE ( [Clean Rate %] )
+)
+
+// added measures A11: target variance, all data
+EVALUATE
+ROW (
+    "m0", CALCULATE ( [Target Variance] )
+)
+
+// added measures A12: target variance, 2025
+EVALUATE
+ROW (
+    "m0", CALCULATE ( [Target Variance], 'Date'[Year] = 2025 )
+)
+
+// added measures A13: target variance, 2025 BEV
+EVALUATE
+ROW (
+    "m0", CALCULATE ( [Target Variance], 'Date'[Year] = 2025, Category[Category Code] = "BEV" )
+)
+
+// added measures A14: target variance, 2023 (no budget)
+EVALUATE
+ROW (
+    "m0", CALCULATE ( [Target Variance], 'Date'[Year] = 2023 )
+)
+
+// added measures A15: target variance, rejected cell 2024-03 DE HSM PER
+EVALUATE
+ROW (
+    "m0", CALCULATE ( [Target Variance], 'Date'[Month Start] = DATE ( 2024, 3, 1 ), Market[Market Code] = "DE", Category[Category Code] = "PER", Channel[Channel Code] = "HSM" )
+)
+
+// added measures A16: target variance, partial month 2025-03-01..15
+EVALUATE
+ROW (
+    "m0", CALCULATE ( [Target Variance], DATESBETWEEN ( 'Date'[Date], DATE ( 2025, 3, 1 ), DATE ( 2025, 3, 15 ) ) )
+)
+
+// added measures A17: target variance, 2024-02 DE BEV
+EVALUATE
+ROW (
+    "m0", CALCULATE ( [Target Variance], 'Date'[Month Start] = DATE ( 2024, 2, 1 ), Market[Market Code] = "DE", Category[Category Code] = "BEV" )
+)
+
+// added measures A18: observed snapshot days, all
+EVALUATE
+ROW (
+    "m0", CALCULATE ( [Observed Snapshot Days] )
+)
+
+// added measures A19: observed snapshot days, WH-DE01 2025
+EVALUATE
+ROW (
+    "m0", CALCULATE ( [Observed Snapshot Days], 'Date'[Year] = 2025, Warehouse[Warehouse Code] = "WH-DE01" )
+)
+
+// added measures A20: observed snapshot days, 2025-03
+EVALUATE
+ROW (
+    "m0", CALCULATE ( [Observed Snapshot Days], 'Date'[Month Start] = DATE ( 2025, 3, 1 ) )
+)
+
+// added measures A21: observed snapshot days, channel DISC
+EVALUATE
+ROW (
+    "m0", CALCULATE ( [Observed Snapshot Days], Channel[Channel Code] = "DISC" )
+)
+

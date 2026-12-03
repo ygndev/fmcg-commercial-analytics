@@ -1,7 +1,9 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.1.0/schema.json",
   "pageOrder": [
-    "ReportSection"
+    "commercial",
+    "inventory",
+    "data_quality"
   ],
-  "activePageName": "ReportSection"
+  "activePageName": "commercial"
 }
